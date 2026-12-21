@@ -1,14 +1,15 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V23**
+Version : **celinelaruelle V24**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
 ```
-index.html (accueil vitrine), qui-suis-je.html, accompagnement.html, livres.html, blog.html, contact.html,
+index.html (accueil vitrine), qui-suis-je.html, accompagnement.html, livres.html, blog.html, article.html, contact.html,
 login.html, inscription.html, admin.html, super.html, membre.html,
 mentions-legales.html, rgpd.html, cgv.html, firestore.rules, README.md
-assets/style.css, assets/celine-photo.jpg
+assets/style.css, assets/fonts.css (+ polices .woff2), assets/celine-photo.jpg/.webp, assets/og-image.jpg, assets/favicon.svg
+sitemap.xml, robots.txt
 assets/firebase-config.js, version.js, auth.js, dashboard-common.js, vault.js, membre.js
 ```
 
@@ -214,3 +215,11 @@ Chaque nouvelle livraison est fournie en ZIP nommé `celinelaruelle_V0X.zip`, av
 
 Céline Laruelle — Rue Vergiers 66, 4500 Huy — BCE 0797006834 (non assujettie à la TVA).
 Copyright © Céline Laruelle. Copie du site et du code interdite (mentions légales sur le site).
+
+## 8. SEO (V24)
+
+- Adresse de base du site : `https://web-pub.github.io/celinelaruelle/`. Si un nom de domaine est ajouté, remplacer cette adresse dans les balises `canonical`, `og:*`, le JSON-LD de `index.html`, `article.html` (`BASE_URL`), `sitemap.xml` et `robots.txt`.
+- Chaque article du blog a sa propre page : `article.html?id=<id Firestore>` (titre, description, données structurées BlogPosting).
+- Données structurées : ProfessionalService + Person (accueil), FAQPage (accompagnement).
+- Polices hébergées sur le site (plus de Google Fonts). Images en WebP avec repli JPG.
+- Pages privées (connexion, admin, membre) en `noindex`.

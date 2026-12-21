@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-BE">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog — Céline Laruelle</title>
-<meta name="description" content="Conseils, réflexions et actualités de Céline Laruelle, coach scolaire à Huy.">
-<link rel="stylesheet" href="assets/style.css?v=V23">
+<title>Blog coaching scolaire : conseils pour élèves et parents | Céline Laruelle</title>
+<meta name="description" content="Conseils de Céline Laruelle, coach scolaire à Huy : méthode de travail, devoirs, révisions, stress des examens, CEB et CE1D, relation parents-école.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://web-pub.github.io/celinelaruelle/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:site_name" content="Céline Laruelle">
+<meta property="og:title" content="Blog coaching scolaire : conseils pour élèves et parents | Céline Laruelle">
+<meta property="og:description" content="Conseils de Céline Laruelle, coach scolaire à Huy : méthode de travail, devoirs, révisions, stress des examens, CEB et CE1D, relation parents-école.">
+<meta property="og:url" content="https://web-pub.github.io/celinelaruelle/blog.html">
+<meta property="og:image" content="https://web-pub.github.io/celinelaruelle/assets/og-image.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#3E362C">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=V24">
 </head>
 <body>
 
@@ -27,7 +40,7 @@
 <header class="hero" style="padding:60px 0 40px;">
   <div class="container">
     <span class="hero-eyebrow">Le blog</span>
-    <h1 style="font-size:clamp(2rem,4vw,2.8rem);">Conseils &amp; réflexions</h1>
+    <h1 style="font-size:clamp(2rem,4vw,2.8rem);">Conseils pour les élèves et les parents</h1>
     <p class="lead">Des articles autour de la scolarité, la méthode de travail et l'accompagnement des jeunes.</p>
   </div>
 </header>
@@ -44,6 +57,7 @@
       <strong>Céline Laruelle</strong><br>
       Rue Vergiers 66, 4500 Huy — N° BCE 0797006834 (non assujettie TVA)
     </div>
+    <nav class="footer-nav" aria-label="Plan du site"><a href="index.html">Coach scolaire à Huy</a> · <a href="qui-suis-je.html">Qui suis-je</a> · <a href="accompagnement.html">Accompagnement</a> · <a href="blog.html">Blog</a> · <a href="contact.html">Contact</a></nav>
     <div>
       <a href="mentions-legales.html">Mentions légales</a> ·
       <a href="rgpd.html">RGPD</a> ·
@@ -59,7 +73,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V23"></script>
+<script src="assets/firebase-config.js?v=V24"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
 
@@ -75,7 +89,7 @@ async function chargerArticlesPublics(){
     const versDate = v => !v ? null : (v.toDate ? v.toDate() : (typeof v.seconds === 'number' ? new Date(v.seconds * 1000) : new Date(v)));
     const maintenant = new Date();
     const articles = snap.docs
-      .map(doc => doc.data())
+      .map(doc => ({ id: doc.id, ...doc.data() }))
       .filter(a => { const d = versDate(a.datePublication); return !d || d <= maintenant; })
       .sort((a, b) => (versDate(b.datePublication) || versDate(b.dateCreation) || 0) - (versDate(a.datePublication) || versDate(a.dateCreation) || 0));
     if(!articles.length){
@@ -84,10 +98,13 @@ async function chargerArticlesPublics(){
     }
     let html = '';
     articles.forEach(a => {
+      const lien = 'article.html?id=' + encodeURIComponent(a.id);
+      const extrait = (c => c.length > 220 ? c.slice(0, 220).replace(/\s\S*$/,'') + '…' : c)(String(a.contenu || '').replace(/\s+/g,' '));
       html += `<article class="card mt-24">
         <p class="small-muted" style="margin-bottom:4px;">${esc(a.dateAffichage)}</p>
-        <h2 style="font-size:1.5rem;">${esc(a.titre)}</h2>
-        <p style="white-space:pre-line;">${esc(a.contenu)}</p>
+        <h2 style="font-size:1.5rem;"><a href="${esc(lien)}">${esc(a.titre)}</a></h2>
+        <p class="article-extrait">${esc(extrait)}</p>
+        <a class="link-arrow" href="${esc(lien)}">Lire l'article →</a>
       </article>`;
     });
     zone.innerHTML = html;

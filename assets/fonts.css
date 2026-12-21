@@ -1,0 +1,11 @@
+/* Polices hébergées sur le site (V24) : plus d'appel à Google Fonts.
+   Plus rapide et conforme RGPD (l'adresse IP des visiteurs n'est plus envoyée à Google).
+   Cormorant Garamond et Jost : licence SIL Open Font License 1.1. */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(cormorant-garamond-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(cormorant-garamond-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(cormorant-garamond-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(cormorant-garamond-latin-500-italic.woff2) format('woff2');}
+@font-face{font-family:'Jost';font-style:normal;font-weight:300;font-display:swap;src:url(jost-latin-300-normal.woff2) format('woff2');}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(jost-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(jost-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url(jost-latin-600-normal.woff2) format('woff2');}

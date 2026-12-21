@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /super.html
+Disallow: /membre.html
+Sitemap: https://web-pub.github.io/celinelaruelle/sitemap.xml

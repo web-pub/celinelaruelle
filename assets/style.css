@@ -3,7 +3,7 @@
    Palette inspirée du logo : crème / taupe / brun, papillon en ligne fine
    =================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap');
+@import url('fonts.css');
 
 :root{
   --cream-bg:#F6EEE1;
@@ -383,3 +383,23 @@ td{overflow-wrap:break-word;}
   .modal{max-width:none; border-radius:14px 14px 0 0; max-height:92vh; padding:22px 18px 28px;}
   .modal .text-center .btn{width:100%; margin:6px 0 0;}
 }
+
+/* ===================================================================
+   SEO (V24) — titre principal avec le mot-clé, FAQ, pages d'articles
+   =================================================================== */
+h1.hero-eyebrow{font-family:var(--font-body); font-weight:400; font-size:.75rem; letter-spacing:3px; color:var(--gold); margin:0 0 14px;}
+.h1-look{font-family:var(--font-display); font-weight:600; color:var(--brown-dark); margin:0 0 .5em;}
+.footer-nav{margin-bottom:8px;}
+.faq details{border-bottom:1px solid var(--cream-shade); padding:14px 0;}
+.faq summary{cursor:pointer; font-family:var(--font-display); font-size:1.2rem; color:var(--brown-dark); list-style:none;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:'+'; float:right; color:var(--gold);}
+.faq details[open] summary::after{content:'–';}
+.faq p{margin:10px 0 0;}
+.article-extrait{margin:6px 0 0;}
+.article-corps{font-size:1.05rem; line-height:1.75; white-space:pre-line;}
+.fil-ariane{font-size:.8rem; color:var(--taupe); margin-bottom:10px;}
+.fil-ariane a{color:var(--taupe);}
+.carte-cta{border-top:3px solid var(--gold); text-align:center;}
+.hero-photo, .livre-cover{height:auto;}
+picture{display:contents;}

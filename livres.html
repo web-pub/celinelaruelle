@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-BE">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Livres — Céline Laruelle</title>
-<meta name="description" content="Le livre de Céline Laruelle, coach scolaire, pour accompagner les jeunes et leurs familles.">
-<link rel="stylesheet" href="assets/style.css?v=V23">
+<title>Le livre de Céline Laruelle, coach scolaire | Et si ce n'était pas de la mauvaise volonté ?</title>
+<meta name="description" content="Un guide pratique pour comprendre les troubles invisibles et mieux accompagner les élèves, écrit par Céline Laruelle, enseignante et coach scolaire à Huy.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://web-pub.github.io/celinelaruelle/livres.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:site_name" content="Céline Laruelle">
+<meta property="og:title" content="Le livre de Céline Laruelle, coach scolaire | Et si ce n'était pas de la mauvaise volonté ?">
+<meta property="og:description" content="Un guide pratique pour comprendre les troubles invisibles et mieux accompagner les élèves, écrit par Céline Laruelle, enseignante et coach scolaire à Huy.">
+<meta property="og:url" content="https://web-pub.github.io/celinelaruelle/livres.html">
+<meta property="og:image" content="https://web-pub.github.io/celinelaruelle/assets/og-image.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#3E362C">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=V24">
 </head>
 <body>
 
@@ -44,6 +57,7 @@
       <strong>Céline Laruelle</strong><br>
       Rue Vergiers 66, 4500 Huy — N° BCE 0797006834 (non assujettie TVA)
     </div>
+    <nav class="footer-nav" aria-label="Plan du site"><a href="index.html">Coach scolaire à Huy</a> · <a href="qui-suis-je.html">Qui suis-je</a> · <a href="accompagnement.html">Accompagnement</a> · <a href="blog.html">Blog</a> · <a href="contact.html">Contact</a></nav>
     <div>
       <a href="mentions-legales.html">Mentions légales</a> ·
       <a href="rgpd.html">RGPD</a> ·
@@ -59,7 +73,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V23"></script>
+<script src="assets/firebase-config.js?v=V24"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
 
@@ -78,7 +92,7 @@ async function chargerLivresPublics(){
     livres.forEach(l => {
       const statutLabel = { bientot:'Bientôt disponible', precommande:'Précommande ouverte', disponible:'Disponible' }[l.statut] || l.statut;
       html += `<div class="card mt-24 livre-card">
-        <img src="${esc(l.couverture || 'assets/livre-cover.jpg')}" alt="Couverture — ${esc(l.titre)}" class="livre-cover">
+        <img src="${esc(l.couverture || 'assets/livre-cover.webp')}" alt="Couverture — ${esc(l.titre)}" class="livre-cover" width="720" height="960" loading="lazy">
         <div>
           <span class="pill pill-valide" style="margin-bottom:12px; display:inline-block;">${esc(statutLabel)}</span>
           <h2 style="font-size:1.5rem;">${esc(l.titre)}</h2>

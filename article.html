@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog | Céline Laruelle, coach scolaire à Huy</title>
+<meta name="description" content="Conseils de Céline Laruelle, coach scolaire à Huy : méthode de travail, devoirs, révisions, stress des examens, CEB et CE1D, relation parents-école.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://web-pub.github.io/celinelaruelle/article.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:site_name" content="Céline Laruelle">
+<meta property="og:title" content="Blog | Céline Laruelle, coach scolaire à Huy">
+<meta property="og:description" content="Conseils de Céline Laruelle, coach scolaire à Huy : méthode de travail, devoirs, révisions, stress des examens, CEB et CE1D, relation parents-école.">
+<meta property="og:url" content="https://web-pub.github.io/celinelaruelle/blog.html">
+<meta property="og:image" content="https://web-pub.github.io/celinelaruelle/assets/og-image.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#3E362C">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=V24">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">Céline Laruelle</a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="var o=this.closest('.site-nav').classList.toggle('nav-open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="qui-suis-je.html">Qui suis-je</a>
+      <a href="accompagnement.html">Accompagnement</a>
+      <a href="livres.html">Livres</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html" class="btn-home">Espace membres →</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container" style="max-width:780px; padding-top:28px; padding-bottom:48px;">
+  <p class="fil-ariane"><a href="index.html">Accueil</a> › <a href="blog.html">Blog</a></p>
+  <article id="article">
+    <p class="small-muted">Chargement de l'article...</p>
+  </article>
+  <div class="card carte-cta mt-24">
+    <h2 style="font-size:1.5rem;">Besoin d'un coup de pouce ?</h2>
+    <p>Céline Laruelle accompagne à Huy les élèves du primaire et du secondaire, et leurs parents.</p>
+    <a href="contact.html" class="btn">Demander un accompagnement</a>
+  </div>
+  <section style="padding:32px 0 0;">
+    <h2 style="font-size:1.4rem;">À lire aussi</h2>
+    <ul id="autresArticles" style="padding-left:18px;"></ul>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-top">
+    <div>
+      <strong>Céline Laruelle</strong><br>
+      Rue Vergiers 66, 4500 Huy — N° BCE 0797006834 (non assujettie TVA)
+    </div>
+    <nav class="footer-nav" aria-label="Plan du site"><a href="index.html">Coach scolaire à Huy</a> · <a href="qui-suis-je.html">Qui suis-je</a> · <a href="accompagnement.html">Accompagnement</a> · <a href="blog.html">Blog</a> · <a href="contact.html">Contact</a></nav>
+    <div>
+      <a href="mentions-legales.html">Mentions légales</a> ·
+      <a href="rgpd.html">RGPD</a> ·
+      <a href="cgv.html">CGV</a>
+    </div>
+  </div>
+  <div class="container small-muted" style="margin-top:14px;">
+    © <span id="anneeCourante"></span> Hélène Laruelle — Tous droits réservés. Toute copie du site ou de son code est interdite.<br>
+    Site développé par Hélène Laruelle.<br>
+    Contenu sous la responsabilité de Céline Laruelle.
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="assets/firebase-config.js?v=V24"></script>
+<script>
+document.getElementById('anneeCourante').textContent = new Date().getFullYear();
+const BASE_URL = 'https://web-pub.github.io/celinelaruelle/';
+const versDate = v => !v ? null : (v.toDate ? v.toDate() : (typeof v.seconds === 'number' ? new Date(v.seconds * 1000) : new Date(v)));
+
+function majMeta(selecteur, attribut, valeur){
+  let el = document.head.querySelector(selecteur);
+  if(!el){ el = document.createElement(selecteur.startsWith('link') ? 'link' : 'meta');
+    const m = selecteur.match(/\[(\w+(?::\w+)?)="([^"]+)"\]/); if(m) el.setAttribute(m[1], m[2]); document.head.appendChild(el); }
+  el.setAttribute(attribut, valeur);
+}
+
+async function chargerArticle(){
+  const zone = document.getElementById('article');
+  const id = new URLSearchParams(location.search).get('id');
+  const introuvable = () => { zone.innerHTML = '<h1>Article introuvable</h1><p>Cet article n\'existe pas ou n\'est pas encore publié. <a href="blog.html">Voir tous les articles</a>.</p>'; majMeta('meta[name="robots"]','content','noindex'); };
+  if(!id) return introuvable();
+  try{
+    const snap = await db.collection('blog_articles').doc(id).get();
+    const a = snap.exists ? snap.data() : null;
+    const d = a ? versDate(a.datePublication) : null;
+    if(!a || !a.publie || (d && d > new Date())) return introuvable();
+
+    const resume = (c => c.length > 155 ? c.slice(0, 155).replace(/\s\S*$/,'') + '…' : c)(String(a.contenu || '').replace(/\s+/g,' '));
+    const url = BASE_URL + 'article.html?id=' + encodeURIComponent(id);
+    document.title = a.titre + ' | Blog de Céline Laruelle, coach scolaire';
+    majMeta('meta[name="description"]','content', resume);
+    majMeta('link[rel="canonical"]','href', url);
+    majMeta('meta[property="og:type"]','content','article');
+    majMeta('meta[property="og:title"]','content', a.titre);
+    majMeta('meta[property="og:description"]','content', resume);
+    majMeta('meta[property="og:url"]','content', url);
+
+    const ld = document.createElement('script'); ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'BlogPosting', headline: a.titre,
+      description: resume, inLanguage:'fr-BE', mainEntityOfPage: url,
+      datePublished: (d || versDate(a.dateCreation) || new Date()).toISOString(),
+      author: { '@type':'Person', name:'Céline Laruelle', url: BASE_URL + 'qui-suis-je.html' },
+      publisher: { '@type':'Person', name:'Céline Laruelle' },
+      image: BASE_URL + 'assets/og-image.jpg' });
+    document.head.appendChild(ld);
+
+    zone.innerHTML = `<p class="small-muted" style="margin-bottom:4px;">${esc(a.dateAffichage || '')} · Céline Laruelle, coach scolaire à Huy</p>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.6rem);">${esc(a.titre)}</h1>
+      <div class="article-corps">${esc(a.contenu)}</div>`;
+
+    const tous = await db.collection('blog_articles').where('publie','==',true).get();
+    const maintenant = new Date();
+    const autres = tous.docs.filter(x => x.id !== id).map(x => ({ id: x.id, ...x.data() }))
+      .filter(x => { const dx = versDate(x.datePublication); return !dx || dx <= maintenant; })
+      .sort((x, y) => (versDate(y.datePublication) || 0) - (versDate(x.datePublication) || 0)).slice(0, 4);
+    document.getElementById('autresArticles').innerHTML = autres.length
+      ? autres.map(x => `<li><a href="article.html?id=${esc(encodeURIComponent(x.id))}">${esc(x.titre)}</a></li>`).join('')
+      : '<li><a href="blog.html">Tous les articles du blog</a></li>';
+  }catch(err){
+    zone.innerHTML = '<p class="alert alert-error">Impossible de charger l\'article pour le moment.</p>';
+  }
+}
+chargerArticle();
+</script>
+</body>
+</html>
