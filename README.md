@@ -30,8 +30,8 @@ Site en deux parties :
 Ces deux comptes doivent être créés une seule fois, à la main, car aucun compte n'existe encore pour valider les autres :
 
 1. **Authentication > Users > Ajouter un utilisateur** :
-   - Email : `helenel@celinelaruelle.local` / mot de passe : `***SUPPRIMÉ***`
-   - Email : `celine@celinelaruelle.local` / mot de passe : `***SUPPRIMÉ***`
+   - Email : `helenel@celinelaruelle.local` / mot de passe :
+   - Email : `celine@celinelaruelle.local` / mot de passe : 
 2. Note l'UID généré pour chacun.
 3. Dans **Firestore**, crée à la main :
    - `users/{UID_HeleneL}` → `{ username: "HeleneL", role: "superadmin", email: "", derniereConnexion: null }`
