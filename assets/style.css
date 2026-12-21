@@ -405,3 +405,33 @@ h1.hero-eyebrow{font-family:var(--font-body); font-weight:400; font-size:.75rem;
 picture{display:contents;}
 .article-image{width:100%; height:auto; border-radius:var(--radius); margin:6px 0 16px; display:block;}
 .recette-annulee td:not(.actions-cell){opacity:.55; text-decoration:line-through;}
+
+/* ===================================================================
+   BLOG (V27) — liste façon « Cabots » : cadre horizontal, petite image,
+   titre, une ligne de résumé, « Lire plus » qui déplie l'article
+   =================================================================== */
+.blog-liste{display:flex; flex-direction:column; gap:16px;}
+.blog-item{background:var(--cream-light); border:1px solid var(--cream-shade); border-radius:14px; overflow:hidden; transition:box-shadow .15s ease;}
+.blog-item:hover, .blog-item.ouvert{box-shadow:0 10px 24px rgba(62,54,44,.10);}
+.blog-item-tete{display:flex; gap:18px; align-items:center; padding:16px;}
+.blog-item-vignette{flex:0 0 120px;}
+.blog-item-vignette img{width:120px; height:120px; object-fit:cover; border-radius:10px; display:block;}
+.blog-item-texte{min-width:0; flex:1; display:flex; flex-direction:column; gap:4px;}
+.blog-item-date{color:var(--gold); font-size:.75rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase;}
+.blog-item-titre{font-size:1.3rem; line-height:1.25; margin:0;}
+.blog-item-titre a{color:var(--brown-dark);}
+.blog-item-resume{margin:0; color:var(--brown-mid); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.blog-item-action{align-self:flex-start; background:none; border:0; padding:4px 0; margin-top:2px; font:inherit; color:var(--gold); font-weight:500; cursor:pointer;}
+.blog-item-action:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+.blog-item-fleche{display:inline-block; transition:transform .2s ease;}
+.blog-item.ouvert .blog-item-fleche{transform:rotate(180deg);}
+.blog-item-corps{padding:4px 24px 22px; border-top:1px solid var(--cream-shade);}
+.blog-item-corps .article-corps{margin-top:16px;}
+.blog-item-lien{margin:16px 0 0; font-size:.9rem;}
+@media(max-width:560px){
+  .blog-item-tete{gap:12px; padding:12px; align-items:flex-start;}
+  .blog-item-vignette{flex-basis:84px;}
+  .blog-item-vignette img{width:84px; height:84px;}
+  .blog-item-titre{font-size:1.1rem;}
+  .blog-item-corps{padding:4px 16px 18px;}
+}

@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V26**
+Version : **celinelaruelle V27**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -220,6 +220,7 @@ Copyright © Céline Laruelle. Copie du site et du code interdite (mentions lég
 ## 8. SEO (V24)
 
 - Adresse de base du site : `https://web-pub.github.io/celinelaruelle/`. Si un nom de domaine est ajouté, remplacer cette adresse dans les balises `canonical`, `og:*`, le JSON-LD de `index.html`, `article.html` (`BASE_URL`), `sitemap.xml` et `robots.txt`.
+- Liste du blog (V27) : cadre horizontal façon « Cabots » (vignette, titre, une ligne de résumé, « Lire plus » qui déplie l'article). Sans image, la vignette `assets/blog-defaut.jpg` (papillon) est utilisée.
 - Chaque article du blog a sa propre page : `article.html?id=<id Firestore>` (titre, description, données structurées BlogPosting).
 - Données structurées : ProfessionalService + Person (accueil), FAQPage (accompagnement).
 - Polices hébergées sur le site (plus de Google Fonts). Images en WebP avec repli JPG.

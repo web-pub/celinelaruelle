@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V26">
+<link rel="stylesheet" href="assets/style.css?v=V27">
 </head>
 <body>
 
@@ -73,7 +73,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V26"></script>
+<script src="assets/firebase-config.js?v=V27"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
 
@@ -98,20 +98,42 @@ async function chargerArticlesPublics(){
       zone.innerHTML = '<p class="small-muted">Aucun article publié pour le moment. Reviens bientôt !</p>';
       return;
     }
-    let html = '';
-    articles.forEach(a => {
+    /* Présentation façon « Cabots » (V27) : cadre horizontal, petite image,
+       titre, une ligne de résumé, « Lire plus » qui déplie l'article sur place.
+       Le titre mène aussi à la page de l'article (utile pour Google). */
+    zone.innerHTML = '<div class="blog-liste">' + articles.map((a, i) => {
       const lien = 'article.html?id=' + encodeURIComponent(a.id);
-      const extrait = (c => c.length > 220 ? c.slice(0, 220).replace(/\s\S*$/,'') + '…' : c)(String(a.contenu || '').replace(/\s+/g,' '));
-      const img = imageSure(a.image);
-      html += `<article class="card mt-24">
-        ${img ? `<a href="${esc(lien)}"><img src="${esc(img)}" alt="" class="article-image" width="1200" height="630" loading="lazy"></a>` : ''}
-        <p class="small-muted" style="margin-bottom:4px;">${esc(a.dateAffichage)}</p>
-        <h2 style="font-size:1.5rem;"><a href="${esc(lien)}">${esc(a.titre)}</a></h2>
-        <p class="article-extrait">${esc(extrait)}</p>
-        <a class="link-arrow" href="${esc(lien)}">Lire l'article →</a>
+      const resume = String(a.contenu || '').split(/\n/).map(l => l.trim()).filter(Boolean)[0] || '';
+      const img = imageSure(a.image) || 'assets/blog-defaut.jpg';
+      return `<article class="blog-item">
+        <div class="blog-item-tete">
+          <a href="${esc(lien)}" class="blog-item-vignette" tabindex="-1" aria-hidden="true"><img src="${esc(img)}" alt="" width="120" height="120" loading="lazy"></a>
+          <div class="blog-item-texte">
+            <span class="blog-item-date">${esc(a.dateAffichage || '')}</span>
+            <h2 class="blog-item-titre"><a href="${esc(lien)}">${esc(a.titre)}</a></h2>
+            <p class="blog-item-resume">${esc(resume)}</p>
+            <button type="button" class="blog-item-action" aria-expanded="false" aria-controls="corps-${i}">
+              <span class="blog-item-libelle">Lire plus</span> <span class="blog-item-fleche" aria-hidden="true">▾</span>
+            </button>
+          </div>
+        </div>
+        <div class="blog-item-corps" id="corps-${i}" hidden>
+          <div class="article-corps">${esc(a.contenu)}</div>
+          <p class="blog-item-lien"><a href="${esc(lien)}">Ouvrir l'article sur sa page →</a></p>
+        </div>
       </article>`;
+    }).join('') + '</div>';
+    zone.querySelectorAll('.blog-item-action').forEach(bouton => {
+      bouton.addEventListener('click', () => {
+        const article = bouton.closest('.blog-item');
+        const corps = article.querySelector('.blog-item-corps');
+        const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+        bouton.setAttribute('aria-expanded', String(!ouvert));
+        corps.hidden = ouvert;
+        article.classList.toggle('ouvert', !ouvert);
+        bouton.querySelector('.blog-item-libelle').textContent = ouvert ? 'Lire plus' : 'Réduire';
+      });
     });
-    zone.innerHTML = html;
   }catch(err){
     zone.innerHTML = `<div class="alert alert-error">Impossible de charger les articles pour le moment (${err.code || err.message || 'erreur inconnue'}).</div>`;
   }
