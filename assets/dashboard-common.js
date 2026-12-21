@@ -119,7 +119,8 @@ async function validerDemande(demandeId){
       username: username, raisonInitiale: d.raison || '', enfants: [],
       derniereConnexion: null, dateCreation: firebase.firestore.FieldValue.serverTimestamp()
     });
-    await ref.update({ statut: 'valide' });
+    // Le mot de passe ne reste que dans le coffre (lu par le Super Admin seul)
+    await ref.update({ statut: 'valide', motdepasse: firebase.firestore.FieldValue.delete() });
     alert("Compte membre créé. Identifiant : " + username);
     chargerMembres();
   }catch(err){
@@ -129,7 +130,7 @@ async function validerDemande(demandeId){
 
 async function refuserDemande(demandeId){
   if(!confirm("Refuser cette demande ?")) return;
-  await db.collection('demandes_inscription').doc(demandeId).update({ statut: 'refuse' });
+  await db.collection('demandes_inscription').doc(demandeId).update({ statut: 'refuse', motdepasse: firebase.firestore.FieldValue.delete() });
   chargerMembres();
 }
 

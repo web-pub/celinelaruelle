@@ -27,17 +27,22 @@ service cloud.firestore {
     // ---- users : fiche technique (rôle, dernière connexion) ----
     match /users/{uid} {
       allow read: if estSoiMeme(uid) || estAdminOuSuper();
-      allow create: if estAdminOuSuper();
-      allow update: if estSoiMeme(uid) &&
-                     request.resource.data.diff(resource.data).affectedKeys().hasOnly(['derniereConnexion'])
-                     || estAdminOuSuper();
+      // V22 : seul le Super Admin peut créer ou modifier un Admin / Super Admin.
+      // Un Admin ne gère que des membres, et ne peut jamais changer un rôle.
+      allow create: if estSuperAdmin() ||
+                     (estAdminOuSuper() && request.resource.data.role == 'membre');
+      allow update: if (estSoiMeme(uid) &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['derniereConnexion']))
+                     || estSuperAdmin()
+                     || (estAdminOuSuper() && resource.data.role == 'membre' && request.resource.data.role == 'membre');
       allow delete: if estSuperAdmin();
     }
 
     // ---- passwords_vault : UNIQUEMENT super admin (HeleneL) ----
     match /passwords_vault/{uid} {
       allow read: if estSuperAdmin();
-      allow create: if estAdminOuSuper();
+      allow create: if estSuperAdmin() ||
+                     (estAdminOuSuper() && request.resource.data.role == 'membre');
       allow update: if estSuperAdmin() ||
                      (estSoiMeme(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['derniereConnexion']));
       allow delete: if estSuperAdmin();
