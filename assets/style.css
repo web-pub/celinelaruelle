@@ -495,3 +495,21 @@ img, video, iframe, svg{max-width:100%;}
 .page-404 h1{font-size:clamp(1.8rem,4.5vw,2.6rem); margin-top:4px;}
 .cta-404{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;}
 @media(max-width:560px){ .cta-404{flex-direction:column; align-items:stretch;} .page-404 .grille-besoins{grid-template-columns:1fr 1fr; gap:10px;} .page-404 .lien-besoin{padding:14px; font-size:1rem;} }
+
+/* V33 : convention d'utilisation */
+.convention-texte{background:#fff; border:1px solid var(--cream-shade); border-radius:var(--radius); padding:18px 20px; max-height:55vh; overflow-y:auto; overflow-wrap:anywhere;}
+.convention-texte h3{margin:16px 0 6px; font-size:1.05rem;}
+.convention-texte h3:first-child{margin-top:0;}
+.convention-texte ul{padding-left:20px;}
+.conv-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.conv-actions .btn{min-height:44px;}
+.conv-accord{display:flex; gap:10px; align-items:flex-start; margin-top:14px;}
+.conv-accord input{width:auto; margin-top:4px;}
+.badge-conv{display:inline-block; padding:6px 12px; border-radius:999px; font-size:.85rem;}
+.badge-conv.ok{background:#E3EFE0; color:#2F5A2A;}
+.badge-conv.attente{background:#F6E7C8; color:#7A5718;}
+.conv-histo{padding:10px 0; border-bottom:1px solid var(--cream-shade); overflow-wrap:anywhere;}
+.conv-histo code{font-size:.72rem;}
+.modal.modal-convention{max-width:720px; max-height:92dvh;}
+.modal-convention .convention-texte{max-height:40dvh;}
+#conventionEditeur{width:100%; box-sizing:border-box; resize:vertical; font-family:inherit; font-size:16px;}

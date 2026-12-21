@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V32">
+<link rel="stylesheet" href="assets/style.css?v=V33">
 </head>
 <body class="app-shell">
 
@@ -37,6 +37,7 @@
     <button class="tab-btn" data-tab="blog" onclick="activerOnglet('blog')">Blog</button>
     <button class="tab-btn" data-tab="livres" onclick="activerOnglet('livres')">Livres</button>
     <button class="tab-btn" data-tab="contenu" onclick="activerOnglet('contenu')">Contenu</button>
+    <button class="tab-btn" data-tab="convention" onclick="activerOnglet('convention')">Convention</button>
     <button class="tab-btn" data-tab="motsdepasse" onclick="activerOnglet('motsdepasse')">Mots de passe</button>
   </div>
 
@@ -159,6 +160,27 @@
     <div class="toolbar"><h2 style="margin:0;">Mots de passe — réservé à HeleneL</h2></div>
     <div id="listeVault"></div>
   </section>
+  <section id="tab-convention" class="tab-panel">
+    <div class="toolbar"><h2 style="margin:0;">Convention d'utilisation du site</h2></div>
+    <div id="conventionStatut" class="mb-24"></div>
+    <div id="conventionTexte" class="convention-texte"><p class="small-muted">Chargement...</p></div>
+    <div class="conv-actions">
+      <button class="btn btn-outline" type="button" id="btnImprimerConvention">Imprimer / PDF</button>
+      <button class="btn hidden" type="button" id="btnSignerConvention">Lire et signer</button>
+    </div>
+    <!-- Rédaction d'une version : Super Admin uniquement (affiché par le
+         script, refusé par les règles Firestore pour tout autre compte). -->
+    <div id="conventionEdition" class="hidden mt-24">
+      <div class="divider"></div>
+      <h3>Publier une nouvelle version</h3>
+      <p class="small-muted">Mise en forme simple : une ligne qui commence par <code>## </code> devient un titre, <code>- </code> une puce, <code>**texte**</code> du gras. Chaque publication crée une version définitive : Céline devra la signer à sa prochaine connexion.</p>
+      <textarea id="conventionEditeur" rows="18"></textarea>
+      <button class="btn mt-24" type="button" id="btnPublierConvention">Publier comme nouvelle version</button>
+      <p id="conventionEditionStatut" class="small-muted"></p>
+      <h3 class="mt-24">Historique des versions</h3>
+      <div id="conventionHistorique"></div>
+    </div>
+  </section>
 </main>
 
 <footer><div class="container-wide" style="display:flex; justify-content:space-between; align-items:center;"><span class="small-muted">© <span id="an"></span> Hélène Laruelle</span><span id="versionTag2" class="small-muted"></span></div></footer>
@@ -166,16 +188,17 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V32"></script>
-<script src="assets/version.js?v=V32"></script>
-<script src="assets/auth.js?v=V32"></script>
-<script src="assets/dashboard-common.js?v=V32"></script>
-<script src="assets/vault.js?v=V32"></script>
+<script src="assets/firebase-config.js?v=V33"></script>
+<script src="assets/version.js?v=V33"></script>
+<script src="assets/auth.js?v=V33"></script>
+<script src="assets/dashboard-common.js?v=V33"></script>
+<script src="assets/convention.js?v=V33"></script>
+<script src="assets/vault.js?v=V33"></script>
 <script>
 document.getElementById('an').textContent = new Date().getFullYear();
 document.getElementById('versionTag').textContent = SITE_VERSION;
 document.getElementById('versionTag2').textContent = SITE_VERSION;
-protegerPage(['superadmin'], (user, data) => { chargerMembres(); });
+protegerPage(['superadmin'], (user, data) => { chargerMembres(); initConvention(data.role); });
 </script>
 </body>
 </html>

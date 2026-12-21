@@ -1245,6 +1245,7 @@ function activerOnglet(nom){
   if(nom === 'boutique') chargerBoutique();
   if(nom === 'blog') chargerBlog();
   if(nom === 'livres'){ chargerLivres(); }
+  if(nom === 'convention' && typeof chargerConvention === 'function') chargerConvention();
   if(nom === 'contenu') chargerContenuSite();
   if(nom === 'motsdepasse' && typeof chargerVault === 'function') chargerVault();
 }

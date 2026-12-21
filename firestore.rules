@@ -1,7 +1,7 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V32
+// Version du site : celinelaruelle V33
 // ===================================================================
 rules_version = '2';
 
@@ -144,6 +144,40 @@ service cloud.firestore {
     match /connexions_log/{id} {
       allow create: if estConnecte();
       allow read: if estAdminOuSuper();
+      allow update, delete: if false;
+    }
+
+    // ---- V33 : convention d'utilisation (reprise des Cabots) ----
+    // Versions : publiées par le Super Admin seul, sous la forme v{numero}.
+    // Une version publiée est DÉFINITIVE. Le texte n'est jamais dans le dépôt.
+    match /contrat_versions/{id} {
+      allow read: if estAdminOuSuper();
+      allow create: if estSuperAdmin()
+        && request.resource.data.keys().hasOnly(['numero', 'texte', 'empreinte', 'datePublication'])
+        && request.resource.data.numero is int && request.resource.data.numero >= 1
+        && id == 'v' + string(request.resource.data.numero)
+        && request.resource.data.texte is string
+        && request.resource.data.texte.size() >= 50 && request.resource.data.texte.size() <= 100000
+        && request.resource.data.empreinte is string && request.resource.data.empreinte.size() == 64
+        && request.resource.data.datePublication == request.time;
+      allow update, delete: if false;
+    }
+    // Signatures : par l'Admin (Céline) seule, une par version, date imposée
+    // par le serveur, empreinte identique à celle de la version. DÉFINITIVE.
+    match /contrat_acceptations/{id} {
+      allow read: if estAdminOuSuper();
+      allow create: if estConnecte() && monRole() == 'admin'
+        && request.resource.data.keys().hasOnly(['versionId', 'numero', 'empreinte', 'nomRepresentant', 'qualite', 'uid', 'navigateur', 'dateAcceptation'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.versionId == id
+        && exists(/databases/$(database)/documents/contrat_versions/$(id))
+        && request.resource.data.empreinte == get(/databases/$(database)/documents/contrat_versions/$(id)).data.empreinte
+        && request.resource.data.numero == get(/databases/$(database)/documents/contrat_versions/$(id)).data.numero
+        && request.resource.data.nomRepresentant is string
+        && request.resource.data.nomRepresentant.size() >= 2 && request.resource.data.nomRepresentant.size() <= 120
+        && request.resource.data.qualite is string && request.resource.data.qualite.size() <= 120
+        && request.resource.data.navigateur is string && request.resource.data.navigateur.size() <= 400
+        && request.resource.data.dateAcceptation == request.time;
       allow update, delete: if false;
     }
 

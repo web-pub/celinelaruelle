@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V32**
+Version : **celinelaruelle V33**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -266,3 +266,12 @@ Onglets des espaces privés sur plusieurs lignes (plus d'onglet caché hors de l
 ## 14. Google Search Console
 
 `googleba32b5e5b6a34871.html` (racine) : fichier de vérification Google Search Console pour la propriété `https://web-pub.github.io/celinelaruelle/`. Ne pas supprimer ni modifier, sinon la vérification est perdue.
+
+## V33 — Convention d'utilisation (reprise des Cabots)
+
+- Nouvel onglet **Convention** dans `admin.html` et `super.html` (script `assets/convention.js`).
+- Le Super Admin publie une version (texte + empreinte SHA-256). Une version publiée est définitive.
+- À sa connexion, Céline (Admin) voit une fenêtre bloquante tant que la dernière version n'est pas signée (seule autre issue : se déconnecter).
+- Céline voit seulement « signée ». La date, le nom et l'historique ne sont visibles que du Super Admin.
+- Nouvelles collections Firestore : `contrat_versions` (numero, texte, empreinte, datePublication) et `contrat_acceptations` (versionId, numero, empreinte, nomRepresentant, qualite, uid, navigateur, dateAcceptation). Ni modification ni suppression possibles.
+- Le texte de la convention est stocké dans Firestore, jamais dans ce dépôt (public).
