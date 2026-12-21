@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V25">
+<link rel="stylesheet" href="assets/style.css?v=V26">
 </head>
 <body class="app-shell">
 
@@ -79,6 +79,18 @@
     </div>
     <div id="listeVentes"></div>
 
+    <div class="toolbar mt-24">
+      <h2 style="margin:0;">Livre des recettes</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <select id="rec_annee" onchange="chargerRecettes()" style="width:auto;"></select>
+        <button class="btn" onclick="ouvrirModalRecette()">+ Ajouter une recette</button>
+        <button class="btn btn-outline" onclick="exporterRecettes()">Exporter pour Excel</button>
+      </div>
+    </div>
+    <p class="small-muted">Chaque somme reçue pour l'activité, au jour le jour et dans l'ordre. Numéro continu par année (R2026-001…). Une modification ou une annulation reste tracée.</p>
+    <div id="listeRecettes"></div>
+    <div id="totauxRecettes" class="mt-24"></div>
+
     <details class="settings-block mt-24">
       <summary>Paramètres — Catégories de charges</summary>
       <div class="mt-24">
@@ -140,10 +152,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V25"></script>
-<script src="assets/version.js?v=V25"></script>
-<script src="assets/auth.js?v=V25"></script>
-<script src="assets/dashboard-common.js?v=V25"></script>
+<script src="assets/firebase-config.js?v=V26"></script>
+<script src="assets/version.js?v=V26"></script>
+<script src="assets/auth.js?v=V26"></script>
+<script src="assets/dashboard-common.js?v=V26"></script>
 <script>
 document.getElementById('an').textContent = new Date().getFullYear();
 document.getElementById('versionTag').textContent = SITE_VERSION;

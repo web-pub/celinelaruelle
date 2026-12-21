@@ -404,3 +404,4 @@ h1.hero-eyebrow{font-family:var(--font-body); font-weight:400; font-size:.75rem;
 .hero-photo, .livre-cover{height:auto;}
 picture{display:contents;}
 .article-image{width:100%; height:auto; border-radius:var(--radius); margin:6px 0 16px; display:block;}
+.recette-annulee td:not(.actions-cell){opacity:.55; text-decoration:line-through;}

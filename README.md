@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V25**
+Version : **celinelaruelle V26**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -224,3 +224,20 @@ Copyright © Céline Laruelle. Copie du site et du code interdite (mentions lég
 - Données structurées : ProfessionalService + Person (accueil), FAQPage (accompagnement).
 - Polices hébergées sur le site (plus de Google Fonts). Images en WebP avec repli JPG.
 - Pages privées (connexion, admin, membre) en `noindex`.
+
+## 9. Livre des recettes (V26)
+
+Collection `compta_recettes` (Admin et Super Admin) : journal chronologique des sommes encaissées.
+
+| Champ | Contenu |
+|---|---|
+| numero | R<année>-001, continu par année (compteur `config/compteur_recettes_<année>`) |
+| date | date d'encaissement (AAAA-MM-JJ) |
+| client, description | client et prestation |
+| refPiece | n° de facture ou de reçu (facultatif) |
+| modePaiement | Virement, Espèces, Bancontact, Payconiq, Autre |
+| montant | montant reçu en € |
+| statut | `valide` ou `annulee` |
+| historique | liste {le, par, action, detail} : création, modification (motif obligatoire), annulation (motif obligatoire) |
+
+Seule la dernière recette de l'année peut être supprimée (son numéro est réutilisé). Les autres sont annulées : le numéro reste, le montant ne compte plus. Export CSV pour Excel (séparateur `;`, virgule décimale).

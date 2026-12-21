@@ -1,7 +1,7 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V25
+// Version du site : celinelaruelle V26
 // ===================================================================
 rules_version = '2';
 
@@ -84,6 +84,10 @@ service cloud.firestore {
       allow read, write: if estAdminOuSuper();
     }
     match /compta_categories/{id} {
+      allow read, write: if estAdminOuSuper();
+    }
+    // V26 : livre des recettes (journal chronologique des encaissements)
+    match /compta_recettes/{id} {
       allow read, write: if estAdminOuSuper();
     }
 

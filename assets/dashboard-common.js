@@ -377,6 +377,7 @@ async function supprimerCreneau(id){
 
 /* ---------------------- ONGLET COMPTA ---------------------- */
 async function chargerCompta(){
+  chargerRecettes();
   const zoneAchats = document.getElementById('listeAchats');
   const zoneVentes = document.getElementById('listeVentes');
   if(!zoneAchats || !zoneVentes) return;
@@ -626,6 +627,181 @@ async function supprimerVente(venteId){
   await ref.delete();
   await libererDernierNumero('compteur_factures', annee, rang);
   chargerCompta();
+}
+
+/* ---- Livre des recettes (V26) ----
+   Journal chronologique des sommes encaissées pour l'activité.
+   Numéro continu par année : R2026-001. On ne supprime que la dernière recette
+   de l'année ; les autres sont annulées (le numéro reste, le montant ne compte plus).
+   Chaque création, modification ou annulation est notée dans "historique". */
+const MODES_PAIEMENT = ['Virement', 'Espèces', 'Bancontact', 'Payconiq', 'Autre'];
+
+function formaterNumeroRecette(annee, rang){ return 'R' + annee + '-' + String(rang).padStart(3,'0'); }
+function auteurActuel(){ const u = auth.currentUser; return u ? (u.email || '').replace('@celinelaruelle.local','') : 'inconnu'; }
+function ligneHistorique(action, detail){ return { le: new Date().toISOString(), par: auteurActuel(), action, detail: detail || '' }; }
+
+function remplirAnneesRecettes(){
+  const sel = document.getElementById('rec_annee');
+  if(!sel || sel.options.length) return;
+  const an = new Date().getFullYear();
+  for(let a = an + 1; a >= an - 6; a--) sel.add(new Option(a, a, false, a === an));
+}
+
+async function recettesDeLAnnee(annee){
+  const snap = await db.collection('compta_recettes').get();
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }))
+    .filter(r => anneeDe(r.date) === annee)
+    .sort((a, b) => (rangDepuisNumero(a.numero) || 0) - (rangDepuisNumero(b.numero) || 0));
+}
+
+async function chargerRecettes(){
+  const zone = document.getElementById('listeRecettes');
+  if(!zone) return;
+  remplirAnneesRecettes();
+  const annee = parseInt(document.getElementById('rec_annee').value, 10);
+  const recettes = await recettesDeLAnnee(annee);
+  if(!recettes.length){
+    zone.innerHTML = `<p class="small-muted">Aucune recette en ${annee}.</p>`;
+    document.getElementById('totauxRecettes').innerHTML = '';
+    return;
+  }
+  let rows = '';
+  recettes.forEach(r => {
+    const annulee = r.statut === 'annulee';
+    rows += `<tr${annulee ? ' class="recette-annulee"' : ''}>
+      <td><strong>${esc(r.numero)}</strong></td><td>${esc(r.date)}</td><td>${esc(r.client)}</td><td>${esc(r.description)}</td>
+      <td>${esc(r.refPiece || '—')}</td><td>${esc(r.modePaiement)}</td><td>${esc(formatMontant(r.montant))}</td>
+      <td class="actions-cell">${annulee
+        ? `<span class="pill pill-attente">Annulée</span>`
+        : `<button class="btn btn-sm btn-outline" onclick="ouvrirModalRecette(${jsArg(r.id)})">Modifier</button>
+           <button class="btn btn-sm btn-danger" onclick="supprimerRecette(${jsArg(r.id)})">Supprimer</button>`}
+        <button class="btn btn-sm btn-outline" onclick="voirHistoriqueRecette(${jsArg(r.id)})">Historique</button></td></tr>`;
+  });
+  zone.innerHTML = `<div class="table-wrap"><table><thead><tr><th>N°</th><th>Date</th><th>Client</th><th>Prestation</th><th>Pièce</th><th>Paiement</th><th>Montant</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+
+  // Totaux : année, par mode de paiement, par mois
+  const valides = recettes.filter(r => r.statut !== 'annulee');
+  const total = valides.reduce((s, r) => s + (Number(r.montant) || 0), 0);
+  const parMode = {}; const parMois = Array(12).fill(0);
+  valides.forEach(r => {
+    parMode[r.modePaiement] = (parMode[r.modePaiement] || 0) + (Number(r.montant) || 0);
+    const m = parseInt(String(r.date).slice(5,7), 10); if(m >= 1 && m <= 12) parMois[m-1] += Number(r.montant) || 0;
+  });
+  const mois = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  document.getElementById('totauxRecettes').innerHTML = `
+    <div class="grid-2">
+      <div class="card"><h3>Total ${annee}</h3><p class="stat-number" style="font-size:2rem;">${esc(formatMontant(total))}</p>
+        <p class="small-muted">${valides.length} recette(s) · ${recettes.length - valides.length} annulée(s)</p>
+        <div class="table-wrap"><table><thead><tr><th>Mode de paiement</th><th>Total</th></tr></thead><tbody>
+          ${Object.keys(parMode).sort().map(k => `<tr><td>${esc(k)}</td><td>${esc(formatMontant(parMode[k]))}</td></tr>`).join('')}
+        </tbody></table></div></div>
+      <div class="card"><h3>Par mois</h3><div class="table-wrap"><table><thead><tr><th>Mois</th><th>Total</th></tr></thead><tbody>
+        ${parMois.map((v, i) => v ? `<tr><td>${mois[i]}</td><td>${esc(formatMontant(v))}</td></tr>` : '').join('')}
+      </tbody></table></div></div>
+    </div>`;
+}
+
+async function ouvrirModalRecette(recetteId){
+  let r = { date: new Date().toISOString().slice(0,10), modePaiement: 'Virement' };
+  if(recetteId){ const snap = await db.collection('compta_recettes').doc(recetteId).get(); r = snap.data() || r; }
+  const ventes = await db.collection('compta_ventes').get();
+  const numerosFactures = ventes.docs.map(d => d.data().numeroFacture).filter(Boolean).sort().reverse();
+  ouvrirModal(`
+    <h2>${recetteId ? 'Modifier la recette ' + esc(r.numero) : 'Ajouter une recette'}</h2>
+    <div id="alerteModal" class="alert alert-error hidden"></div>
+    <label>Date d'encaissement</label><input id="re_date" type="date" value="${esc(r.date)}">
+    <label>Client</label><input id="re_client" value="${esc(r.client)}" placeholder="Nom du client">
+    <label>Prestation</label><input id="re_description" value="${esc(r.description)}" placeholder="Ex. Séance de coaching scolaire">
+    <label>Pièce justificative (facultatif)</label><input id="re_piece" value="${esc(r.refPiece)}" list="re_factures" placeholder="N° de facture ou de reçu">
+    <datalist id="re_factures">${numerosFactures.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    <label>Mode de paiement</label>
+    <select id="re_mode">${MODES_PAIEMENT.map(m => `<option ${m === r.modePaiement ? 'selected' : ''}>${m}</option>`).join('')}</select>
+    <label>Montant reçu (€)</label><input id="re_montant" type="number" step="0.01" min="0" value="${esc(r.montant ?? '')}">
+    ${recetteId ? `<label>Motif de la modification</label><input id="re_motif" placeholder="Ex. erreur de montant">
+      <p class="field-hint">Le numéro ne change pas. L'ancienne version est gardée dans l'historique.</p>` : ''}
+    <div class="text-center mt-24">
+      <button class="btn" onclick="enregistrerRecette(${jsArg(recetteId || '')})">${recetteId ? 'Enregistrer' : 'Ajouter'}</button>
+      <button class="btn btn-outline" onclick="fermerModal()">Annuler</button>
+    </div>
+  `);
+}
+
+async function enregistrerRecette(recetteId){
+  const v = id => document.getElementById(id).value.trim();
+  const donnees = { date: v('re_date'), client: v('re_client'), description: v('re_description'),
+                    refPiece: v('re_piece'), modePaiement: v('re_mode'), montant: Math.round(parseFloat(v('re_montant') || '0') * 100) / 100 };
+  if(!donnees.date || !donnees.client || !donnees.description || !(donnees.montant > 0)){
+    afficherAlerte('alerteModal', "Merci de compléter la date, le client, la prestation et un montant supérieur à 0."); return;
+  }
+  try{
+    if(recetteId){
+      const motif = v('re_motif');
+      if(!motif){ afficherAlerte('alerteModal', "Merci d'indiquer le motif de la modification."); return; }
+      const ref = db.collection('compta_recettes').doc(recetteId);
+      const avant = (await ref.get()).data();
+      if(anneeDe(donnees.date) !== anneeDe(avant.date)){ afficherAlerte('alerteModal', "La date doit rester dans la même année que le numéro " + avant.numero + "."); return; }
+      const changes = ['date','client','description','refPiece','modePaiement','montant']
+        .filter(k => String(avant[k] ?? '') !== String(donnees[k] ?? ''))
+        .map(k => `${k} : ${avant[k] ?? ''} → ${donnees[k]}`).join(' ; ');
+      await ref.update({ ...donnees, historique: firebase.firestore.FieldValue.arrayUnion(ligneHistorique('modification', motif + (changes ? ' (' + changes + ')' : ''))) });
+    }else{
+      const annee = anneeDe(donnees.date);
+      donnees.numero = formaterNumeroRecette(annee, await prochainNumero('compteur_recettes', annee));
+      donnees.statut = 'valide';
+      donnees.historique = [ligneHistorique('création')];
+      await db.collection('compta_recettes').add(donnees);
+      const sel = document.getElementById('rec_annee'); if(sel) sel.value = annee;
+    }
+    fermerModal();
+    chargerRecettes();
+  }catch(err){ afficherAlerte('alerteModal', traduireErreur(err)); }
+}
+
+/* Dernière recette de l'année : suppression réelle (le numéro est réutilisé).
+   Autre recette : annulation tracée, pour garder la numérotation continue. */
+async function supprimerRecette(recetteId){
+  const ref = db.collection('compta_recettes').doc(recetteId);
+  const r = (await ref.get()).data() || {};
+  const annee = anneeDe(r.date); const rang = rangDepuisNumero(r.numero);
+  const compteur = await db.collection('config').doc('compteur_recettes_' + annee).get();
+  const estDerniere = compteur.exists && compteur.data().dernier === rang;
+  if(estDerniere){
+    if(!confirm(`Supprimer la recette ${r.numero} — ${r.client}, ${formatMontant(r.montant)} ?\nC'est la dernière de ${annee} : son numéro sera réutilisé.`)) return;
+    await ref.delete();
+    await libererDernierNumero('compteur_recettes', annee, rang);
+  }else{
+    const motif = prompt(`La recette ${r.numero} n'est pas la dernière de ${annee}.\nElle sera annulée : le numéro reste dans le livre, le montant ne compte plus.\n\nMotif de l'annulation :`);
+    if(motif === null) return;
+    if(!motif.trim()){ alert("Le motif est obligatoire."); return; }
+    await ref.update({ statut: 'annulee', historique: firebase.firestore.FieldValue.arrayUnion(ligneHistorique('annulation', motif.trim())) });
+  }
+  chargerRecettes();
+}
+
+async function voirHistoriqueRecette(recetteId){
+  const r = (await db.collection('compta_recettes').doc(recetteId).get()).data() || {};
+  const lignes = (r.historique || []).map(h => `<tr><td>${esc(new Date(h.le).toLocaleString('fr-BE'))}</td><td>${esc(h.par)}</td><td>${esc(h.action)}</td><td>${esc(h.detail)}</td></tr>`).join('');
+  ouvrirModal(`<h2>Historique ${esc(r.numero)}</h2>
+    <div class="table-wrap"><table><thead><tr><th>Quand</th><th>Qui</th><th>Action</th><th>Détail</th></tr></thead><tbody>${lignes || '<tr><td colspan="4">Aucun historique.</td></tr>'}</tbody></table></div>
+    <div class="text-center mt-24"><button class="btn btn-outline" onclick="fermerModal()">Fermer</button></div>`);
+}
+
+/* Export CSV pour Excel (séparateur ; et virgule décimale, format belge) */
+async function exporterRecettes(){
+  const annee = parseInt(document.getElementById('rec_annee').value, 10);
+  const recettes = await recettesDeLAnnee(annee);
+  const cel = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+  const num = n => (Number(n) || 0).toFixed(2).replace('.', ',');
+  const lignes = [['N°','Date','Client','Prestation','Pièce','Mode de paiement','Montant (€)','Statut'].map(cel).join(';')];
+  let total = 0;
+  recettes.forEach(r => {
+    if(r.statut !== 'annulee') total += Number(r.montant) || 0;
+    lignes.push([r.numero, r.date, r.client, r.description, r.refPiece, r.modePaiement, num(r.montant), r.statut === 'annulee' ? 'Annulée' : 'Valide'].map(cel).join(';'));
+  });
+  lignes.push(['','','','','','Total ' + annee, num(total), ''].map(cel).join(';'));
+  const blob = new Blob(['\ufeff' + lignes.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'livre-des-recettes-' + annee + '.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 /* ---------------------- ONGLET BOUTIQUE ---------------------- */
