@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V29**
+Version : **celinelaruelle V30**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -250,3 +250,7 @@ L'onglet Compta (Admin et Super Admin) a 4 sous-onglets : P&L, Achats (avec les 
 ## 11. Part déductible (V29)
 
 Achats : colonne « Montant déductible » = montant TVAC × % de déductibilité (biens amortissables : total et montant par an). P&L : détail des charges de l'année par catégorie (montant de l'année, %, montant déductible). Le % est celui enregistré sur l'achat au moment de l'encodage.
+
+## 12. Smartphone (V30)
+
+Onglets des espaces privés sur plusieurs lignes (plus d'onglet caché hors de l'écran). Corrections Safari iPhone : champs de date et listes déroulantes limités à la largeur de l'écran, `overflow-x:hidden` en repli quand `clip` n'est pas reconnu, pas d'agrandissement automatique du texte. Fenêtres limitées à la hauteur réelle de l'écran (`dvh`).
