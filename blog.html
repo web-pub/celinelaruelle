@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blog — Céline Laruelle</title>
 <meta name="description" content="Conseils, réflexions et actualités de Céline Laruelle, coach scolaire à Huy.">
-<link rel="stylesheet" href="assets/style.css?v=V22">
+<link rel="stylesheet" href="assets/style.css?v=V23">
 </head>
 <body>
 
@@ -58,7 +58,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V22"></script>
+<script src="assets/firebase-config.js?v=V23"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
 
@@ -70,9 +70,17 @@ async function chargerArticlesPublics(){
       zone.innerHTML = '<p class="small-muted">Aucun article publié pour le moment. Reviens bientôt !</p>';
       return;
     }
+    /* Publication programmée : un article n'apparaît qu'à partir de sa date de mise en ligne */
+    const versDate = v => !v ? null : (v.toDate ? v.toDate() : (typeof v.seconds === 'number' ? new Date(v.seconds * 1000) : new Date(v)));
+    const maintenant = new Date();
     const articles = snap.docs
       .map(doc => doc.data())
-      .sort((a, b) => (b.dateCreation?.toMillis?.() || 0) - (a.dateCreation?.toMillis?.() || 0));
+      .filter(a => { const d = versDate(a.datePublication); return !d || d <= maintenant; })
+      .sort((a, b) => (versDate(b.datePublication) || versDate(b.dateCreation) || 0) - (versDate(a.datePublication) || versDate(a.dateCreation) || 0));
+    if(!articles.length){
+      zone.innerHTML = '<p class="small-muted">Aucun article publié pour le moment. Reviens bientôt !</p>';
+      return;
+    }
     let html = '';
     articles.forEach(a => {
       html += `<article class="card mt-24">

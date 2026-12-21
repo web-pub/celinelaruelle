@@ -692,66 +692,124 @@ async function supprimerProduit(id){
 }
 
 /* ---------------------- ONGLET BLOG ---------------------- */
+/* Publication programmée (V23) : un article "publie" n'apparaît sur blog.html
+   qu'à partir de sa datePublication. Brouillon = publie:false. */
+const HEURE_PUBLICATION = { h: 20, m: 30 };   // dimanche 20h30
+const ECART_JOURS = 14;                        // un article toutes les 2 semaines
+
+function tsVersDate(v){
+  if(!v) return null;
+  if(typeof v.toDate === 'function') return v.toDate();
+  if(typeof v.seconds === 'number') return new Date(v.seconds * 1000);
+  const d = new Date(v); return isNaN(d) ? null : d;
+}
+function dateVersInputLocal(d){
+  const p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function formatDateHeure(d){
+  return d ? d.toLocaleDateString('fr-BE', { weekday:'short', day:'2-digit', month:'2-digit', year:'numeric' }) + ' ' +
+             d.toLocaleTimeString('fr-BE', { hour:'2-digit', minute:'2-digit' }) : '—';
+}
+function prochainDimancheSoir(apres){
+  const d = new Date(apres); d.setHours(HEURE_PUBLICATION.h, HEURE_PUBLICATION.m, 0, 0);
+  while(d.getDay() !== 0 || d <= apres) d.setDate(d.getDate() + 1);
+  return d;
+}
+/* Prochain créneau libre : 2 semaines après le dernier article programmé, sinon dimanche prochain */
+async function prochaineDateLibre(){
+  const snap = await db.collection('blog_articles').get();
+  let derniere = null;
+  snap.forEach(doc => { const d = tsVersDate(doc.data().datePublication); if(d && (!derniere || d > derniere)) derniere = d; });
+  const maintenant = new Date();
+  if(!derniere || derniere < maintenant) return prochainDimancheSoir(maintenant);
+  const d = new Date(derniere); d.setDate(d.getDate() + ECART_JOURS); d.setHours(HEURE_PUBLICATION.h, HEURE_PUBLICATION.m, 0, 0); return d;
+}
+function statutArticle(a){
+  if(!a.publie) return { cle:'brouillon', html:'<span class="pill pill-attente">Brouillon</span>' };
+  const d = tsVersDate(a.datePublication);
+  if(d && d > new Date()) return { cle:'programme', html:'<span class="pill pill-categorie">Programmé</span>' };
+  return { cle:'publie', html:'<span class="pill pill-valide">En ligne</span>' };
+}
+
 async function chargerBlog(){
   const zone = document.getElementById('listeArticles');
   if(!zone) return;
   zone.innerHTML = '<p class="small-muted">Chargement...</p>';
-  const snap = await db.collection('blog_articles').orderBy('dateCreation','desc').get();
+  const snap = await db.collection('blog_articles').get();
   if(snap.empty){ zone.innerHTML = '<p class="small-muted">Aucun article pour le moment.</p>'; return; }
+  const articles = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+    .sort((a, b) => (tsVersDate(b.datePublication) || tsVersDate(b.dateCreation) || 0) - (tsVersDate(a.datePublication) || tsVersDate(a.dateCreation) || 0));
   let rows = '';
-  snap.forEach(doc => {
-    const a = doc.data();
+  articles.forEach(a => {
+    const st = statutArticle(a);
     rows += `<tr>
       <td>${esc(a.titre)}</td>
-      <td>${a.publie ? '<span class="pill pill-valide">Publié</span>' : '<span class="pill pill-attente">Brouillon</span>'}</td>
-      <td>${esc(a.dateAffichage || '—')}</td>
-      <td>
-        <button class="btn btn-sm btn-outline" onclick="ouvrirModalArticle(${jsArg(doc.id)})">Modifier</button>
-        <button class="btn btn-sm" onclick="basculerPublicationArticle(${jsArg(doc.id)}, ${!a.publie})">${a.publie ? 'Dépublier' : 'Publier'}</button>
-        <button class="btn btn-sm btn-danger" onclick="supprimerArticle(${jsArg(doc.id)})">Supprimer</button>
+      <td>${st.html}</td>
+      <td>${esc(a.datePublication ? formatDateHeure(tsVersDate(a.datePublication)) : (a.dateAffichage || '—'))}</td>
+      <td class="actions-cell">
+        <button class="btn btn-sm btn-outline" onclick="ouvrirModalArticle(${jsArg(a.id)})">Modifier</button>
+        ${a.publie
+          ? `<button class="btn btn-sm btn-outline" onclick="depublierArticle(${jsArg(a.id)})">Repasser en brouillon</button>`
+          : `<button class="btn btn-sm" onclick="ouvrirModalArticle(${jsArg(a.id)})">Programmer</button>`}
+        <button class="btn btn-sm btn-danger" onclick="supprimerArticle(${jsArg(a.id)})">Supprimer</button>
       </td>
     </tr>`;
   });
-  zone.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Titre</th><th>Statut</th><th>Date</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  zone.innerHTML = `<p class="small-muted mb-24">Un article programmé se met en ligne tout seul à la date indiquée. Rythme conseillé : le dimanche à 20h30, toutes les deux semaines.</p>
+    <div class="table-wrap"><table><thead><tr><th>Titre</th><th>Statut</th><th>Mise en ligne</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 async function ouvrirModalArticle(articleId){
-  let a = { titre:'', contenu:'' };
+  let a = { titre:'', contenu:'', publie:false };
   if(articleId){
     const snap = await db.collection('blog_articles').doc(articleId).get();
     a = snap.data();
   }
+  const dateProposee = tsVersDate(a.datePublication) || await prochaineDateLibre();
   ouvrirModal(`
-    <h2>${articleId ? 'Modifier' : 'Nouvel'} article</h2>
+    <h2>${articleId ? 'Modifier l\'article' : 'Nouvel article'}</h2>
     <div id="alerteModal" class="alert alert-error hidden"></div>
     <label>Titre</label><input id="bl_titre" value="${esc(a.titre)}">
-    <label>Contenu</label><textarea id="bl_contenu" rows="8">${esc(a.contenu)}</textarea>
+    <label>Contenu</label><textarea id="bl_contenu" rows="12">${esc(a.contenu)}</textarea>
+    <p class="field-hint">Une ligne vide sépare deux paragraphes.</p>
+    <label>Mise en ligne le</label><input id="bl_date" type="datetime-local" value="${esc(dateVersInputLocal(dateProposee))}">
+    <p class="field-hint">Date proposée : prochain dimanche libre à 20h30. Pour publier tout de suite, choisis la date et l'heure du moment.</p>
     <div class="text-center mt-24">
-      <button class="btn" onclick="enregistrerArticle(${jsArg(articleId||'')})">Enregistrer</button>
+      <button class="btn" onclick="enregistrerArticle(${jsArg(articleId||'')}, true)">${a.publie ? 'Enregistrer' : 'Programmer'}</button>
+      ${a.publie ? '' : `<button class="btn btn-outline" onclick="enregistrerArticle(${jsArg(articleId||'')}, false)">Garder en brouillon</button>`}
       <button class="btn btn-outline" onclick="fermerModal()">Annuler</button>
     </div>
   `);
 }
 
-async function enregistrerArticle(articleId){
+async function enregistrerArticle(articleId, programmer){
   const titre = document.getElementById('bl_titre').value.trim();
   const contenu = document.getElementById('bl_contenu').value.trim();
+  const dateSaisie = document.getElementById('bl_date').value;
   if(!titre || !contenu){ afficherAlerte('alerteModal', "Merci de compléter le titre et le contenu."); return; }
-  const dateAffichage = new Date().toLocaleDateString('fr-BE');
-  if(articleId){
-    await db.collection('blog_articles').doc(articleId).update({ titre, contenu });
-  }else{
-    await db.collection('blog_articles').add({
-      titre, contenu, publie:false, dateAffichage,
-      dateCreation: firebase.firestore.FieldValue.serverTimestamp()
-    });
+  if(programmer && !dateSaisie){ afficherAlerte('alerteModal', "Merci d'indiquer la date de mise en ligne."); return; }
+  const donnees = { titre, contenu };
+  if(dateSaisie){
+    const d = new Date(dateSaisie);
+    donnees.datePublication = firebase.firestore.Timestamp.fromDate(d);
+    donnees.dateAffichage = d.toLocaleDateString('fr-BE');
   }
-  fermerModal();
-  chargerBlog();
+  if(programmer) donnees.publie = true;
+  try{
+    if(articleId){
+      await db.collection('blog_articles').doc(articleId).update(donnees);
+    }else{
+      await db.collection('blog_articles').add({ publie:false, ...donnees, dateCreation: firebase.firestore.FieldValue.serverTimestamp() });
+    }
+    fermerModal();
+    chargerBlog();
+  }catch(err){ afficherAlerte('alerteModal', traduireErreur(err)); }
 }
 
-async function basculerPublicationArticle(articleId, publie){
-  await db.collection('blog_articles').doc(articleId).update({ publie });
+async function depublierArticle(articleId){
+  if(!confirm("Retirer cet article du blog et le repasser en brouillon ?")) return;
+  await db.collection('blog_articles').doc(articleId).update({ publie:false });
   chargerBlog();
 }
 

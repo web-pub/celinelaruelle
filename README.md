@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V22**
+Version : **celinelaruelle V23**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -167,9 +167,12 @@ Les commandes de livres se font via la **Boutique** (voir `boutique_produits` et
 | Champ | Type | Description |
 |---|---|---|
 | titre, contenu | string | contenu de l'article |
-| publie | boolean | `true` = visible sur la page publique `blog.html` |
+| publie | boolean | `true` = publié ou programmé ; `false` = brouillon |
+| datePublication | timestamp | mise en ligne automatique à cette date (V23) ; rythme conseillé : dimanche 20h30, toutes les 2 semaines |
 | dateAffichage | string | date lisible affichée sur le blog |
 | dateCreation | timestamp | pour le tri |
+
+Note : un article programmé est déjà lisible via l'API Firestore avant sa date (seul l'affichage du blog attend la date). Ne rien programmer de confidentiel.
 
 ⚠️ La première fois que la page `blog.html` charge les articles publiés, Firestore peut demander de créer un **index composite** (champ `publie` + tri par `dateCreation`) : un lien apparaît directement dans la console du navigateur (F12) pour le créer en un clic.
 
