@@ -1240,3 +1240,19 @@ function etiqueterTableaux(racine){
   });
 }
 new MutationObserver(() => etiqueterTableaux()).observe(document.documentElement, { childList: true, subtree: true });
+
+/* ---- Compta en 4 sous-onglets (V28) : P&L, Achats, Ventes, Livre des recettes.
+   Le dernier sous-onglet ouvert est retenu pendant la session. ---- */
+function activerSousOngletCompta(nom){
+  document.querySelectorAll('#tab-compta .sous-onglet').forEach(b => {
+    const actif = b.dataset.sous === nom;
+    b.classList.toggle('active', actif);
+    b.setAttribute('aria-selected', String(actif));
+  });
+  document.querySelectorAll('#tab-compta .sous-panneau').forEach(p => p.classList.toggle('active', p.id === 'compta-' + nom));
+  try{ sessionStorage.setItem('comptaSousOnglet', nom); }catch(e){}
+}
+document.addEventListener('DOMContentLoaded', () => {
+  let nom = null; try{ nom = sessionStorage.getItem('comptaSousOnglet'); }catch(e){}
+  if(nom && document.getElementById('compta-' + nom)) activerSousOngletCompta(nom);
+});

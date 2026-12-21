@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V27">
+<link rel="stylesheet" href="assets/style.css?v=V28">
 </head>
 <body class="app-shell">
 
@@ -61,54 +61,68 @@
   </section>
 
   <section id="tab-compta" class="tab-panel">
-    <div class="toolbar">
-      <h2 style="margin:0;">P&amp;L simplifié</h2>
-      <select id="pl_annee" onchange="calculerPL()" style="width:auto;"></select>
+    <div class="sous-onglets" role="tablist" aria-label="Compta">
+      <button class="sous-onglet active" data-sous="pl" onclick="activerSousOngletCompta('pl')">P&amp;L</button>
+      <button class="sous-onglet" data-sous="achats" onclick="activerSousOngletCompta('achats')">Achats</button>
+      <button class="sous-onglet" data-sous="ventes" onclick="activerSousOngletCompta('ventes')">Ventes</button>
+      <button class="sous-onglet" data-sous="recettes" onclick="activerSousOngletCompta('recettes')">Livre des recettes</button>
     </div>
-    <div id="resultatPL" class="mb-24"><p class="small-muted">Chargement...</p></div>
 
-    <div class="toolbar mt-24">
-      <h2 style="margin:0;">Achats</h2>
-      <button class="btn" onclick="ouvrirModalAchat()">+ Ajouter un achat</button>
-    </div>
-    <div id="listeAchats"></div>
-
-    <div class="toolbar mt-24">
-      <h2 style="margin:0;">Ventes</h2>
-      <button class="btn" onclick="ouvrirModalVente()">+ Ajouter une vente</button>
-    </div>
-    <div id="listeVentes"></div>
-
-    <div class="toolbar mt-24">
-      <h2 style="margin:0;">Livre des recettes</h2>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <select id="rec_annee" onchange="chargerRecettes()" style="width:auto;"></select>
-        <button class="btn" onclick="ouvrirModalRecette()">+ Ajouter une recette</button>
-        <button class="btn btn-outline" onclick="exporterRecettes()">Exporter pour Excel</button>
+    <div class="sous-panneau active" id="compta-pl">
+      <div class="toolbar">
+        <h2 style="margin:0;">P&amp;L simplifié</h2>
+        <select id="pl_annee" onchange="calculerPL()" style="width:auto;"></select>
       </div>
+      <div id="resultatPL" class="mb-24"><p class="small-muted">Chargement...</p></div>
     </div>
-    <p class="small-muted">Chaque somme reçue pour l'activité, au jour le jour et dans l'ordre. Numéro continu par année (R2026-001…). Une modification ou une annulation reste tracée.</p>
-    <div id="listeRecettes"></div>
-    <div id="totauxRecettes" class="mt-24"></div>
 
-    <details class="settings-block mt-24">
-      <summary>Paramètres — Catégories de charges</summary>
-      <div class="mt-24">
-        <p class="small-muted">Une fois vos catégories bien encodées, vous n'aurez normalement plus besoin d'y toucher. Disponible depuis Admin et Super Admin.</p>
-        <div id="listeCategories"></div>
-        <div class="divider"></div>
-        <h3>Nouvelle catégorie</h3>
-        <div id="alerteCategorie" class="alert alert-error hidden"></div>
-        <label>Nom</label><input id="cat_nom" placeholder="Ex. Cadeau, Restaurant, Électricité...">
-        <label>% déductibilité</label><input id="cat_deductibilite" type="number" min="0" max="100" value="100">
-        <p class="field-hint">Exemples : cadeau 50% · restaurant 67% · électricité 20%</p>
-        <label><input type="checkbox" id="cat_amortissable" style="width:auto; display:inline-block; margin-right:8px;" onchange="document.getElementById('cat_duree_wrap').classList.toggle('hidden', !this.checked)"> Bien amortissable (achat coûteux étalé sur plusieurs années)</label>
-        <div id="cat_duree_wrap" class="hidden">
-          <label>Durée d'amortissement (années)</label><input id="cat_duree" type="number" min="1" value="3">
+    <div class="sous-panneau" id="compta-achats">
+      <div class="toolbar">
+        <h2 style="margin:0;">Achats</h2>
+        <button class="btn" onclick="ouvrirModalAchat()">+ Ajouter un achat</button>
+      </div>
+      <div id="listeAchats"></div>
+      <details class="settings-block mt-24">
+        <summary>Paramètres — Catégories de charges</summary>
+        <div class="mt-24">
+          <p class="small-muted">Une fois vos catégories bien encodées, vous n'aurez normalement plus besoin d'y toucher. Disponible depuis Admin et Super Admin.</p>
+          <div id="listeCategories"></div>
+          <div class="divider"></div>
+          <h3>Nouvelle catégorie</h3>
+          <div id="alerteCategorie" class="alert alert-error hidden"></div>
+          <label>Nom</label><input id="cat_nom" placeholder="Ex. Cadeau, Restaurant, Électricité...">
+          <label>% déductibilité</label><input id="cat_deductibilite" type="number" min="0" max="100" value="100">
+          <p class="field-hint">Exemples : cadeau 50% · restaurant 67% · électricité 20%</p>
+          <label><input type="checkbox" id="cat_amortissable" style="width:auto; display:inline-block; margin-right:8px;" onchange="document.getElementById('cat_duree_wrap').classList.toggle('hidden', !this.checked)"> Bien amortissable (achat coûteux étalé sur plusieurs années)</label>
+          <div id="cat_duree_wrap" class="hidden">
+            <label>Durée d'amortissement (années)</label><input id="cat_duree" type="number" min="1" value="3">
+          </div>
+          <button class="btn btn-sm mt-24" onclick="creerCategorie()">Ajouter la catégorie</button>
         </div>
-        <button class="btn btn-sm mt-24" onclick="creerCategorie()">Ajouter la catégorie</button>
+      </details>
+    </div>
+
+    <div class="sous-panneau" id="compta-ventes">
+      <div class="toolbar">
+        <h2 style="margin:0;">Ventes</h2>
+        <button class="btn" onclick="ouvrirModalVente()">+ Ajouter une vente</button>
       </div>
-    </details>
+      <div id="listeVentes"></div>
+    </div>
+
+    <div class="sous-panneau" id="compta-recettes">
+      <div class="toolbar">
+        <h2 style="margin:0;">Livre des recettes</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="rec_annee" onchange="chargerRecettes()" style="width:auto;"></select>
+          <button class="btn" onclick="ouvrirModalRecette()">+ Ajouter une recette</button>
+          <button class="btn btn-outline" onclick="exporterRecettes()">Exporter pour Excel</button>
+        </div>
+      </div>
+      <p class="small-muted">Chaque somme reçue pour l'activité, au jour le jour et dans l'ordre. Numéro continu par année (R2026-001…). Une modification ou une annulation reste tracée.</p>
+      <div id="listeRecettes"></div>
+      <div id="totauxRecettes" class="mt-24"></div>
+    </div>
   </section>
 
   <section id="tab-boutique" class="tab-panel">
@@ -152,10 +166,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V27"></script>
-<script src="assets/version.js?v=V27"></script>
-<script src="assets/auth.js?v=V27"></script>
-<script src="assets/dashboard-common.js?v=V27"></script>
+<script src="assets/firebase-config.js?v=V28"></script>
+<script src="assets/version.js?v=V28"></script>
+<script src="assets/auth.js?v=V28"></script>
+<script src="assets/dashboard-common.js?v=V28"></script>
 <script>
 document.getElementById('an').textContent = new Date().getFullYear();
 document.getElementById('versionTag').textContent = SITE_VERSION;

@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V27**
+Version : **celinelaruelle V28**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -242,3 +242,7 @@ Collection `compta_recettes` (Admin et Super Admin) : journal chronologique des 
 | historique | liste {le, par, action, detail} : création, modification (motif obligatoire), annulation (motif obligatoire) |
 
 Seule la dernière recette de l'année peut être supprimée (son numéro est réutilisé). Les autres sont annulées : le numéro reste, le montant ne compte plus. Export CSV pour Excel (séparateur `;`, virgule décimale).
+
+## 10. Compta en sous-onglets (V28)
+
+L'onglet Compta (Admin et Super Admin) a 4 sous-onglets : P&L, Achats (avec les paramètres des catégories de charges), Ventes, Livre des recettes. Le dernier sous-onglet ouvert est retenu pendant la session (`sessionStorage`).

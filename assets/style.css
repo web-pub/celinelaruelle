@@ -435,3 +435,14 @@ picture{display:contents;}
   .blog-item-titre{font-size:1.1rem;}
   .blog-item-corps{padding:4px 16px 18px;}
 }
+
+/* Compta : sous-onglets (V28) */
+.sous-onglets{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;}
+.sous-onglet{background:none; border:1px solid var(--taupe-soft); color:var(--brown-mid); border-radius:999px; padding:8px 18px; font:inherit; font-size:.85rem; cursor:pointer;}
+.sous-onglet:hover{border-color:var(--brown-mid);}
+.sous-onglet.active{background:var(--brown-dark); border-color:var(--brown-dark); color:var(--cream-light);}
+.sous-panneau{display:none;}
+.sous-panneau.active{display:block;}
+@media(max-width:700px){
+  .sous-onglet{padding:8px 14px; min-height:40px; white-space:nowrap;}
+}
