@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V31**
+Version : **celinelaruelle V32**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -260,5 +260,5 @@ Onglets des espaces privés sur plusieurs lignes (plus d'onglet caché hors de l
 - 4 pages ciblées (une recherche Google = une page) : `methode-de-travail.html`, `stress-examens.html`, `confiance-en-soi.html`, `devoirs-parents.html`. Données structurées Service + FAQPage + BreadcrumbList. Générées à partir d'un même gabarit (celui d'accompagnement.html).
 - Liens internes : bloc « Les besoins les plus fréquents » (accompagnement), « Je peux vous aider pour… » et « Derniers conseils du blog » (accueil, 3 derniers articles publiés).
 - Fil d'Ariane (BreadcrumbList) sur les pages publiques.
-- `404.html` : page d'erreur avec liens utiles (chemins absolus `/celinelaruelle/`, à adapter si nom de domaine).
+- `404.html` (personnalisée en V32 : papillon animé, « Oups, cette page a séché les cours », retour accueil/blog, 6 liens utiles) : page d'erreur avec liens utiles (chemins absolus `/celinelaruelle/`, à adapter si nom de domaine).
 - `sitemap.xml` : à compléter à la main avec les articles publiés (`article.html?id=...`).

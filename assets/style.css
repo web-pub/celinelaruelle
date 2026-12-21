@@ -485,3 +485,13 @@ img, video, iframe, svg{max-width:100%;}
 .derniers-articles img{width:100%; height:150px; object-fit:cover; display:block;}
 .derniers-articles .txt{padding:14px 16px;}
 .derniers-articles h3{font-size:1.15rem; margin:4px 0 0; color:var(--brown-dark);}
+
+/* Page 404 personnalisée (V32) */
+.page-404{padding:56px 0 64px;}
+.papillon-404{width:150px; height:auto; color:var(--gold); animation:vol-404 4s ease-in-out infinite;}
+@keyframes vol-404{0%,100%{transform:translateY(0) rotate(-4deg);} 50%{transform:translateY(-10px) rotate(4deg);}}
+@media (prefers-reduced-motion:reduce){ .papillon-404{animation:none;} }
+.code-404{font-family:var(--font-display); font-size:clamp(4rem,14vw,7rem); line-height:1; color:var(--taupe-soft); margin:0; letter-spacing:4px; font-weight:600;}
+.page-404 h1{font-size:clamp(1.8rem,4.5vw,2.6rem); margin-top:4px;}
+.cta-404{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;}
+@media(max-width:560px){ .cta-404{flex-direction:column; align-items:stretch;} .page-404 .grille-besoins{grid-template-columns:1fr 1fr; gap:10px;} .page-404 .lien-besoin{padding:14px; font-size:1rem;} }
