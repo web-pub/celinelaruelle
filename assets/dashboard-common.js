@@ -39,11 +39,11 @@ async function chargerMembres(){
     demandesSnap.forEach(doc => {
       const d = doc.data();
       rows += `<tr>
-        <td>${d.prenom} ${d.nom}</td><td>${d.email}</td><td>${d.telephone}</td>
-        <td style="max-width:220px;">${d.raison || '—'}</td>
+        <td>${esc(d.prenom)} ${esc(d.nom)}</td><td>${esc(d.email)}</td><td>${esc(d.telephone)}</td>
+        <td style="max-width:220px;">${esc(d.raison || '—')}</td>
         <td>
-          <button class="btn btn-sm" onclick="validerDemande('${doc.id}')">Valider</button>
-          <button class="btn btn-sm btn-danger" onclick="refuserDemande('${doc.id}')">Refuser</button>
+          <button class="btn btn-sm" onclick="validerDemande(${jsArg(doc.id)})">Valider</button>
+          <button class="btn btn-sm btn-danger" onclick="refuserDemande(${jsArg(doc.id)})">Refuser</button>
         </td></tr>`;
     });
     zoneDemandes.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Email</th><th>Téléphone</th><th>Motif</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -57,9 +57,9 @@ async function chargerMembres(){
     membresSnap.forEach(doc => {
       const m = doc.data();
       rows += `<tr>
-        <td>${m.prenom} ${m.nom}</td><td>${m.username}</td><td>${m.email}</td>
+        <td>${esc(m.prenom)} ${esc(m.nom)}</td><td>${esc(m.username)}</td><td>${esc(m.email)}</td>
         <td>${formatDate(m.derniereConnexion)}</td>
-        <td><button class="btn btn-sm btn-outline" onclick="voirFicheMembre('${doc.id}')">Voir la fiche</button></td>
+        <td><button class="btn btn-sm btn-outline" onclick="voirFicheMembre(${jsArg(doc.id)})">Voir la fiche</button></td>
       </tr>`;
     });
     zoneMembres.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Parent</th><th>Identifiant</th><th>Email</th><th>Dernière connexion</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -146,29 +146,29 @@ async function voirFicheMembre(membreId){
       const e = doc.data();
       enfantsHtml += `<div class="card mt-24">
         <div class="toolbar" style="margin-bottom:8px;">
-          <div><h3 style="margin:0;">${e.prenom} ${e.nom}</h3>
-          <p class="small-muted" style="margin:2px 0 0;">Né(e) le ${e.dateNaissance || '—'} · ${e.ecole || '—'} · ${e.classe || '—'}</p></div>
-          <button class="btn btn-sm" onclick="ouvrirModalEntreeJournal('${doc.id}','${membreId}')">+ Ajouter au journal</button>
+          <div><h3 style="margin:0;">${esc(e.prenom)} ${esc(e.nom)}</h3>
+          <p class="small-muted" style="margin:2px 0 0;">Né(e) le ${esc(e.dateNaissance || '—')} · ${esc(e.ecole || '—')} · ${esc(e.classe || '—')}</p></div>
+          <button class="btn btn-sm" onclick="ouvrirModalEntreeJournal(${jsArg(doc.id)},${jsArg(membreId)})">+ Ajouter au journal</button>
         </div>
         <strong>Journal de classe</strong>
-        <div id="journal_${doc.id}" class="mt-24"><p class="small-muted">Chargement...</p></div>
+        <div id="journal_${esc(doc.id)}" class="mt-24"><p class="small-muted">Chargement...</p></div>
       </div>`;
     }
   }
   ouvrirModal(`
     <h2>Fiche membre</h2>
     <div id="alerteFicheAdmin" class="alert alert-error hidden"></div>
-    <label>Nom <span class="req">*</span></label><input id="fa_nom" value="${(m.nom||'').replace(/"/g,'&quot;')}">
-    <label>Prénom <span class="req">*</span></label><input id="fa_prenom" value="${(m.prenom||'').replace(/"/g,'&quot;')}">
-    <label>Email <span class="req">*</span></label><input id="fa_email" type="email" value="${(m.email||'').replace(/"/g,'&quot;')}">
-    <label>Téléphone</label><input id="fa_telephone" value="${(m.telephone||'').replace(/"/g,'&quot;')}">
+    <label>Nom <span class="req">*</span></label><input id="fa_nom" value="${esc(m.nom)}">
+    <label>Prénom <span class="req">*</span></label><input id="fa_prenom" value="${esc(m.prenom)}">
+    <label>Email <span class="req">*</span></label><input id="fa_email" type="email" value="${esc(m.email)}">
+    <label>Téléphone</label><input id="fa_telephone" value="${esc(m.telephone)}">
     <p class="note-obligatoire"><span class="req">*</span> Champs obligatoires</p>
-    <button class="btn btn-sm mt-24" onclick="enregistrerFicheAdmin('${membreId}')">Enregistrer la fiche</button>
-    <p class="small-muted mt-24">Identifiant : ${m.username} · Dernière connexion : ${formatDate(m.derniereConnexion)}</p>
+    <button class="btn btn-sm mt-24" onclick="enregistrerFicheAdmin(${jsArg(membreId)})">Enregistrer la fiche</button>
+    <p class="small-muted mt-24">Identifiant : ${esc(m.username)} · Dernière connexion : ${formatDate(m.derniereConnexion)}</p>
     <div class="divider"></div>
     <div class="toolbar">
       <h3 style="margin:0;">Enfants</h3>
-      <button class="btn btn-sm" onclick="ouvrirModalAjoutEnfantAdmin('${membreId}')">+ Ajouter un enfant</button>
+      <button class="btn btn-sm" onclick="ouvrirModalAjoutEnfantAdmin(${jsArg(membreId)})">+ Ajouter un enfant</button>
     </div>
     ${enfantsHtml}
     <div class="text-center mt-24"><button class="btn btn-outline" onclick="fermerModal()">Fermer</button></div>
@@ -199,8 +199,8 @@ function ouvrirModalAjoutEnfantAdmin(membreId){
     <label>Classe</label><input id="ea_classe">
     <p class="note-obligatoire"><span class="req">*</span> Champs obligatoires</p>
     <div class="text-center mt-24">
-      <button class="btn" onclick="creerEnfantAdmin('${membreId}')">Ajouter</button>
-      <button class="btn btn-outline" onclick="fermerModal(); voirFicheMembre('${membreId}');">Annuler</button>
+      <button class="btn" onclick="creerEnfantAdmin(${jsArg(membreId)})">Ajouter</button>
+      <button class="btn btn-outline" onclick="fermerModal(); voirFicheMembre(${jsArg(membreId)});">Annuler</button>
     </div>
   `);
 }
@@ -229,10 +229,10 @@ async function chargerJournalEnfant(enfantId, containerId){
   entrees.forEach(j => {
     html += `<div class="journal-entry">
       <div class="journal-entry-head">
-        <span class="pill pill-categorie">${j.categorie}</span>
-        <span class="small-muted">${j.dateAffichage} — ${j.auteur}</span>
+        <span class="pill pill-categorie">${esc(j.categorie)}</span>
+        <span class="small-muted">${esc(j.dateAffichage)} — ${esc(j.auteur)}</span>
       </div>
-      <p>${j.contenu}</p>
+      <p style="white-space:pre-line;">${esc(j.contenu)}</p>
     </div>`;
   });
   html += '</div>';
@@ -249,8 +249,8 @@ function ouvrirModalEntreeJournal(enfantId, membreId){
     <label>Contenu</label>
     <textarea id="jr_contenu" rows="4" placeholder="Ce qui s'est passé, les progrès observés, les points d'attention..."></textarea>
     <div class="text-center mt-24">
-      <button class="btn" onclick="enregistrerEntreeJournal('${enfantId}','${membreId}')">Enregistrer</button>
-      <button class="btn btn-outline" onclick="fermerModal(); voirFicheMembre('${membreId}')">Annuler</button>
+      <button class="btn" onclick="enregistrerEntreeJournal(${jsArg(enfantId)},${jsArg(membreId)})">Enregistrer</button>
+      <button class="btn btn-outline" onclick="fermerModal(); voirFicheMembre(${jsArg(membreId)})">Annuler</button>
     </div>
   `);
 }
@@ -331,9 +331,9 @@ async function chargerPlanning(){
     const p = doc.data();
     const resaSnap = await db.collection('reservations').where('disponibiliteId','==',doc.id).where('statut','==','confirmee').get();
     rows += `<tr>
-      <td>${p.date}</td><td>${p.heureDebut} - ${p.heureFin}</td>
-      <td>${resaSnap.size} / ${p.placesMax}</td>
-      <td><button class="btn btn-sm btn-danger" onclick="supprimerCreneau('${doc.id}')">Supprimer</button></td>
+      <td>${esc(p.date)}</td><td>${esc(p.heureDebut)} - ${esc(p.heureFin)}</td>
+      <td>${resaSnap.size} / ${esc(p.placesMax)}</td>
+      <td><button class="btn btn-sm btn-danger" onclick="supprimerCreneau(${jsArg(doc.id)})">Supprimer</button></td>
     </tr>`;
   }
   zone.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Horaire</th><th>Places</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -382,22 +382,32 @@ async function chargerCompta(){
 
   const achatsSnap = await db.collection('compta_achats').orderBy('date','desc').get();
   let rowsA = '';
+  let sansNumero = 0;
   achatsSnap.forEach(doc => {
     const a = doc.data();
-    const amo = a.amortissable ? `Amorti sur ${a.dureeAns} an(s)` : 'Charge directe';
-    rowsA += `<tr><td>${a.date}</td><td>${a.fournisseur}</td><td>${a.montantTVAC} €</td><td>${a.categorie}</td><td>${a.deductibilite}%</td><td>${amo}</td></tr>`;
+    if(!a.numeroAchat) sansNumero++;
+    const amo = a.amortissable ? `Amorti sur ${esc(a.dureeAns)} an(s)` : 'Charge directe';
+    rowsA += `<tr><td><strong>${esc(a.numeroAchat || '—')}</strong></td><td>${esc(a.date)}</td><td>${esc(a.fournisseur)}</td><td>${esc(formatMontant(a.montantTVAC))}</td><td>${esc(a.categorie)}</td><td>${esc(a.deductibilite)}%</td><td>${amo}</td>
+      <td class="actions-cell"><button class="btn btn-sm btn-outline" onclick="ouvrirModalAchat(${jsArg(doc.id)})">Modifier</button>
+      <button class="btn btn-sm btn-danger" onclick="supprimerAchat(${jsArg(doc.id)})">Supprimer</button></td></tr>`;
   });
+  const bandeauNumeros = sansNumero
+    ? `<div class="alert alert-error mb-24">${sansNumero} achat(s) sans numéro. <button class="btn btn-sm" onclick="numeroterAchatsManquants()">Leur attribuer un numéro</button></div>`
+    : '';
   zoneAchats.innerHTML = achatsSnap.empty ? '<p class="small-muted">Aucun achat enregistré.</p>' :
-    `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Fournisseur</th><th>Montant TVAC</th><th>Catégorie</th><th>Déductibilité</th><th>Amortissement</th></tr></thead><tbody>${rowsA}</tbody></table></div>`;
+    `${bandeauNumeros}<div class="table-wrap"><table><thead><tr><th>N° achat</th><th>Date</th><th>Fournisseur</th><th>Montant TVAC</th><th>Catégorie</th><th>Déductibilité</th><th>Amortissement</th><th></th></tr></thead><tbody>${rowsA}</tbody></table></div>
+    <p class="small-muted">Recopie le n° d'achat sur la facture papier pour la retrouver facilement.</p>`;
 
   const ventesSnap = await db.collection('compta_ventes').orderBy('date','desc').get();
   let rowsV = '';
   ventesSnap.forEach(doc => {
     const v = doc.data();
-    rowsV += `<tr><td>${v.numeroFacture}</td><td>${v.date}</td><td>${v.client}</td><td>${v.description}</td><td>${v.montant} €</td></tr>`;
+    rowsV += `<tr><td><strong>${esc(v.numeroFacture)}</strong></td><td>${esc(v.date)}</td><td>${esc(v.client)}</td><td>${esc(v.description)}</td><td>${esc(formatMontant(v.montant))}</td>
+      <td class="actions-cell"><button class="btn btn-sm btn-outline" onclick="ouvrirModalVente(${jsArg(doc.id)})">Modifier</button>
+      <button class="btn btn-sm btn-danger" onclick="supprimerVente(${jsArg(doc.id)})">Supprimer</button></td></tr>`;
   });
   zoneVentes.innerHTML = ventesSnap.empty ? '<p class="small-muted">Aucune vente enregistrée.</p>' :
-    `<div class="table-wrap"><table><thead><tr><th>N° facture</th><th>Date</th><th>Client</th><th>Description</th><th>Montant</th></tr></thead><tbody>${rowsV}</tbody></table></div>`;
+    `<div class="table-wrap"><table><thead><tr><th>N° facture</th><th>Date</th><th>Client</th><th>Description</th><th>Montant</th><th></th></tr></thead><tbody>${rowsV}</tbody></table></div>`;
 
   const selectAnnee = document.getElementById('pl_annee');
   if(selectAnnee && !selectAnnee.dataset.rempli){
@@ -420,9 +430,9 @@ async function chargerParametresCategories(){
   if(!zone) return;
   const categories = await recupererCategories();
   let rows = categories.map(c => `<tr>
-    <td>${c.nom}</td><td>${c.deductibilite}%</td>
-    <td>${c.amortissable ? 'Oui — ' + c.dureeAns + ' an(s)' : 'Non'}</td>
-    <td><button class="btn btn-sm btn-danger" onclick="supprimerCategorie('${c.id}')">Supprimer</button></td>
+    <td>${esc(c.nom)}</td><td>${esc(c.deductibilite)}%</td>
+    <td>${c.amortissable ? 'Oui — ' + esc(c.dureeAns) + ' an(s)' : 'Non'}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="supprimerCategorie(${jsArg(c.id)})">Supprimer</button></td>
   </tr>`).join('');
   if(!rows) rows = '<tr><td colspan="4" class="small-muted">Aucune catégorie pour le moment.</td></tr>';
   zone.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Déductibilité</th><th>Amortissement</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -449,80 +459,171 @@ async function supprimerCategorie(id){
   chargerParametresCategories();
 }
 
+/* ---- Outils communs compta ---- */
+function formatMontant(m){
+  const n = Number(m);
+  return isNaN(n) ? '' : n.toLocaleString('fr-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+}
+
+/* Compteur annuel (transaction) : renvoie le prochain numéro et le réserve */
+async function prochainNumero(nomCompteur, annee){
+  const compteurRef = db.collection('config').doc(nomCompteur + '_' + annee);
+  return db.runTransaction(async (t) => {
+    const doc = await t.get(compteurRef);
+    const nouveau = (doc.exists ? doc.data().dernier : 0) + 1;
+    t.set(compteurRef, { dernier: nouveau });
+    return nouveau;
+  });
+}
+
+/* Si on supprime le dernier numéro de l'année, le compteur recule d'un cran
+   (le numéro sera réutilisé). Renvoie true si c'était bien le dernier. */
+async function libererDernierNumero(nomCompteur, annee, rang){
+  const compteurRef = db.collection('config').doc(nomCompteur + '_' + annee);
+  return db.runTransaction(async (t) => {
+    const doc = await t.get(compteurRef);
+    if(doc.exists && doc.data().dernier === rang){ t.set(compteurRef, { dernier: rang - 1 }); return true; }
+    return false;
+  });
+}
+
+/* Achats : "A2026-001". Ventes : "2026 001" (format existant conservé). */
+function formaterNumeroAchat(annee, rang){ return 'A' + annee + '-' + String(rang).padStart(3,'0'); }
+function rangDepuisNumero(numero){ const m = String(numero || '').match(/(\d+)$/); return m ? parseInt(m[1], 10) : null; }
+function anneeDe(date){ const a = parseInt(String(date || '').slice(0,4), 10); return isNaN(a) ? new Date().getFullYear() : a; }
+
 /* ---- Achats ---- */
-async function ouvrirModalAchat(){
+async function ouvrirModalAchat(achatId){
   const categories = await recupererCategories();
-  const options = categories.length
-    ? categories.map(c => `<option value="${c.id}">${c.nom} (${c.deductibilite}%${c.amortissable ? ', amorti sur '+c.dureeAns+' an(s)' : ''})</option>`).join('')
-    : '<option value="">— Aucune catégorie —</option>';
+  let a = {};
+  if(achatId){
+    const snap = await db.collection('compta_achats').doc(achatId).get();
+    a = snap.exists ? snap.data() : {};
+  }
+  let options = categories.map(c => `<option value="${esc(c.id)}" ${achatId && c.nom === a.categorie ? 'selected' : ''}>${esc(c.nom)} (${esc(c.deductibilite)}%${c.amortissable ? ', amorti sur '+esc(c.dureeAns)+' an(s)' : ''})</option>`).join('');
+  if(achatId) options = `<option value="" selected>Garder : ${esc(a.categorie)} (${esc(a.deductibilite)}%)</option>` + options.replace(/ selected>/g,'>');
+  if(!options) options = '<option value="">— Aucune catégorie —</option>';
   ouvrirModal(`
-    <h2>Ajouter un achat</h2>
+    <h2>${achatId ? 'Modifier l\'achat ' + esc(a.numeroAchat || '') : 'Ajouter un achat'}</h2>
     <div id="alerteModal" class="alert alert-error hidden"></div>
-    <label>Date</label><input id="ac_date" type="date" value="${new Date().toISOString().slice(0,10)}">
-    <label>Fournisseur</label><input id="ac_fournisseur">
-    <label>Montant TVAC (€)</label><input id="ac_montant" type="number" step="0.01">
+    <label>Date</label><input id="ac_date" type="date" value="${esc(a.date || new Date().toISOString().slice(0,10))}">
+    <label>Fournisseur</label><input id="ac_fournisseur" value="${esc(a.fournisseur)}">
+    <label>Montant TVAC (€)</label><input id="ac_montant" type="number" step="0.01" value="${esc(a.montantTVAC ?? '')}">
     <label>Catégorie</label>
     <select id="ac_categorie">${options}</select>
-    ${categories.length ? '' : '<p class="small-muted">Aucune catégorie créée : ferme cette fenêtre et ouvre "Paramètres" en bas de la page Compta pour en ajouter une.</p>'}
+    ${categories.length || achatId ? '' : '<p class="small-muted">Aucune catégorie créée : ferme cette fenêtre et ouvre "Paramètres" en bas de la page Compta pour en ajouter une.</p>'}
     <div class="text-center mt-24">
-      <button class="btn" onclick="creerAchat()">Ajouter</button>
+      <button class="btn" onclick="enregistrerAchat(${jsArg(achatId || '')})">${achatId ? 'Enregistrer' : 'Ajouter'}</button>
       <button class="btn btn-outline" onclick="fermerModal()">Annuler</button>
     </div>
   `);
 }
 
-async function creerAchat(){
+async function enregistrerAchat(achatId){
   const date = document.getElementById('ac_date').value;
   const fournisseur = document.getElementById('ac_fournisseur').value.trim();
   const montantTVAC = parseFloat(document.getElementById('ac_montant').value || '0');
   const categorieId = document.getElementById('ac_categorie').value;
-  if(!fournisseur || !montantTVAC){ afficherAlerte('alerteModal', "Merci de compléter le fournisseur et le montant."); return; }
-  if(!categorieId){ afficherAlerte('alerteModal', "Merci de choisir une catégorie (à créer dans Paramètres si besoin)."); return; }
+  if(!date || !fournisseur || !montantTVAC){ afficherAlerte('alerteModal', "Merci de compléter la date, le fournisseur et le montant."); return; }
+  if(!categorieId && !achatId){ afficherAlerte('alerteModal', "Merci de choisir une catégorie (à créer dans Paramètres si besoin)."); return; }
 
-  const catSnap = await db.collection('compta_categories').doc(categorieId).get();
-  const cat = catSnap.data();
-  await db.collection('compta_achats').add({
-    date, fournisseur, montantTVAC,
-    categorie: cat.nom, deductibilite: cat.deductibilite,
-    amortissable: cat.amortissable, dureeAns: cat.dureeAns
-  });
-  fermerModal();
+  const donnees = { date, fournisseur, montantTVAC };
+  if(categorieId){
+    const cat = (await db.collection('compta_categories').doc(categorieId).get()).data();
+    Object.assign(donnees, { categorie: cat.nom, deductibilite: cat.deductibilite, amortissable: cat.amortissable, dureeAns: cat.dureeAns });
+  }
+  try{
+    if(achatId){
+      await db.collection('compta_achats').doc(achatId).update(donnees);
+    }else{
+      const annee = anneeDe(date);
+      donnees.numeroAchat = formaterNumeroAchat(annee, await prochainNumero('compteur_achats', annee));
+      await db.collection('compta_achats').add(donnees);
+      alert("Achat enregistré sous le n° " + donnees.numeroAchat + ".\nRecopie ce numéro sur la facture papier.");
+    }
+    fermerModal();
+    chargerCompta();
+  }catch(err){ afficherAlerte('alerteModal', traduireErreur(err)); }
+}
+
+async function supprimerAchat(achatId){
+  const ref = db.collection('compta_achats').doc(achatId);
+  const a = (await ref.get()).data() || {};
+  if(!confirm(`Supprimer l'achat ${a.numeroAchat || ''} — ${a.fournisseur || ''}, ${formatMontant(a.montantTVAC)} du ${a.date || ''} ?\nCette action est définitive.`)) return;
+  await ref.delete();
+  if(a.numeroAchat) await libererDernierNumero('compteur_achats', anneeDe(a.date), rangDepuisNumero(a.numeroAchat));
   chargerCompta();
 }
 
-function ouvrirModalVente(){
+/* Donne un numéro aux anciens achats encodés avant la numérotation, dans l'ordre des dates */
+async function numeroterAchatsManquants(){
+  const snap = await db.collection('compta_achats').orderBy('date','asc').get();
+  const aNumeroter = snap.docs.filter(d => !d.data().numeroAchat);
+  if(!aNumeroter.length) return;
+  if(!confirm(aNumeroter.length + " achat(s) vont recevoir un numéro, dans l'ordre des dates. Continuer ?")) return;
+  for(const d of aNumeroter){
+    const annee = anneeDe(d.data().date);
+    await d.ref.update({ numeroAchat: formaterNumeroAchat(annee, await prochainNumero('compteur_achats', annee)) });
+  }
+  chargerCompta();
+}
+
+/* ---- Ventes ---- */
+async function ouvrirModalVente(venteId){
+  let v = {};
+  if(venteId){
+    const snap = await db.collection('compta_ventes').doc(venteId).get();
+    v = snap.exists ? snap.data() : {};
+  }
   ouvrirModal(`
-    <h2>Ajouter une vente</h2>
-    <label>Date</label><input id="ve_date" type="date" value="${new Date().toISOString().slice(0,10)}">
-    <label>Client</label><input id="ve_client">
-    <label>Description</label><input id="ve_description">
-    <label>Montant (€)</label><input id="ve_montant" type="number" step="0.01">
+    <h2>${venteId ? 'Modifier la facture ' + esc(v.numeroFacture) : 'Ajouter une vente'}</h2>
+    <div id="alerteModal" class="alert alert-error hidden"></div>
+    <label>Date</label><input id="ve_date" type="date" value="${esc(v.date || new Date().toISOString().slice(0,10))}">
+    <label>Client</label><input id="ve_client" value="${esc(v.client)}">
+    <label>Description</label><input id="ve_description" value="${esc(v.description)}">
+    <label>Montant (€)</label><input id="ve_montant" type="number" step="0.01" value="${esc(v.montant ?? '')}">
+    ${venteId ? '<p class="small-muted">Le numéro de facture ne change pas.</p>' : ''}
     <div class="text-center mt-24">
-      <button class="btn" onclick="creerVente()">Ajouter</button>
+      <button class="btn" onclick="enregistrerVente(${jsArg(venteId || '')})">${venteId ? 'Enregistrer' : 'Ajouter'}</button>
       <button class="btn btn-outline" onclick="fermerModal()">Annuler</button>
     </div>
   `);
 }
 
-async function creerVente(){
+async function enregistrerVente(venteId){
   const date = document.getElementById('ve_date').value;
   const client = document.getElementById('ve_client').value.trim();
   const description = document.getElementById('ve_description').value.trim();
   const montant = parseFloat(document.getElementById('ve_montant').value || '0');
-  if(!client || !description){ alert("Merci de compléter le client et la description."); return; }
+  if(!date || !client || !description){ afficherAlerte('alerteModal', "Merci de compléter la date, le client et la description."); return; }
+  try{
+    if(venteId){
+      await db.collection('compta_ventes').doc(venteId).update({ date, client, description, montant });
+    }else{
+      const annee = anneeDe(date);
+      const numeroFacture = annee + ' ' + String(await prochainNumero('compteur_factures', annee)).padStart(3,'0');
+      await db.collection('compta_ventes').add({ date, client, description, montant, numeroFacture });
+    }
+    fermerModal();
+    chargerCompta();
+  }catch(err){ afficherAlerte('alerteModal', traduireErreur(err)); }
+}
 
-  const annee = new Date(date).getFullYear();
-  const compteurRef = db.collection('config').doc('compteur_factures_' + annee);
-  const numeroFacture = await db.runTransaction(async (t) => {
-    const doc = await t.get(compteurRef);
-    const dernier = doc.exists ? doc.data().dernier : 0;
-    const nouveau = dernier + 1;
-    t.set(compteurRef, { dernier: nouveau });
-    return annee + ' ' + String(nouveau).padStart(3,'0');
-  });
-
-  await db.collection('compta_ventes').add({ date, client, description, montant, numeroFacture });
-  fermerModal();
+/* Une facture de vente ne peut être supprimée que si c'est la dernière de l'année :
+   la numérotation des factures doit rester continue, sans trou. */
+async function supprimerVente(venteId){
+  const ref = db.collection('compta_ventes').doc(venteId);
+  const v = (await ref.get()).data() || {};
+  const annee = anneeDe(v.date);
+  const compteur = await db.collection('config').doc('compteur_factures_' + annee).get();
+  const rang = rangDepuisNumero(v.numeroFacture);
+  if(!compteur.exists || compteur.data().dernier !== rang){
+    alert("La facture " + v.numeroFacture + " n'est pas la dernière de " + annee + ".\nPour garder une numérotation sans trou, corrige-la avec « Modifier », ou établis une note de crédit.");
+    return;
+  }
+  if(!confirm(`Supprimer la facture ${v.numeroFacture} — ${v.client || ''}, ${formatMontant(v.montant)} ?\nLe numéro sera réutilisé pour la prochaine facture.`)) return;
+  await ref.delete();
+  await libererDernierNumero('compteur_factures', annee, rang);
   chargerCompta();
 }
 
@@ -536,8 +637,8 @@ async function chargerBoutique(){
   let rowsP = '';
   produitsSnap.forEach(doc => {
     const p = doc.data();
-    rowsP += `<tr><td>${p.nom}</td><td>${p.prix} €</td><td>${p.type === 'precommande' ? 'Précommande' : 'En stock'}</td><td>${p.stock ?? '—'}</td>
-      <td><button class="btn btn-sm btn-danger" onclick="supprimerProduit('${doc.id}')">Supprimer</button></td></tr>`;
+    rowsP += `<tr><td>${esc(p.nom)}</td><td>${esc(p.prix)} €</td><td>${p.type === 'precommande' ? 'Précommande' : 'En stock'}</td><td>${esc(p.stock ?? '—')}</td>
+      <td><button class="btn btn-sm btn-danger" onclick="supprimerProduit(${jsArg(doc.id)})">Supprimer</button></td></tr>`;
   });
   zoneProduits.innerHTML = produitsSnap.empty ? '<p class="small-muted">Aucun produit.</p>' :
     `<div class="table-wrap"><table><thead><tr><th>Produit</th><th>Prix</th><th>Type</th><th>Stock</th><th></th></tr></thead><tbody>${rowsP}</tbody></table></div>`;
@@ -547,7 +648,7 @@ async function chargerBoutique(){
     let rowsC = '';
     for(const doc of commandesSnap.docs){
       const c = doc.data();
-      rowsC += `<tr><td>${c.date}</td><td>${c.membreNom || c.membreId}</td><td>${c.produitNom}</td><td>${c.quantite}</td><td>${c.statut}</td></tr>`;
+      rowsC += `<tr><td>${esc(c.date)}</td><td>${esc(c.membreNom || c.membreId)}</td><td>${esc(c.produitNom)}</td><td>${esc(c.quantite)}</td><td>${esc(c.statut)}</td></tr>`;
     }
     zoneCommandes.innerHTML = commandesSnap.empty ? '<p class="small-muted">Aucune commande.</p>' :
       `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Membre</th><th>Produit</th><th>Qté</th><th>Statut</th></tr></thead><tbody>${rowsC}</tbody></table></div>`;
@@ -600,13 +701,13 @@ async function chargerBlog(){
   snap.forEach(doc => {
     const a = doc.data();
     rows += `<tr>
-      <td>${a.titre}</td>
+      <td>${esc(a.titre)}</td>
       <td>${a.publie ? '<span class="pill pill-valide">Publié</span>' : '<span class="pill pill-attente">Brouillon</span>'}</td>
-      <td>${a.dateAffichage || '—'}</td>
+      <td>${esc(a.dateAffichage || '—')}</td>
       <td>
-        <button class="btn btn-sm btn-outline" onclick="ouvrirModalArticle('${doc.id}')">Modifier</button>
-        <button class="btn btn-sm" onclick="basculerPublicationArticle('${doc.id}', ${!a.publie})">${a.publie ? 'Dépublier' : 'Publier'}</button>
-        <button class="btn btn-sm btn-danger" onclick="supprimerArticle('${doc.id}')">Supprimer</button>
+        <button class="btn btn-sm btn-outline" onclick="ouvrirModalArticle(${jsArg(doc.id)})">Modifier</button>
+        <button class="btn btn-sm" onclick="basculerPublicationArticle(${jsArg(doc.id)}, ${!a.publie})">${a.publie ? 'Dépublier' : 'Publier'}</button>
+        <button class="btn btn-sm btn-danger" onclick="supprimerArticle(${jsArg(doc.id)})">Supprimer</button>
       </td>
     </tr>`;
   });
@@ -622,10 +723,10 @@ async function ouvrirModalArticle(articleId){
   ouvrirModal(`
     <h2>${articleId ? 'Modifier' : 'Nouvel'} article</h2>
     <div id="alerteModal" class="alert alert-error hidden"></div>
-    <label>Titre</label><input id="bl_titre" value="${(a.titre||'').replace(/"/g,'&quot;')}">
-    <label>Contenu</label><textarea id="bl_contenu" rows="8">${a.contenu||''}</textarea>
+    <label>Titre</label><input id="bl_titre" value="${esc(a.titre)}">
+    <label>Contenu</label><textarea id="bl_contenu" rows="8">${esc(a.contenu)}</textarea>
     <div class="text-center mt-24">
-      <button class="btn" onclick="enregistrerArticle('${articleId||''}')">Enregistrer</button>
+      <button class="btn" onclick="enregistrerArticle(${jsArg(articleId||'')})">Enregistrer</button>
       <button class="btn btn-outline" onclick="fermerModal()">Annuler</button>
     </div>
   `);
@@ -671,14 +772,14 @@ async function chargerLivres(){
   snap.forEach(doc => {
     const l = doc.data();
     rows += `<tr>
-      <td>${l.titre}${l.code ? '<br><span class="small-muted">'+l.code+'</span>' : ''}</td>
-      <td>${statutLabel[l.statut] || l.statut}</td>
-      <td>${l.prix ? l.prix + ' €' : '—'}</td>
+      <td>${esc(l.titre)}${l.code ? '<br><span class="small-muted">'+esc(l.code)+'</span>' : ''}</td>
+      <td>${esc(statutLabel[l.statut] || l.statut)}</td>
+      <td>${l.prix ? esc(l.prix) + ' €' : '—'}</td>
       <td>${l.publie ? '<span class="pill pill-valide">Publié</span>' : '<span class="pill pill-attente">Brouillon</span>'}</td>
       <td>
-        <button class="btn btn-sm btn-outline" onclick="ouvrirModalLivre('${doc.id}')">Modifier</button>
-        <button class="btn btn-sm" onclick="basculerPublicationLivre('${doc.id}', ${!l.publie})">${l.publie ? 'Dépublier' : 'Publier'}</button>
-        <button class="btn btn-sm btn-danger" onclick="supprimerLivre('${doc.id}')">Supprimer</button>
+        <button class="btn btn-sm btn-outline" onclick="ouvrirModalLivre(${jsArg(doc.id)})">Modifier</button>
+        <button class="btn btn-sm" onclick="basculerPublicationLivre(${jsArg(doc.id)}, ${!l.publie})">${l.publie ? 'Dépublier' : 'Publier'}</button>
+        <button class="btn btn-sm btn-danger" onclick="supprimerLivre(${jsArg(doc.id)})">Supprimer</button>
       </td>
     </tr>`;
   });
@@ -694,20 +795,20 @@ async function ouvrirModalLivre(livreId){
   ouvrirModal(`
     <h2>${livreId ? 'Modifier' : 'Nouveau'} livre</h2>
     <div id="alerteModal" class="alert alert-error hidden"></div>
-    <label>Titre</label><input id="lv_titre" value="${(l.titre||'').replace(/"/g,'&quot;')}">
-    <label>Description</label><textarea id="lv_description" rows="6">${l.description||''}</textarea>
+    <label>Titre</label><input id="lv_titre" value="${esc(l.titre)}">
+    <label>Description</label><textarea id="lv_description" rows="6">${esc(l.description)}</textarea>
     <label>Statut</label>
     <select id="lv_statut">
       <option value="bientot" ${l.statut==='bientot'?'selected':''}>Bientôt disponible</option>
       <option value="precommande" ${l.statut==='precommande'?'selected':''}>Précommande ouverte</option>
       <option value="disponible" ${l.statut==='disponible'?'selected':''}>Disponible</option>
     </select>
-    <label>Prix (€, optionnel)</label><input id="lv_prix" type="number" step="0.01" value="${l.prix||''}">
-    <label>Code ISBN (ou référence interne)</label><input id="lv_code" value="${(l.code||'').replace(/"/g,'&quot;')}">
-    <label>Image de couverture (chemin dans assets/)</label><input id="lv_couverture" value="${l.couverture||'assets/livre-cover.jpg'}">
+    <label>Prix (€, optionnel)</label><input id="lv_prix" type="number" step="0.01" value="${esc(l.prix||'')}">
+    <label>Code ISBN (ou référence interne)</label><input id="lv_code" value="${esc(l.code)}">
+    <label>Image de couverture (chemin dans assets/)</label><input id="lv_couverture" value="${esc(l.couverture||'assets/livre-cover.jpg')}">
     <p class="field-hint">Le fichier de couverture est déjà dans assets/livre-cover.jpg — laisse ce champ tel quel sauf si tu ajoutes une autre image.</p>
     <div class="text-center mt-24">
-      <button class="btn" onclick="enregistrerLivre('${livreId||''}')">Enregistrer</button>
+      <button class="btn" onclick="enregistrerLivre(${jsArg(livreId||'')})">Enregistrer</button>
       <button class="btn btn-outline" onclick="fermerModal()">Annuler</button>
     </div>
   `);
@@ -781,9 +882,9 @@ async function calculerPL(){
   const resultat = totalVentes - totalCharges;
   zone.innerHTML = `
     <div class="grid-3">
-      <div class="stat-card"><span class="stat-number">${totalVentes.toFixed(2)} €</span><p>Ventes ${annee}</p></div>
-      <div class="stat-card"><span class="stat-number">${totalCharges.toFixed(2)} €</span><p>Charges déductibles ${annee}</p></div>
-      <div class="stat-card"><span class="stat-number" style="color:${resultat>=0?'var(--ok)':'var(--error)'};">${resultat.toFixed(2)} €</span><p>Résultat net simplifié</p></div>
+      <div class="stat-card"><span class="stat-number">${formatMontant(totalVentes)}</span><p>Ventes ${annee}</p></div>
+      <div class="stat-card"><span class="stat-number">${formatMontant(totalCharges)}</span><p>Charges déductibles ${annee}</p></div>
+      <div class="stat-card"><span class="stat-number" style="color:${resultat>=0?'var(--ok)':'var(--error)'};">${formatMontant(resultat)}</span><p>Résultat net simplifié</p></div>
     </div>`;
 }
 
@@ -844,11 +945,11 @@ async function chargerContenuSite(){
   CHAMPS_CONTENU.forEach(section => {
     html += `<details class="settings-block mt-24" open><summary>${section.section}</summary><div class="mt-24">`;
     section.champs.forEach(c => {
-      const val = (data[c.cle] || '').replace(/"/g,'&quot;');
+      const val = esc(data[c.cle]);
       if(c.type === 'input'){
         html += `<label>${c.label}</label><input id="sc_${c.cle}" value="${val}">`;
       }else{
-        html += `<label>${c.label}</label><textarea id="sc_${c.cle}" rows="${c.grand ? 6 : 3}">${data[c.cle] || ''}</textarea>`;
+        html += `<label>${c.label}</label><textarea id="sc_${c.cle}" rows="${c.grand ? 6 : 3}">${esc(data[c.cle])}</textarea>`;
       }
     });
     html += `</div></details>`;
@@ -888,3 +989,15 @@ function activerOnglet(nom){
   if(nom === 'contenu') chargerContenuSite();
   if(nom === 'motsdepasse' && typeof chargerVault === 'function') chargerVault();
 }
+
+/* ---- Affichage GSM : chaque cellule reçoit le titre de sa colonne
+   (data-label), utilisé par le CSS pour afficher les lignes en fiches ---- */
+function etiqueterTableaux(racine){
+  (racine || document).querySelectorAll('.table-wrap table').forEach(table => {
+    const titres = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    table.querySelectorAll('tbody tr').forEach(tr => {
+      [...tr.children].forEach((td, i) => { if(!td.hasAttribute('data-label') && !td.hasAttribute('colspan')) td.setAttribute('data-label', titres[i] || ''); });
+    });
+  });
+}
+new MutationObserver(() => etiqueterTableaux()).observe(document.documentElement, { childList: true, subtree: true });

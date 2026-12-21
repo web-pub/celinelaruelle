@@ -42,12 +42,12 @@ async function chargerEnfantsMembre(){
     const e = doc.data();
     ids.push(doc.id);
     html += `<div class="card mt-24">
-      <h3 style="margin-bottom:2px;">${e.prenom} ${e.nom}</h3>
-      <p class="small-muted">Né(e) le ${e.dateNaissance || '—'} · ${e.ecole || '—'} · ${e.classe || '—'}</p>
+      <h3 style="margin-bottom:2px;">${esc(e.prenom)} ${esc(e.nom)}</h3>
+      <p class="small-muted">Né(e) le ${esc(e.dateNaissance || '—')} · ${esc(e.ecole || '—')} · ${esc(e.classe || '—')}</p>
       <div class="divider"></div>
       <strong>Journal de classe</strong>
       <p class="small-muted" style="margin-top:2px;">Le suivi de Céline, mis à jour au fil de l'accompagnement.</p>
-      <div id="journalParent_${doc.id}" class="mt-24"><p class="small-muted">Chargement...</p></div>
+      <div id="journalParent_${esc(doc.id)}" class="mt-24"><p class="small-muted">Chargement...</p></div>
     </div>`;
   });
   zone.innerHTML = html;
@@ -94,10 +94,10 @@ async function chargerPlanningMembre(){
     const complet = resaSnap.size >= p.placesMax;
     const dejaReserve = resaSnap.docs.some(r => r.data().membreId === membreUid);
     rows += `<tr>
-      <td>${p.date}</td><td>${p.heureDebut} - ${p.heureFin}</td><td>${resaSnap.size} / ${p.placesMax}</td>
+      <td>${esc(p.date)}</td><td>${esc(p.heureDebut)} - ${esc(p.heureFin)}</td><td>${resaSnap.size} / ${esc(p.placesMax)}</td>
       <td>${dejaReserve ? '<span class="pill pill-valide">Réservé</span>' :
           complet ? '<span class="pill pill-refuse">Complet</span>' :
-          `<button class="btn btn-sm" onclick="reserverCreneau('${doc.id}')">Réserver</button>`}
+          `<button class="btn btn-sm" onclick="reserverCreneau(${jsArg(doc.id)})">Réserver</button>`}
       </td></tr>`;
   }
   zone.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Horaire</th><th>Places</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -119,10 +119,10 @@ async function chargerBoutiqueMembre(){
   snap.forEach(doc => {
     const p = doc.data();
     html += `<div class="card">
-      <h3>${p.nom}</h3>
-      <p>${p.description || ''}</p>
-      <p><strong>${p.prix} €</strong> — ${p.type === 'precommande' ? 'Précommande' : 'En stock'}</p>
-      <button class="btn btn-sm" onclick="commanderProduit('${doc.id}','${p.nom.replace(/'/g,"’")}')">Commander</button>
+      <h3>${esc(p.nom)}</h3>
+      <p>${esc(p.description)}</p>
+      <p><strong>${esc(p.prix)} €</strong> — ${p.type === 'precommande' ? 'Précommande' : 'En stock'}</p>
+      <button class="btn btn-sm" onclick="commanderProduit(${jsArg(doc.id)},${jsArg(p.nom)})">Commander</button>
     </div>`;
   });
   html += '</div>';

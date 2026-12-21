@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V21**
+Version : **celinelaruelle V22**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -15,13 +15,14 @@ assets/firebase-config.js, version.js, auth.js, dashboard-common.js, vault.js, m
 Site en deux parties :
 - **Partie publique** (`index.html`) : vitrine "publicitaire", ton sobre et élégant, crème/brun/taupe.
 - **Partie privée** : connexion par identifiant + mot de passe, 3 niveaux :
-  - **Super Admin** : `HeleneL` / `***SUPPRIMÉ***` → `super.html`
-  - **Admin** : `Celine` / `***SUPPRIMÉ***` → `admin.html`
+  - **Super Admin** : identifiant `HeleneL` → `super.html`
+  - **Admin** : identifiant `Celine` → `admin.html`
+  - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
 ## 1. Mise en place Firebase
 
-1. Le projet Firebase **celinelaruellecoach** est déjà créé, et ses clés sont déjà collées dans `assets/js/firebase-config.js`.
+1. Le projet Firebase **celinelaruellecoach** est déjà créé, et ses clés sont déjà collées dans `assets/firebase-config.js`.
 2. **Authentication > Sign-in method** → active **Email/Password**.
 3. **Firestore Database** → crée la base en mode production (les règles sont dans `firestore.rules`, à coller dans l'onglet "Règles").
 
@@ -30,14 +31,14 @@ Site en deux parties :
 Ces deux comptes doivent être créés une seule fois, à la main, car aucun compte n'existe encore pour valider les autres :
 
 1. **Authentication > Users > Ajouter un utilisateur** :
-   - Email : `helenel@celinelaruelle.local` / mot de passe :
-   - Email : `celine@celinelaruelle.local` / mot de passe : 
+   - Email : `helenel@celinelaruelle.local` / mot de passe : à choisir, à ne pas noter ici
+   - Email : `celine@celinelaruelle.local` / mot de passe : à choisir, à ne pas noter ici
 2. Note l'UID généré pour chacun.
 3. Dans **Firestore**, crée à la main :
    - `users/{UID_HeleneL}` → `{ username: "HeleneL", role: "superadmin", email: "", derniereConnexion: null }`
    - `users/{UID_Celine}` → `{ username: "Celine", role: "admin", email: "", derniereConnexion: null }`
-   - `passwords_vault/{UID_HeleneL}` → `{ nom: "Laruelle", prenom: "Hélène", username: "HeleneL", motdepasse: "***SUPPRIMÉ***", role: "superadmin", derniereConnexion: null }`
-   - `passwords_vault/{UID_Celine}` → `{ nom: "Laruelle", prenom: "Céline", username: "Celine", motdepasse: "***SUPPRIMÉ***", role: "admin", derniereConnexion: null }`
+   - `passwords_vault/{UID_HeleneL}` → `{ nom: "Laruelle", prenom: "Hélène", username: "HeleneL", motdepasse: "<à saisir dans la console>", role: "superadmin", derniereConnexion: null }`
+   - `passwords_vault/{UID_Celine}` → `{ nom: "Laruelle", prenom: "Céline", username: "Celine", motdepasse: "<à saisir dans la console>", role: "admin", derniereConnexion: null }`
 
 Une fois connectée, HeleneL peut ajouter d'autres admins/membres directement depuis l'interface.
 
@@ -197,12 +198,13 @@ Les commandes de livres se font via la **Boutique** (voir `boutique_produits` et
   1. Le membre utilise "mot de passe oublié" (à ajouter si souhaité) ;
   2. HeleneL réinitialise depuis la console Firebase (Authentication), puis met à jour la valeur affichée dans l'onglet "Mots de passe".
   Une évolution possible : ajouter une Cloud Function pour automatiser cela complètement.
+- Tout texte venant de Firestore ou d'un formulaire est échappé avant affichage (`esc()` et `jsArg()` dans `assets/firebase-config.js`), contre les injections de code (XSS).
 - Toute page privée vérifie le rôle avant d'afficher quoi que ce soit (`protegerPage` dans `auth.js`).
 
 ## 6. Versions
 
 Chaque nouvelle livraison est fournie en ZIP nommé `celinelaruelle_V0X.zip`, avec :
-- Le numéro de version mis à jour dans `assets/js/version.js` (affiché sur Admin et Super Admin) et en en-tête de `firestore.rules`.
+- Le numéro de version mis à jour dans `assets/version.js` (affiché sur Admin et Super Admin) et en en-tête de `firestore.rules`.
 - Les règles Firestore à jour, à recoller dans la console Firebase.
 
 ## 7. Informations légales du site

@@ -290,3 +290,46 @@ tr:hover td{background:var(--cream-light);}
   .nav-links{gap:14px; font-size:.85rem;}
   .toolbar{flex-direction:column; align-items:flex-start;}
 }
+
+/* ===================================================================
+   AFFICHAGE GSM (V22) — plus rien ne dépasse sur la droite
+   =================================================================== */
+html, body{max-width:100%; overflow-x:clip;}
+.app-shell > main, .app-shell > header{width:100%; min-width:0;}
+td{overflow-wrap:break-word;}
+.actions-cell{white-space:nowrap;}
+.actions-cell .btn{margin:2px 0;}
+
+@media(max-width:700px){
+  /* Menu public : logo au-dessus, liens en deux lignes compactes */
+  .site-nav .container{flex-direction:column; align-items:flex-start; gap:6px; padding-top:10px; padding-bottom:10px;}
+  .brand{font-size:1.3rem;}
+  .nav-links{width:100%; gap:6px 16px; font-size:.85rem;}
+  .nav-links a{margin-right:0; white-space:nowrap;}
+  .btn-home{padding:4px 12px;}
+
+  /* En-tête des espaces privés */
+  .container-wide{padding:0 16px;}
+  .app-header .container-wide{flex-wrap:wrap; gap:10px;}
+  .app-header .brand{font-size:1.25rem;}
+
+  /* Onglets : une seule ligne qui glisse au doigt */
+  .tabs{flex-wrap:nowrap; overflow-x:auto; gap:0; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab-btn{white-space:nowrap; flex-shrink:0; padding:10px 14px;}
+
+  /* Tableaux : chaque ligne devient une petite fiche */
+  .table-wrap{overflow-x:visible; background:none; border:none; padding:0;}
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td{display:block; width:100%;}
+  .table-wrap thead{display:none;}
+  .table-wrap tr{background:var(--cream-light); border:1px solid var(--cream-shade); border-radius:var(--radius); padding:8px 12px; margin-bottom:12px;}
+  .table-wrap tr:hover td{background:none;}
+  .table-wrap td{overflow-wrap:anywhere; border-bottom:none; padding:4px 0; display:flex; gap:10px; justify-content:space-between; text-align:right;}
+  .table-wrap td::before{content:attr(data-label); color:var(--taupe); font-size:.72rem; text-transform:uppercase; letter-spacing:.5px; text-align:left; flex-shrink:0;}
+  .table-wrap td:not([data-label])::before, .table-wrap td[data-label=""]::before{content:none;}
+  .table-wrap td.actions-cell, .table-wrap td[data-label=""]{justify-content:flex-start; flex-wrap:wrap; padding-top:8px; white-space:normal;}
+
+  .modal-overlay{padding:10px;}
+  .modal{padding:20px;}
+  .card{padding:20px;}
+}

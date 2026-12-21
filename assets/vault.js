@@ -19,15 +19,15 @@ async function chargerVault(){
   snap.forEach(doc => {
     const v = doc.data();
     rows += `<tr>
-      <td>${(v.prenom || '') + ' ' + (v.nom || '')}</td>
-      <td>${v.username}</td>
+      <td>${esc((v.prenom || '') + ' ' + (v.nom || ''))}</td>
+      <td>${esc(v.username)}</td>
       <td>
-        <span class="mdp-cell" data-mdp="${(v.motdepasse||'').replace(/"/g,'&quot;')}">••••••••</span>
+        <span class="mdp-cell" data-mdp="${esc(v.motdepasse)}">••••••••</span>
         <button type="button" class="toggle-eye-inline" onclick="basculerUneLigneMdp(this)" aria-label="Afficher le mot de passe">${OEIL_OUVERT}</button>
       </td>
-      <td>${v.role}</td>
+      <td>${esc(v.role)}</td>
       <td>${formatDate(v.derniereConnexion)}</td>
-      <td><button class="btn btn-sm btn-outline" onclick="reinitialiserMotDePasse('${doc.id}','${v.username}')">Réinitialiser</button></td>
+      <td><button class="btn btn-sm btn-outline" onclick="reinitialiserMotDePasse(${jsArg(doc.id)},${jsArg(v.username)})">Réinitialiser</button></td>
     </tr>`;
   });
   zone.innerHTML = `

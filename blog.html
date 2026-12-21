@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blog — Céline Laruelle</title>
 <meta name="description" content="Conseils, réflexions et actualités de Céline Laruelle, coach scolaire à Huy.">
-<link rel="stylesheet" href="assets/style.css?v=V21">
+<link rel="stylesheet" href="assets/style.css?v=V22">
 </head>
 <body>
 
@@ -58,15 +58,9 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js"></script>
+<script src="assets/firebase-config.js?v=V22"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
-
-function echapperHtml(txt){
-  const d = document.createElement('div');
-  d.textContent = txt;
-  return d.innerHTML;
-}
 
 async function chargerArticlesPublics(){
   const zone = document.getElementById('listeArticlesPublic');
@@ -82,9 +76,9 @@ async function chargerArticlesPublics(){
     let html = '';
     articles.forEach(a => {
       html += `<article class="card mt-24">
-        <p class="small-muted" style="margin-bottom:4px;">${a.dateAffichage || ''}</p>
-        <h2 style="font-size:1.5rem;">${echapperHtml(a.titre)}</h2>
-        <p style="white-space:pre-line;">${echapperHtml(a.contenu)}</p>
+        <p class="small-muted" style="margin-bottom:4px;">${esc(a.dateAffichage)}</p>
+        <h2 style="font-size:1.5rem;">${esc(a.titre)}</h2>
+        <p style="white-space:pre-line;">${esc(a.contenu)}</p>
       </article>`;
     });
     zone.innerHTML = html;

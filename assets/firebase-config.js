@@ -33,6 +33,16 @@ const auth = firebase.auth ? firebase.auth() : null;
    de passe", pas en email). */
 const AUTH_DOMAIN_SUFFIX = "@celinelaruelle.local";
 
+/* Sécurité (anti-XSS) : tout texte venant de Firestore ou d'un formulaire
+   passe par esc() avant d'être inséré en HTML, et par jsArg() quand il sert
+   d'argument dans un onclick="...". */
+function esc(v){
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function jsArg(v){
+  return esc(JSON.stringify(String(v ?? '')));
+}
+
 function usernameToEmail(username){
   return username.trim().toLowerCase().replace(/\s+/g,'') + AUTH_DOMAIN_SUFFIX;
 }
