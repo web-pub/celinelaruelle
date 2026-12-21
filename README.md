@@ -262,3 +262,7 @@ Onglets des espaces privés sur plusieurs lignes (plus d'onglet caché hors de l
 - Fil d'Ariane (BreadcrumbList) sur les pages publiques.
 - `404.html` (personnalisée en V32 : papillon animé, « Oups, cette page a séché les cours », retour accueil/blog, 6 liens utiles) : page d'erreur avec liens utiles (chemins absolus `/celinelaruelle/`, à adapter si nom de domaine).
 - `sitemap.xml` : à compléter à la main avec les articles publiés (`article.html?id=...`).
+
+## 14. Google Search Console
+
+`googleba32b5e5b6a34871.html` (racine) : fichier de vérification Google Search Console pour la propriété `https://web-pub.github.io/celinelaruelle/`. Ne pas supprimer ni modifier, sinon la vérification est perdue.
