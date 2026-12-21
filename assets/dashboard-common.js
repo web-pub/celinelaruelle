@@ -389,7 +389,7 @@ async function chargerCompta(){
     const a = doc.data();
     if(!a.numeroAchat) sansNumero++;
     const amo = a.amortissable ? `Amorti sur ${esc(a.dureeAns)} an(s)` : 'Charge directe';
-    rowsA += `<tr><td><strong>${esc(a.numeroAchat || '—')}</strong></td><td>${esc(a.date)}</td><td>${esc(a.fournisseur)}</td><td>${esc(formatMontant(a.montantTVAC))}</td><td>${esc(a.categorie)}</td><td>${esc(a.deductibilite)}%</td><td>${amo}</td>
+    rowsA += `<tr><td><strong>${esc(a.numeroAchat || '—')}</strong></td><td>${esc(a.date)}</td><td>${esc(a.fournisseur)}</td><td>${esc(formatMontant(a.montantTVAC))}</td><td>${esc(a.categorie)}</td><td>${esc(a.deductibilite)}%</td><td><strong>${esc(formatMontant(partDeductible(a).total))}</strong>${a.amortissable ? `<br><span class="small-muted">${esc(formatMontant(partDeductible(a).parAn))} / an</span>` : ''}</td><td>${amo}</td>
       <td class="actions-cell"><button class="btn btn-sm btn-outline" onclick="ouvrirModalAchat(${jsArg(doc.id)})">Modifier</button>
       <button class="btn btn-sm btn-danger" onclick="supprimerAchat(${jsArg(doc.id)})">Supprimer</button></td></tr>`;
   });
@@ -397,7 +397,7 @@ async function chargerCompta(){
     ? `<div class="alert alert-error mb-24">${sansNumero} achat(s) sans numéro. <button class="btn btn-sm" onclick="numeroterAchatsManquants()">Leur attribuer un numéro</button></div>`
     : '';
   zoneAchats.innerHTML = achatsSnap.empty ? '<p class="small-muted">Aucun achat enregistré.</p>' :
-    `${bandeauNumeros}<div class="table-wrap"><table><thead><tr><th>N° achat</th><th>Date</th><th>Fournisseur</th><th>Montant TVAC</th><th>Catégorie</th><th>Déductibilité</th><th>Amortissement</th><th></th></tr></thead><tbody>${rowsA}</tbody></table></div>
+    `${bandeauNumeros}<div class="table-wrap"><table><thead><tr><th>N° achat</th><th>Date</th><th>Fournisseur</th><th>Montant TVAC</th><th>Catégorie</th><th>Déductibilité</th><th>Montant déductible</th><th>Amortissement</th><th></th></tr></thead><tbody>${rowsA}</tbody></table></div>
     <p class="small-muted">Recopie le n° d'achat sur la facture papier pour la retrouver facilement.</p>`;
 
   const ventesSnap = await db.collection('compta_ventes').orderBy('date','desc').get();
@@ -462,6 +462,21 @@ async function supprimerCategorie(id){
 }
 
 /* ---- Outils communs compta ---- */
+/* Part déductible d'un achat (V29) : montant TVAC × % de déductibilité.
+   Bien amortissable : montant étalé sur la durée, puis × %. */
+function partDeductible(a){
+  const montant = Number(a.montantTVAC) || 0;
+  const pct = (a.deductibilite ?? 100) / 100;
+  const duree = a.amortissable ? (Number(a.dureeAns) || 1) : 1;
+  return { total: Math.round(montant * pct * 100) / 100, parAn: Math.round(montant / duree * pct * 100) / 100, duree };
+}
+/* Charge déductible d'un achat pour une année donnée (0 si hors période) */
+function chargeDeLAnnee(a, annee){
+  const anneeAchat = anneeDe(a.date);
+  const p = partDeductible(a);
+  if(a.amortissable) return (annee >= anneeAchat && annee < anneeAchat + p.duree) ? p.parAn : 0;
+  return anneeAchat === annee ? p.total : 0;
+}
 function formatMontant(m){
   const n = Number(m);
   return isNaN(n) ? '' : n.toLocaleString('fr-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
@@ -1104,19 +1119,18 @@ async function calculerPL(){
   });
 
   let totalCharges = 0;
+  const parCategorie = {};
   achatsSnap.forEach(doc => {
     const a = doc.data();
-    const anneeAchat = new Date(a.date).getFullYear();
-    const deduct = (a.deductibilite ?? 100) / 100;
-    if(a.amortissable){
-      const duree = a.dureeAns || 1;
-      if(annee >= anneeAchat && annee < anneeAchat + duree){
-        totalCharges += (a.montantTVAC / duree) * deduct;
-      }
-    }else{
-      if(anneeAchat === annee) totalCharges += a.montantTVAC * deduct;
-    }
+    const charge = chargeDeLAnnee(a, annee);
+    if(!charge) return;
+    totalCharges += charge;
+    const cle = (a.categorie || 'Sans catégorie') + '|' + (a.deductibilite ?? 100);
+    const c = parCategorie[cle] || (parCategorie[cle] = { nom: a.categorie || 'Sans catégorie', pct: a.deductibilite ?? 100, brut: 0, deductible: 0, nb: 0 });
+    c.brut += a.amortissable ? (Number(a.montantTVAC) || 0) / (Number(a.dureeAns) || 1) : (Number(a.montantTVAC) || 0);
+    c.deductible += charge; c.nb++;
   });
+  totalCharges = Math.round(totalCharges * 100) / 100;
 
   const resultat = totalVentes - totalCharges;
   zone.innerHTML = `
@@ -1124,7 +1138,13 @@ async function calculerPL(){
       <div class="stat-card"><span class="stat-number">${formatMontant(totalVentes)}</span><p>Ventes ${annee}</p></div>
       <div class="stat-card"><span class="stat-number">${formatMontant(totalCharges)}</span><p>Charges déductibles ${annee}</p></div>
       <div class="stat-card"><span class="stat-number" style="color:${resultat>=0?'var(--ok)':'var(--error)'};">${formatMontant(resultat)}</span><p>Résultat net simplifié</p></div>
-    </div>`;
+    </div>
+    ${Object.keys(parCategorie).length ? `<h3 class="mt-24">Détail des charges ${annee}</h3>
+    <div class="table-wrap"><table><thead><tr><th>Catégorie</th><th>Achats</th><th>Montant de l'année (TVAC)</th><th>Déductibilité</th><th>Montant déductible</th></tr></thead><tbody>
+      ${Object.values(parCategorie).sort((x, y) => y.deductible - x.deductible).map(c => `<tr><td>${esc(c.nom)}</td><td>${c.nb}</td><td>${esc(formatMontant(c.brut))}</td><td>${esc(c.pct)}%</td><td><strong>${esc(formatMontant(c.deductible))}</strong></td></tr>`).join('')}
+      <tr><td><strong>Total</strong></td><td></td><td><strong>${esc(formatMontant(Object.values(parCategorie).reduce((t, c) => t + c.brut, 0)))}</strong></td><td></td><td><strong>${esc(formatMontant(totalCharges))}</strong></td></tr>
+    </tbody></table></div>
+    <p class="small-muted">Biens amortissables : seule l'annuité de l'année est comptée.</p>` : ''}`;
 }
 
 function genererOptionsAnnees(){

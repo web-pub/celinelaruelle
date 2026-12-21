@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V28**
+Version : **celinelaruelle V29**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -246,3 +246,7 @@ Seule la dernière recette de l'année peut être supprimée (son numéro est r�
 ## 10. Compta en sous-onglets (V28)
 
 L'onglet Compta (Admin et Super Admin) a 4 sous-onglets : P&L, Achats (avec les paramètres des catégories de charges), Ventes, Livre des recettes. Le dernier sous-onglet ouvert est retenu pendant la session (`sessionStorage`).
+
+## 11. Part déductible (V29)
+
+Achats : colonne « Montant déductible » = montant TVAC × % de déductibilité (biens amortissables : total et montant par an). P&L : détail des charges de l'année par catégorie (montant de l'année, %, montant déductible). Le % est celui enregistré sur l'achat au moment de l'encodage.
