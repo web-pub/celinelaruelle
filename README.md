@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V30**
+Version : **celinelaruelle V31**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -254,3 +254,11 @@ Achats : colonne « Montant déductible » = montant TVAC × % de déductibilit�
 ## 12. Smartphone (V30)
 
 Onglets des espaces privés sur plusieurs lignes (plus d'onglet caché hors de l'écran). Corrections Safari iPhone : champs de date et listes déroulantes limités à la largeur de l'écran, `overflow-x:hidden` en repli quand `clip` n'est pas reconnu, pas d'agrandissement automatique du texte. Fenêtres limitées à la hauteur réelle de l'écran (`dvh`).
+
+## 13. SEO, suite (V31)
+
+- 4 pages ciblées (une recherche Google = une page) : `methode-de-travail.html`, `stress-examens.html`, `confiance-en-soi.html`, `devoirs-parents.html`. Données structurées Service + FAQPage + BreadcrumbList. Générées à partir d'un même gabarit (celui d'accompagnement.html).
+- Liens internes : bloc « Les besoins les plus fréquents » (accompagnement), « Je peux vous aider pour… » et « Derniers conseils du blog » (accueil, 3 derniers articles publiés).
+- Fil d'Ariane (BreadcrumbList) sur les pages publiques.
+- `404.html` : page d'erreur avec liens utiles (chemins absolus `/celinelaruelle/`, à adapter si nom de domaine).
+- `sitemap.xml` : à compléter à la main avec les articles publiés (`article.html?id=...`).

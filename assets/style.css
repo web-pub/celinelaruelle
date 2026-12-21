@@ -475,3 +475,13 @@ img, video, iframe, svg{max-width:100%;}
   .settings-block{overflow:hidden;}
 }
 .app-shell section.tab-panel{padding:8px 0 32px;}
+
+/* SEO (V31) : liens vers les pages de besoins */
+.grille-besoins{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:16px;}
+.lien-besoin{display:block; padding:18px 20px; color:var(--brown-dark); font-family:var(--font-display); font-size:1.15rem; text-decoration:none; transition:box-shadow .15s ease;}
+.lien-besoin:hover{box-shadow:0 8px 20px rgba(62,54,44,.10);}
+.derniers-articles{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:20px;}
+.derniers-articles a.card{display:block; padding:0; overflow:hidden; text-decoration:none; color:inherit;}
+.derniers-articles img{width:100%; height:150px; object-fit:cover; display:block;}
+.derniers-articles .txt{padding:14px 16px;}
+.derniers-articles h3{font-size:1.15rem; margin:4px 0 0; color:var(--brown-dark);}

@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V30">
+<link rel="stylesheet" href="assets/style.css?v=V31">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://web-pub.github.io/celinelaruelle/#coach", "name": "Céline Laruelle, coach scolaire", "url": "https://web-pub.github.io/celinelaruelle/", "image": "https://web-pub.github.io/celinelaruelle/assets/celine-photo.jpg", "telephone": "+32497557432", "description": "Coaching scolaire à Huy pour les élèves du primaire et du secondaire, et accompagnement des familles.", "address": {"@type": "PostalAddress", "streetAddress": "Rue Vergiers 66", "postalCode": "4500", "addressLocality": "Huy", "addressCountry": "BE"}, "areaServed": {"@type": "City", "name": "Huy"}, "founder": {"@id": "https://web-pub.github.io/celinelaruelle/#celine"}, "sameAs": ["https://www.facebook.com/share/19StTHKb8u/"]}, {"@type": "Person", "@id": "https://web-pub.github.io/celinelaruelle/#celine", "name": "Céline Laruelle", "jobTitle": "Coach scolaire", "url": "https://web-pub.github.io/celinelaruelle/qui-suis-je.html", "image": "https://web-pub.github.io/celinelaruelle/assets/celine-photo.jpg"}, {"@type": "WebSite", "name": "Céline Laruelle, coach scolaire", "url": "https://web-pub.github.io/celinelaruelle/", "inLanguage": "fr-BE"}]}</script>
 </head>
 <body>
@@ -106,6 +106,21 @@
   </div>
 </section>
 
+<section>
+  <div class="container">
+    <h2>Je peux vous aider pour…</h2>
+    <div class="grille-besoins"><a class="card lien-besoin" href="methode-de-travail.html">La méthode de travail →</a><a class="card lien-besoin" href="stress-examens.html">Le stress des examens →</a><a class="card lien-besoin" href="confiance-en-soi.html">La confiance en soi →</a><a class="card lien-besoin" href="devoirs-parents.html">Les devoirs sans conflit →</a></div>
+  </div>
+</section>
+
+<section class="section-alt" id="derniers-conseils" hidden>
+  <div class="container">
+    <h2>Derniers conseils du blog</h2>
+    <div class="derniers-articles" id="derniersArticles"></div>
+    <p class="mt-24"><a class="link-arrow" href="blog.html">Tous les articles →</a></p>
+  </div>
+</section>
+
 <section id="contact">
   <div class="container text-center">
     <h2>Envie d'un accompagnement ?</h2>
@@ -138,7 +153,26 @@
 <script>document.getElementById('anneeCourante').textContent = new Date().getFullYear();</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V30"></script>
-<script src="assets/content.js?v=V30"></script>
+<script src="assets/firebase-config.js?v=V31"></script>
+<script src="assets/content.js?v=V31"></script>
+<script>
+/* V31 : les 3 derniers articles publiés sur l'accueil (contenu frais, liens internes) */
+(async () => {
+  try{
+    const versDate = v => !v ? null : (v.toDate ? v.toDate() : (typeof v.seconds === 'number' ? new Date(v.seconds * 1000) : new Date(v)));
+    const imageSure = v => (typeof v === 'string' && /^(assets\/[\w.\-]+|https:\/\/\S+)$/.test(v)) ? v : '';
+    const snap = await db.collection('blog_articles').where('publie','==',true).get();
+    const maintenant = new Date();
+    const liste = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .filter(a => { const d = versDate(a.datePublication); return !d || d <= maintenant; })
+      .sort((a, b) => (versDate(b.datePublication) || 0) - (versDate(a.datePublication) || 0)).slice(0, 3);
+    if(!liste.length) return;
+    document.getElementById('derniersArticles').innerHTML = liste.map(a => `<a class="card" href="article.html?id=${esc(encodeURIComponent(a.id))}">
+      <img src="${esc(imageSure(a.image) || 'assets/blog-defaut.jpg')}" alt="" width="400" height="150" loading="lazy">
+      <div class="txt"><span class="blog-item-date">${esc(a.dateAffichage || '')}</span><h3>${esc(a.titre)}</h3></div></a>`).join('');
+    document.getElementById('derniers-conseils').hidden = false;
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
