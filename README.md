@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V24**
+Version : **celinelaruelle V25**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -169,6 +169,7 @@ Les commandes de livres se font via la **Boutique** (voir `boutique_produits` et
 |---|---|---|
 | titre, contenu | string | contenu de l'article |
 | publie | boolean | `true` = publié ou programmé ; `false` = brouillon |
+| image | string | facultatif : `assets/...` ou `https://...`, format 1200 × 630 (V25) |
 | datePublication | timestamp | mise en ligne automatique à cette date (V23) ; rythme conseillé : dimanche 20h30, toutes les 2 semaines |
 | dateAffichage | string | date lisible affichée sur le blog |
 | dateCreation | timestamp | pour le tri |

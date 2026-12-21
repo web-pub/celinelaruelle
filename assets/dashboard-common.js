@@ -773,6 +773,8 @@ async function ouvrirModalArticle(articleId){
     <label>Titre</label><input id="bl_titre" value="${esc(a.titre)}">
     <label>Contenu</label><textarea id="bl_contenu" rows="12">${esc(a.contenu)}</textarea>
     <p class="field-hint">Une ligne vide sépare deux paragraphes.</p>
+    <label>Image (facultatif)</label><input id="bl_image" value="${esc(a.image || '')}" placeholder="assets/mon-image.jpg">
+    <p class="field-hint">Adresse d'une image du site (dossier assets) ou lien https. Format conseillé : 1200 × 630.</p>
     <label>Mise en ligne le</label><input id="bl_date" type="datetime-local" value="${esc(dateVersInputLocal(dateProposee))}">
     <p class="field-hint">Date proposée : prochain dimanche libre à 20h30. Pour publier tout de suite, choisis la date et l'heure du moment.</p>
     <div class="text-center mt-24">
@@ -789,7 +791,9 @@ async function enregistrerArticle(articleId, programmer){
   const dateSaisie = document.getElementById('bl_date').value;
   if(!titre || !contenu){ afficherAlerte('alerteModal', "Merci de compléter le titre et le contenu."); return; }
   if(programmer && !dateSaisie){ afficherAlerte('alerteModal', "Merci d'indiquer la date de mise en ligne."); return; }
-  const donnees = { titre, contenu };
+  const image = (document.getElementById('bl_image')?.value || '').trim();
+  if(image && !/^(assets\/[\w.\-]+|https:\/\/\S+)$/.test(image)){ afficherAlerte('alerteModal', "L'image doit être une adresse assets/... ou https://..."); return; }
+  const donnees = { titre, contenu, image };
   if(dateSaisie){
     const d = new Date(dateSaisie);
     donnees.datePublication = firebase.firestore.Timestamp.fromDate(d);

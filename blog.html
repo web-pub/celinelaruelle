@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V24">
+<link rel="stylesheet" href="assets/style.css?v=V25">
 </head>
 <body>
 
@@ -73,9 +73,11 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V24"></script>
+<script src="assets/firebase-config.js?v=V25"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
+
+const imageSure = v => (typeof v === 'string' && /^(assets\/[\w.\-]+|https:\/\/\S+)$/.test(v)) ? v : '';
 
 async function chargerArticlesPublics(){
   const zone = document.getElementById('listeArticlesPublic');
@@ -100,7 +102,9 @@ async function chargerArticlesPublics(){
     articles.forEach(a => {
       const lien = 'article.html?id=' + encodeURIComponent(a.id);
       const extrait = (c => c.length > 220 ? c.slice(0, 220).replace(/\s\S*$/,'') + '…' : c)(String(a.contenu || '').replace(/\s+/g,' '));
+      const img = imageSure(a.image);
       html += `<article class="card mt-24">
+        ${img ? `<a href="${esc(lien)}"><img src="${esc(img)}" alt="" class="article-image" width="1200" height="630" loading="lazy"></a>` : ''}
         <p class="small-muted" style="margin-bottom:4px;">${esc(a.dateAffichage)}</p>
         <h2 style="font-size:1.5rem;"><a href="${esc(lien)}">${esc(a.titre)}</a></h2>
         <p class="article-extrait">${esc(extrait)}</p>
