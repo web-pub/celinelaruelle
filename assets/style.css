@@ -301,12 +301,6 @@ td{overflow-wrap:break-word;}
 .actions-cell .btn{margin:2px 0;}
 
 @media(max-width:700px){
-  /* Menu public : logo au-dessus, liens en deux lignes compactes */
-  .site-nav .container{flex-direction:column; align-items:flex-start; gap:6px; padding-top:10px; padding-bottom:10px;}
-  .brand{font-size:1.3rem;}
-  .nav-links{width:100%; gap:6px 16px; font-size:.85rem;}
-  .nav-links a{margin-right:0; white-space:nowrap;}
-  .btn-home{padding:4px 12px;}
 
   /* En-tête des espaces privés */
   .container-wide{padding:0 16px;}
@@ -332,4 +326,60 @@ td{overflow-wrap:break-word;}
   .modal-overlay{padding:10px;}
   .modal{padding:20px;}
   .card{padding:20px;}
+}
+
+/* ===================================================================
+   SMARTPHONE (V23) — menu repliable, boutons faciles à toucher,
+   espacements réduits, champs sans zoom automatique (iPhone)
+   =================================================================== */
+.nav-toggle{display:none;}
+@media(max-width:760px){
+  /* Menu : logo + bouton ☰, les liens s'ouvrent en dessous */
+  .site-nav .container{flex-wrap:wrap; padding-top:10px; padding-bottom:10px;}
+  .brand{font-size:1.35rem;}
+  .nav-toggle{
+    display:flex; flex-direction:column; justify-content:center; gap:5px;
+    width:44px; height:44px; padding:10px; margin-right:-10px;
+    background:none; border:none; cursor:pointer;
+  }
+  .nav-toggle span{display:block; height:2px; background:var(--brown-dark); border-radius:2px; transition:.2s;}
+  .nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-open .nav-toggle span:nth-child(2){opacity:0;}
+  .nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .nav-links{display:none; width:100%; flex-direction:column; align-items:stretch; gap:0; padding:6px 0 4px; font-size:1rem;}
+  .nav-open .nav-links{display:flex;}
+  .nav-links a{margin:0; padding:12px 2px; border-bottom:1px solid var(--cream-shade);}
+  .nav-links a.btn-home{margin-top:12px; justify-content:center; padding:12px; border:1px solid var(--taupe-soft);}
+  .btn-home{padding:8px 14px;}
+
+  /* Espacements */
+  section{padding:40px 0;}
+  .hero{padding:48px 0 40px;}
+  .hero-splash{padding:24px 0 36px;}
+  .hero::before{width:360px; height:360px; top:-100px; left:-140px;}
+  .butterfly-line{width:150px;}
+  .hero-photo{max-width:190px;}
+  .grid-3{gap:16px;}
+  .grid-2{gap:24px;}
+  .container{padding:0 18px;}
+  .card{padding:20px;}
+  .form-box{padding:24px 18px;}
+  .stat-card{padding:4px;}
+  .stat-number{font-size:1.9rem;}
+  blockquote{font-size:1.2rem; padding-left:16px;}
+  footer{padding:28px 0;}
+
+  /* Boutons faciles à toucher */
+  .btn{min-height:44px; padding:12px 20px; font-size:.82rem; letter-spacing:.4px;}
+  .btn-sm{min-height:38px; padding:8px 14px;}
+  .cta-group{flex-direction:column; align-items:stretch;}
+  .cta-group .btn{width:100%; text-align:center;}
+
+  /* Champs : 16 px minimum, sinon l'iPhone zoome sur la page */
+  input, select, textarea{font-size:16px;}
+
+  /* Fenêtres (ajout, modification) : s'ouvrent depuis le bas de l'écran */
+  .modal-overlay{align-items:flex-end; padding:0;}
+  .modal{max-width:none; border-radius:14px 14px 0 0; max-height:92vh; padding:22px 18px 28px;}
+  .modal .text-center .btn{width:100%; margin:6px 0 0;}
 }
