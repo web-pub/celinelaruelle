@@ -15,7 +15,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const PROJET = 'celinelaruellecoach';
-const CLE_API = 'AIzaSyBlQocbjltMD6x-JZsRVQoEuYIfqOJmbPU'; // clé publique Firebase (déjà présente dans le site)
+// V49 : lecture publique sans clé (les règles Firestore autorisent la lecture des articles publiés ;
+// la clé du site est limitée à son adresse depuis le 22/12/2026).
 const SITE = 'https://web-pub.github.io/celinelaruelle/';
 const VERSION_API = process.env.FB_API_VERSION || 'v23.0';
 const ETAT = 'facebook-publies.json';
@@ -25,7 +26,7 @@ const ESSAI = process.env.ESSAI_A_BLANC === 'true';
 const valeur = c => c == null ? undefined : (c.stringValue ?? c.booleanValue ?? c.timestampValue ?? c.integerValue);
 
 async function articlesPublies(){
-  const url = `https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents:runQuery?key=${CLE_API}`;
+  const url = `https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents:runQuery`;
   const corps = { structuredQuery: { from: [{ collectionId: 'blog_articles' }],
     where: { fieldFilter: { field: { fieldPath: 'publie' }, op: 'EQUAL', value: { booleanValue: true } } } } };
   const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
