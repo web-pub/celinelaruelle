@@ -883,12 +883,15 @@ section > .cta-bande{max-width:1000px;}
 
 /* Chemin des étapes */
 .etapes.chemin-actif{position:relative;}
-.chemin-actif .etape{position:relative; z-index:1; transition:opacity .5s ease, transform .5s ease;}
-.chemin-actif .etape:not(.etape-vue){opacity:.32; transform:translateY(12px);}
+.chemin-actif .etape{position:relative; z-index:1;}
+.chemin-actif .etape h3, .chemin-actif .etape p{transition:opacity .5s ease, transform .5s ease;}
+.chemin-actif .etape:not(.etape-vue) h3, .chemin-actif .etape:not(.etape-vue) p{opacity:.35; transform:translateY(8px);}
+.chemin-actif .etape-num{transition:background-color .4s ease, color .4s ease, box-shadow .4s ease;}
+.chemin-actif .etape:not(.etape-vue) .etape-num{background:var(--brown-mid); color:rgba(247,240,228,.55); box-shadow:4px 4px 0 rgba(247,240,228,.25);}
 .chemin-svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:0;}
 .chemin-fond{fill:none; stroke:rgba(247,240,228,.14); stroke-width:3;}
 .chemin-trait{fill:none; stroke:var(--miel); stroke-width:3; stroke-linecap:round; stroke-dasharray:2 10;}
-.chemin-pap{transition:opacity .3s;}
+.chemin-pap{transition:opacity .3s; position:relative;}
 .chemin-pap .ar{fill:var(--miel);} .chemin-pap .av{fill:var(--rose);} .chemin-pap .co{fill:var(--cream-bg);}
 @media(max-width:900px){
   .section-brune .etapes{grid-template-columns:minmax(0,1fr); gap:26px;}
@@ -911,3 +914,27 @@ section > .cta-bande{max-width:1000px;}
 @keyframes envol-pap{0%{transform:translate(0,0) scale(.4); opacity:0;} 10%{opacity:1;} 100%{transform:translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); opacity:0;}}
 @keyframes envol-bat{50%{transform:scaleX(.55);}}
 @media (prefers-reduced-motion: reduce){ .envol-pap{display:none;} .chemin-actif .etape{opacity:1 !important; transform:none !important;} }
+
+/* ===================================================================
+   V47 — Page article : le texte se voit dès l'arrivée
+   Titre plus compact, image réduite à côté du « En bref » (ordinateur),
+   bandeau bas sur téléphone : le début de l'article est visible sans défiler.
+   =================================================================== */
+.article-titre{font-size:clamp(1.55rem, 3.2vw, 2.15rem); line-height:1.15; margin:0 0 14px;}
+.article-entete{display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:20px; align-items:start; margin:0 0 22px;}
+.article-entete.sans-image{grid-template-columns:minmax(0,1fr);}
+.article-entete .en-bref{grid-column:1; grid-row:1; margin:0;}
+.article-figure{grid-column:2; grid-row:1; margin:0;}
+.article-figure .article-image{margin:0; aspect-ratio:1200 / 630; object-fit:cover; border-radius:12px; box-shadow:5px 5px 0 var(--miel);}
+.article-figure .credit-photo{margin:8px 0 0; text-align:left;}
+.article-corps{margin-top:4px;}
+@media(max-width:700px){
+  .article-entete{grid-template-columns:minmax(0,1fr); gap:14px;}
+  .article-figure{grid-column:1; grid-row:1;}
+  .article-entete .en-bref{grid-row:2;}
+  .article-figure .article-image{aspect-ratio:auto; height:96px; box-shadow:4px 4px 0 var(--miel);}
+  .article-figure .credit-photo{margin-top:4px; font-size:.7rem;}
+  .article-titre{font-size:1.45rem; margin-bottom:10px;}
+  .article-entete .en-bref{padding:10px 14px;}
+  .article-entete .en-bref p{font-size:.95rem; line-height:1.5;}
+}

@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V46">
+<link rel="stylesheet" href="assets/style.css?v=V47">
 </head>
 <body class="avec-barre-contact">
 
@@ -39,7 +39,7 @@
   </div>
 </nav>
 
-<main class="container" style="max-width:780px; padding-top:28px; padding-bottom:48px;">
+<main class="container" style="max-width:780px; padding-top:18px; padding-bottom:48px;">
   <p class="fil-ariane"><a href="index.html">Accueil</a> › <a href="blog.html">Blog</a></p>
   <article id="article">
     <p class="small-muted">Chargement de l'article...</p>
@@ -79,7 +79,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V46"></script>
+<script src="assets/firebase-config.js?v=V47"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
 const BASE_URL = 'https://web-pub.github.io/celinelaruelle/';
@@ -148,9 +148,11 @@ async function chargerArticle(){
     document.head.appendChild(ld);
 
     zone.innerHTML = `<p class="small-muted" style="margin-bottom:4px;">${esc(a.dateAffichage || '')} · Céline Laruelle, coach scolaire à Huy</p>
-      <h1 style="font-size:clamp(1.9rem,4vw,2.6rem);">${esc(a.titre)}</h1>
-      ${a.enBref ? `<div class="en-bref"><strong>En bref</strong><p>${esc(a.enBref)}</p></div>` : ''}
-      ${img ? `<img src="${esc(img)}" alt="Illustration de l'article : ${esc(a.titre)}" class="article-image" width="1200" height="630">${creditPhoto(a)}` : ''}
+      <h1 class="article-titre">${esc(a.titre)}</h1>
+      <div class="article-entete${img ? '' : ' sans-image'}">
+        ${img ? `<figure class="article-figure"><img src="${esc(img)}" alt="Illustration de l'article : ${esc(a.titre)}" class="article-image" width="1200" height="630">${creditPhoto(a)}</figure>` : ''}
+        ${a.enBref ? `<div class="en-bref"><strong>En bref</strong><p>${esc(a.enBref)}</p></div>` : ''}
+      </div>
       <div class="article-corps">${texteAvecLiens(a.contenu)}</div>
       ${/^assets\/[\w.\-]+\.pdf$/.test(a.fichier || '') ? `<p class="text-center mt-24"><a class="btn btn-accent" href="${esc(a.fichier)}" download>Télécharger le document (PDF)</a></p>` : ''}
       ${THEMES_PAGES[a.theme] ? `<div class="card lien-service"><p>Céline accompagne les élèves à Huy sur ce sujet.</p><a class="btn btn-accent" href="${esc(THEMES_PAGES[a.theme].page)}">${esc(THEMES_PAGES[a.theme].lien)}</a> <a class="btn btn-outline" href="contact.html">Prendre contact</a></div>` : ''}`;

@@ -1,4 +1,4 @@
-/* Site de Céline Laruelle — V46
+/* Site de Céline Laruelle — V47
    © 2026 Hélène Laruelle. Tous droits réservés.
 
    EFFETS GRAPHIQUES (choisis par Hélène le 22/12/2026 sur la page de démo) :
@@ -104,7 +104,7 @@
         var a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1];
         if (Math.abs(dx) > Math.abs(dy)) {
           /* Étapes côte à côte : une vague entre les pastilles */
-          var v = (i % 2 ? -1 : 1) * 34;
+          var v = (i % 2 ? -1 : 1) * 18;
           d += ' C ' + (a[0] + dx / 3) + ' ' + (a[1] + v) + ', ' + (a[0] + 2 * dx / 3) + ' ' + (b[1] - v) + ', ' + b[0] + ' ' + b[1];
         } else {
           /* Étapes l'une sous l'autre : une courbe douce dans la marge */
@@ -116,21 +116,34 @@
       longueur = trait.getTotalLength() || 1;
       avancer();
     }
-    function avancer() {
+    /* Le papillon glisse vers la position visée (pas de saut au défilement). */
+    var tVise = 0, tActuel = 0, enCours = false;
+    function viser() {
       var r = etapesOl.getBoundingClientRect(), h = window.innerHeight;
-      var t = calme ? 1 : (h * 0.85 - r.top) / (r.height + h * 0.4);
-      t = Math.max(0, Math.min(1, t));
+      /* 0 quand le haut des étapes arrive aux 85 % de l'écran, 1 quand leur bas atteint les 75 %. */
+      var t = calme ? 1 : (h * 0.85 - r.top) / (r.height + h * 0.1);
+      tVise = Math.max(0, Math.min(1, t));
+      if (!enCours) { enCours = true; requestAnimationFrame(pas); }
+    }
+    function pas() {
+      tActuel += (tVise - tActuel) * (calme ? 1 : 0.12);
+      if (Math.abs(tVise - tActuel) < 0.001) tActuel = tVise;
+      poser(tActuel);
+      if (tActuel !== tVise) requestAnimationFrame(pas); else enCours = false;
+    }
+    function poser(t) {
       var L = longueur * t;
       masque.style.strokeDasharray = L + ' ' + (longueur + 1);
       var p = trait.getPointAtLength(Math.max(0.5, L)), q = trait.getPointAtLength(Math.max(0, L - 3));
       pap.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
       var angle = L > 3 ? Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI : 0;
       papRot.setAttribute('transform', 'rotate(' + angle + ') scale(1.15)');
-      pap.style.opacity = t > 0.02 && t < 0.995 ? 1 : 0;
+      pap.style.opacity = t > 0.01 ? 1 : 0;
       etapes.forEach(function (el, i) {
         el.classList.toggle('etape-vue', t >= i / (etapes.length - 1) - 0.03);
       });
     }
+    function avancer() { viser(); }
     if (window.ResizeObserver) { var roChemin = new ResizeObserver(dessiner); roChemin.observe(etapesOl); }
     else window.addEventListener('resize', dessiner);
     window.addEventListener('scroll', avancer, { passive: true });

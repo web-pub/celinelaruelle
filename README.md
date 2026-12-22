@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V46**
+Version : **celinelaruelle V47**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -325,7 +325,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Facebook : tâche GitHub `facebook-blog.yml` (dimanche 20h40) qui publie le nouvel article sur la page de Céline (photo + En bref + lien) et ajoute les articles au sitemap. Inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` ne sont pas créés. Lancement manuel possible en « essai à blanc ».
 
 ## État au 22/12/2026 (point de reprise)
-- En ligne : V46 (GitHub Pages) ; règles Firestore V46 publiées, identiques à `firestore.rules`.
+- En ligne : V47 (GitHub Pages) ; règles Firestore V47 publiées, identiques à `firestore.rules`.
 - Blog : 46 articles programmés en 2027 (dimanche 20h30, du 03/01 au 12/12) + 9 brouillons « Doublon » réactivables. Contenu dans Firestore `blog_articles`.
 - Tâches GitHub : `photos-blog.yml` (photos Unsplash) ; `facebook-blog.yml` inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` manquent.
 - À faire : supprimer la branche `import-temp` (vide) ; secrets Facebook après le pas-à-pas de Céline ; vérification vidéo Google Business puis description, horaires « sur rendez-vous » et catégorie « Centre de coaching » ; livre des recettes 2026 vide (2 ventes encodées) ; première sauvegarde depuis l'onglet Données.
@@ -371,3 +371,8 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Envol de papillons quand une demande est bien envoyée (demande d'accompagnement, devenir membre) : `window.envolPapillons(element)`.
 - Fichier `assets/effets.js`, styles en fin de `assets/style.css` (bloc V46). Sans bibliothèque ni service extérieur. Tout s'arrête si le visiteur a demandé moins d'animations.
 - Correction : « Deviens membre » → « Devenez membre » (page Livres).
+
+## V47 — Articles lisibles dès l'arrivée, chemin des étapes corrigé
+
+- Page article : titre plus compact, image réduite à côté du « En bref » sur ordinateur (bandeau bas de 96 px sur téléphone). Le début du texte se voit sans défiler.
+- Chemin des étapes : le papillon glisse en douceur au lieu de sauter, reste posé sur la dernière étape, et le chemin finit plus tôt (le bas des étapes aux 3/4 de l'écran). Les pastilles pas encore atteintes restent pleines (brun) : le chemin ne se voit plus à travers.
