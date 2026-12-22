@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V41**
+Version : **celinelaruelle V42**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -325,7 +325,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Facebook : tâche GitHub `facebook-blog.yml` (dimanche 20h40) qui publie le nouvel article sur la page de Céline (photo + En bref + lien) et ajoute les articles au sitemap. Inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` ne sont pas créés. Lancement manuel possible en « essai à blanc ».
 
 ## État au 22/12/2026 (point de reprise)
-- En ligne : V41 (GitHub Pages) ; règles Firestore V41 publiées, identiques à `firestore.rules`.
+- En ligne : V42 (GitHub Pages) ; règles Firestore V42 publiées, identiques à `firestore.rules`.
 - Blog : 46 articles programmés en 2027 (dimanche 20h30, du 03/01 au 12/12) + 9 brouillons « Doublon » réactivables. Contenu dans Firestore `blog_articles`.
 - Tâches GitHub : `photos-blog.yml` (photos Unsplash) ; `facebook-blog.yml` inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` manquent.
 - À faire : supprimer la branche `import-temp` (vide) ; secrets Facebook après le pas-à-pas de Céline ; vérification vidéo Google Business puis description, horaires « sur rendez-vous » et catégorie « Centre de coaching » ; livre des recettes 2026 vide (2 ventes encodées) ; première sauvegarde depuis l'onglet Données.
@@ -338,3 +338,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Polices : Fraunces (titres) et Caveat (annotations), auto-hébergées (licence SIL OFL), Jost pour le texte.
 - Effets : grain de papier, soulignement tracé à la main, forme miel et pointillés derrière la photo, ruban adhésif, tampon « Sur rendez-vous · Huy » (rotation coupée si l'appareil demande moins d'animations), cartes de chiffres penchées, vague vers la section brune, surligneur sur la citation, bande d'appel terracotta.
 - Couverture du livre : proportions 3:4 imposées, jamais recadrée ni étirée (accueil et page Livres).
+
+## V42 — Logo
+- Logo Google « tampon » (disque terracotta, papillon, Céline Laruelle, Coach scolaire · Huy) : `assets/logo-celine.png` (720 x 720), déclaré dans les données structurées (`logo`).
+- Icône d'onglet simplifiée (papillon sur disque terracotta) : `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` (180), `icone-192.png`, `icone-512.png`.
