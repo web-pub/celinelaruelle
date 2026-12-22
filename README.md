@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V34**
+Version : **celinelaruelle V35**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -286,3 +286,12 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - **Formulaire d'inscription** : champs et tailles limités par les règles (anti-spam).
 - **Menus en tuiles** : ~46 px, icône 18 px, 5 par ligne (ordinateur), 4 (tablette), 3 (téléphone). Aucun émoji sur le site.
 - `assets/xlsx-0.18.5.full.min.js` : SheetJS (écriture Excel uniquement), chargé seulement au clic sur « Exporter ».
+
+## V35 — Site plus vendeur, icônes dessinées
+- Accueil réorganisé : chiffres concrets, 2 cartes (parcours, accompagnement), bloc « Comment ça se passe ? » en 4 étapes, besoins avec icônes, section livre séparée avec couverture réduite.
+- Couleur d'accent terracotta (#A65A43) pour les boutons principaux ; texte plus foncé et plus lisible.
+- Barre « Appeler / Prendre contact » fixée en bas de l'écran sur smartphone (pages publiques).
+- Témoignages et tarifs : sections cachées tant qu'elles ne sont pas remplies dans l'onglet Contenu.
+- Plus aucun émoji ni symbole (→ ← ▾ +) : icônes SVG dessinées aux couleurs du site.
+- Mot de passe de départ (compte créé par l'admin) : changement obligatoire à la première connexion (`users.mdpParDefaut`).
+- Page 404 : une pointe d'humour belge.

@@ -18,10 +18,10 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V34">
+<link rel="stylesheet" href="assets/style.css?v=V35">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Devoirs sans conflit à la maison", "serviceType": "Coaching scolaire", "description": "Les devoirs tournent au conflit chaque soir ? Céline Laruelle, coach scolaire à Huy, accompagne les parents pour retrouver un climat serein autour du travail scolaire.", "provider": {"@type": "ProfessionalService", "@id": "https://web-pub.github.io/celinelaruelle/#coach", "name": "Céline Laruelle, coach scolaire"}, "areaServed": {"@type": "City", "name": "Huy"}, "url": "https://web-pub.github.io/celinelaruelle/devoirs-parents.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Faut-il que l'enfant soit suivi aussi ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas forcément. Certaines familles ont surtout besoin de pistes pour la maison. On décide ensemble lors du premier échange."}}, {"@type": "Question", "name": "Et si les parents ne sont pas d'accord entre eux ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est fréquent. Avoir un cadre commun, même simple, aide beaucoup. On peut en parler ensemble pour trouver une règle que chacun peut tenir."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://web-pub.github.io/celinelaruelle/"}, {"@type": "ListItem", "position": 2, "name": "Accompagnement", "item": "https://web-pub.github.io/celinelaruelle/accompagnement.html"}, {"@type": "ListItem", "position": 3, "name": "Devoirs sans conflit", "item": "https://web-pub.github.io/celinelaruelle/devoirs-parents.html"}]}]}</script>
 </head>
-<body>
+<body class="avec-barre-contact">
 
 <nav class="site-nav">
   <div class="container">
@@ -33,7 +33,7 @@
       <a href="livres.html">Livres</a>
       <a href="blog.html">Blog</a>
       <a href="contact.html">Contact</a>
-      <a href="login.html" class="btn-home">Espace membres →</a>
+      <a href="login.html" class="btn-home">Espace membres <svg class="ico-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </nav>
@@ -80,7 +80,7 @@
 <section>
   <div class="container" style="max-width:820px;">
     <h2>D'autres besoins</h2>
-    <div class="grille-besoins"><a class="card lien-besoin" href="methode-de-travail.html">Méthode de travail →</a><a class="card lien-besoin" href="stress-examens.html">Stress des examens →</a><a class="card lien-besoin" href="confiance-en-soi.html">Confiance en soi →</a><a class="card lien-besoin" href="blog.html">Conseils du blog →</a></div>
+    <div class="grille-besoins"><a class="card lien-besoin" href="methode-de-travail.html">Méthode de travail <svg class="ico-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="card lien-besoin" href="stress-examens.html">Stress des examens <svg class="ico-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="card lien-besoin" href="confiance-en-soi.html">Confiance en soi <svg class="ico-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="card lien-besoin" href="blog.html">Conseils du blog <svg class="ico-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
@@ -91,6 +91,8 @@
     <a href="contact.html" class="btn mt-24">Demander un premier échange</a>
   </div>
 </section>
+
+<nav class="barre-contact-mobile" aria-label="Contact rapide"><a href="tel:+32497557432" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Appeler</a><a href="contact.html" class="btn btn-accent"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg> Prendre contact</a></nav>
 
 <footer>
   <div class="container footer-top">
@@ -115,7 +117,7 @@
 <script>document.getElementById('anneeCourante').textContent = new Date().getFullYear();</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V34"></script>
-<script src="assets/content.js?v=V34"></script>
+<script src="assets/firebase-config.js?v=V35"></script>
+<script src="assets/content.js?v=V35"></script>
 </body>
 </html>

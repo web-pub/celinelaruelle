@@ -107,7 +107,7 @@ async function validerDemande(demandeId){
     const uid = await creerCompteMembre(username, motdepasse, 'membre');
 
     await db.collection('users').doc(uid).set({
-      username: username, role: 'membre', email: d.email,
+      username: username, role: 'membre', email: d.email, mdpParDefaut: true,
       derniereConnexion: null, dateCreation: firebase.firestore.FieldValue.serverTimestamp()
     });
     await db.collection('passwords_vault').doc(uid).set({
@@ -149,7 +149,7 @@ async function voirFicheMembre(membreId){
         <div class="toolbar" style="margin-bottom:8px;">
           <div><h3 style="margin:0;">${esc(e.prenom)} ${esc(e.nom)}</h3>
           <p class="small-muted" style="margin:2px 0 0;">Né(e) le ${esc(e.dateNaissance || '—')} · ${esc(e.ecole || '—')} · ${esc(e.classe || '—')}</p></div>
-          <button class="btn btn-sm" onclick="ouvrirModalEntreeJournal(${jsArg(doc.id)},${jsArg(membreId)})">+ Ajouter au journal</button>
+          <button class="btn btn-sm" onclick="ouvrirModalEntreeJournal(${jsArg(doc.id)},${jsArg(membreId)})"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter au journal</button>
         </div>
         <strong>Journal de classe</strong>
         <div id="journal_${esc(doc.id)}" class="mt-24"><p class="small-muted">Chargement...</p></div>
@@ -171,7 +171,7 @@ async function voirFicheMembre(membreId){
     <div class="divider"></div>
     <div class="toolbar">
       <h3 style="margin:0;">Enfants</h3>
-      <button class="btn btn-sm" onclick="ouvrirModalAjoutEnfantAdmin(${jsArg(membreId)})">+ Ajouter un enfant</button>
+      <button class="btn btn-sm" onclick="ouvrirModalAjoutEnfantAdmin(${jsArg(membreId)})"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un enfant</button>
     </div>
     ${enfantsHtml}
     <div class="text-center mt-24"><button class="btn btn-outline" onclick="fermerModal()">Fermer</button></div>
@@ -312,7 +312,7 @@ async function creerMembreManuel(){
   }
   try{
     const uid = await creerCompteMembre(username, motdepasse, 'membre');
-    await db.collection('users').doc(uid).set({ username, role:'membre', email, derniereConnexion:null, dateCreation: firebase.firestore.FieldValue.serverTimestamp() });
+    await db.collection('users').doc(uid).set({ username, role:'membre', email, mdpParDefaut:true, derniereConnexion:null, dateCreation: firebase.firestore.FieldValue.serverTimestamp() });
     await db.collection('passwords_vault').doc(uid).set({ nom, prenom, username, motdepasse, role:'membre', derniereConnexion:null });
     await db.collection('membres').doc(uid).set({ nom, prenom, email, telephone, username, enfants:[], derniereConnexion:null, dateCreation: firebase.firestore.FieldValue.serverTimestamp() });
     fermerModal();
@@ -759,7 +759,7 @@ async function enregistrerRecette(recetteId){
       if(anneeDe(donnees.date) !== anneeDe(avant.date)){ afficherAlerte('alerteModal', "La date doit rester dans la même année que le numéro " + avant.numero + "."); return; }
       const changes = ['date','client','description','refPiece','modePaiement','montant']
         .filter(k => String(avant[k] ?? '') !== String(donnees[k] ?? ''))
-        .map(k => `${k} : ${avant[k] ?? ''} → ${donnees[k]}`).join(' ; ');
+        .map(k => `${k} : ${avant[k] ?? ''} devient ${donnees[k]}`).join(' ; ');
       await ref.update({ ...donnees, historique: firebase.firestore.FieldValue.arrayUnion(ligneHistorique('modification', motif + (changes ? ' (' + changes + ')' : ''))) });
     }else{
       const annee = anneeDe(donnees.date);
@@ -1189,6 +1189,18 @@ const CHAMPS_CONTENU = [
   ]},
   { section:'Contact', champs:[
     { cle:'contact_lead', label:'Texte sous le titre de la page Contact', type:'textarea' },
+  ]},
+  // V35 : affichés sur l'accueil seulement s'ils sont remplis
+  { section:'Témoignages (accueil) : uniquement de vrais parents, avec leur accord écrit', champs:[
+    { cle:'temoignage1_texte', label:'Témoignage 1', type:'textarea' },
+    { cle:'temoignage1_auteur', label:'Auteur 1 (ex. « Sophie, maman de Lucas, 2e secondaire »)', type:'input' },
+    { cle:'temoignage2_texte', label:'Témoignage 2', type:'textarea' },
+    { cle:'temoignage2_auteur', label:'Auteur 2', type:'input' },
+    { cle:'temoignage3_texte', label:'Témoignage 3', type:'textarea' },
+    { cle:'temoignage3_auteur', label:'Auteur 3', type:'input' },
+  ]},
+  { section:'Tarifs (accueil) : laisser vide pour ne pas afficher la section', champs:[
+    { cle:'tarifs_texte', label:'Tarifs (une ligne par formule)', type:'textarea', grand:true },
   ]},
 ];
 

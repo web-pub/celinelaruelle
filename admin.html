@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V34">
+<link rel="stylesheet" href="assets/style.css?v=V35">
 </head>
 <body class="app-shell">
 
@@ -49,7 +49,7 @@
 
     <div class="toolbar mt-24">
       <h2 style="margin:0;">Membres</h2>
-      <button class="btn" onclick="ouvrirModalAjoutMembre()">+ Ajouter un membre</button>
+      <button class="btn" onclick="ouvrirModalAjoutMembre()"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un membre</button>
     </div>
     <div id="listeMembres"></div>
   </section>
@@ -57,7 +57,7 @@
   <section id="tab-planning" class="tab-panel">
     <div class="toolbar">
       <h2 style="margin:0;">Planning des disponibilités</h2>
-      <button class="btn" onclick="ouvrirModalCreneau()">+ Ajouter un créneau</button>
+      <button class="btn" onclick="ouvrirModalCreneau()"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un créneau</button>
     </div>
     <div id="listePlanning"></div>
   </section>
@@ -81,7 +81,7 @@
     <div class="sous-panneau" id="compta-achats">
       <div class="toolbar">
         <h2 style="margin:0;">Achats</h2>
-        <button class="btn" onclick="ouvrirModalAchat()">+ Ajouter un achat</button>
+        <button class="btn" onclick="ouvrirModalAchat()"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un achat</button>
       </div>
       <div id="listeAchats"></div>
       <details class="settings-block mt-24">
@@ -107,7 +107,7 @@
     <div class="sous-panneau" id="compta-ventes">
       <div class="toolbar">
         <h2 style="margin:0;">Ventes</h2>
-        <button class="btn" onclick="ouvrirModalVente()">+ Ajouter une vente</button>
+        <button class="btn" onclick="ouvrirModalVente()"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter une vente</button>
       </div>
       <div id="listeVentes"></div>
     </div>
@@ -117,7 +117,7 @@
         <h2 style="margin:0;">Livre des recettes</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <select id="rec_annee" onchange="chargerRecettes()" style="width:auto;"></select>
-          <button class="btn" onclick="ouvrirModalRecette()">+ Ajouter une recette</button>
+          <button class="btn" onclick="ouvrirModalRecette()"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter une recette</button>
           <button class="btn btn-outline" onclick="exporterRecettes()">Exporter pour Excel</button>
         </div>
       </div>
@@ -130,7 +130,7 @@
   <section id="tab-boutique" class="tab-panel">
     <div class="toolbar">
       <h2 style="margin:0;">Produits</h2>
-      <button class="btn" onclick="ouvrirModalProduit()">+ Ajouter un produit</button>
+      <button class="btn" onclick="ouvrirModalProduit()"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un produit</button>
     </div>
     <div id="listeProduits"></div>
 
@@ -143,7 +143,7 @@
   <section id="tab-blog" class="tab-panel">
     <div class="toolbar">
       <h2 style="margin:0;">Articles du blog</h2>
-      <button class="btn" onclick="ouvrirModalArticle()">+ Nouvel article</button>
+      <button class="btn" onclick="ouvrirModalArticle()"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nouvel article</button>
     </div>
     <div id="listeArticles"></div>
   </section>
@@ -151,7 +151,7 @@
   <section id="tab-livres" class="tab-panel">
     <div class="toolbar">
       <h2 style="margin:0;">Livres</h2>
-      <button class="btn" onclick="ouvrirModalLivre()">+ Nouveau livre</button>
+      <button class="btn" onclick="ouvrirModalLivre()"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nouveau livre</button>
     </div>
     <p class="small-muted mb-24">Les commandes se font depuis la Boutique (espace membre). Pense à ajouter aussi ce livre comme produit dans l'onglet Boutique pour que les membres puissent le commander.</p>
     <div id="listeLivres"></div>
@@ -198,12 +198,12 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V34"></script>
-<script src="assets/version.js?v=V34"></script>
-<script src="assets/auth.js?v=V34"></script>
-<script src="assets/securite.js?v=V34"></script>
-<script src="assets/dashboard-common.js?v=V34"></script>
-<script src="assets/convention.js?v=V34"></script>
+<script src="assets/firebase-config.js?v=V35"></script>
+<script src="assets/version.js?v=V35"></script>
+<script src="assets/auth.js?v=V35"></script>
+<script src="assets/securite.js?v=V35"></script>
+<script src="assets/dashboard-common.js?v=V35"></script>
+<script src="assets/convention.js?v=V35"></script>
 <script>
 document.getElementById('an').textContent = new Date().getFullYear();
 document.getElementById('versionTag').textContent = SITE_VERSION;

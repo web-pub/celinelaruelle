@@ -14,7 +14,7 @@ async function initEspaceMembre(uid){
 
 async function chargerFiche(){
   const snap = await db.collection('membres').doc(membreUid).get();
-  const m = snap.data();
+  const m = (snap.exists && snap.data()) || {};   // V35 : pas de fiche (ex. compte démo) = page quand même utilisable
   document.getElementById('ficheNom').value = m.nom || '';
   document.getElementById('fichePrenom').value = m.prenom || '';
   document.getElementById('ficheEmail').value = m.email || '';

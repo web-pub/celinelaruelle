@@ -13,6 +13,10 @@ async function appliquerContenuSite(){
       const key = el.dataset.contentKey;
       if(data[key]) el.textContent = data[key];
     });
+    // V35 : témoignages et tarifs n'apparaissent que si le texte est rempli dans l'onglet Contenu
+    document.querySelectorAll('[data-afficher-si]').forEach(el => {
+      if(String(data[el.dataset.afficherSi] || '').trim()) el.hidden = false;
+    });
   }catch(e){
     /* En cas d'erreur (hors ligne, règles...), on garde le texte par défaut du site. */
   }

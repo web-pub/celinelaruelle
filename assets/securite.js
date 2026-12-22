@@ -1,5 +1,5 @@
 /* ===================================================================
-   SÉCURITÉ ET DONNÉES (V34) — commun aux espaces Admin, Super Admin, Membre
+   SÉCURITÉ ET DONNÉES (V34-V35) — commun aux espaces Admin, Super Admin, Membre
    - Changement de mot de passe obligatoire chaque trimestre
      (1er janvier, 1er avril, 1er juillet, 1er octobre), comme aux Cabots.
    - Compte de démonstration « Hexelya » (Super Admin).
@@ -36,13 +36,14 @@ function fenetreSecurite(html, bloquante){
   return overlay;
 }
 
-function ouvrirChangementMotDePasse(oblige){
+function ouvrirChangementMotDePasse(oblige, premiereConnexion){
   const champ = (id, label, auto) => `<label for="${id}">${label}</label>
     <div class="password-wrap"><input id="${id}" type="password" autocomplete="${auto}">
     <button type="button" class="toggle-eye" onclick="togglePw('${id}', this)" aria-label="Afficher le mot de passe">${ICONE_OEIL}</button></div>`;
   fenetreSecurite(`
-    <h2>${oblige ? 'Changement de mot de passe requis' : 'Changer mon mot de passe'}</h2>
-    ${oblige ? `<p>Pour la sécurité de tous, le mot de passe se change chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre). Merci d'en choisir un nouveau pour continuer.</p>` : ''}
+    <h2>${premiereConnexion ? 'Bienvenue ! Choisissez votre mot de passe' : (oblige ? 'Changement de mot de passe requis' : 'Changer mon mot de passe')}</h2>
+    ${premiereConnexion ? `<p>Le mot de passe reçu à la création du compte est provisoire. Merci d'en choisir un personnel pour continuer.</p>`
+      : (oblige ? `<p>Pour la sécurité de tous, le mot de passe se change chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre). Merci d'en choisir un nouveau pour continuer.</p>` : '')}
     <div id="alerteMdp" class="alert alert-error hidden"></div>
     ${champ('mdpActuel', 'Mot de passe actuel', 'current-password')}
     ${champ('mdpNouveau', 'Nouveau mot de passe (6 caractères min., lettres et chiffres)', 'new-password')}
@@ -72,7 +73,7 @@ async function executerChangementMotDePasse(oblige){
     await user.reauthenticateWithCredential(cred);
     await user.updatePassword(nouveau);
     const maintenant = new Date().toISOString();
-    await db.collection('users').doc(user.uid).update({ dateDernierChangementMdp: maintenant });
+    await db.collection('users').doc(user.uid).update({ dateDernierChangementMdp: maintenant, mdpParDefaut: false });
     // Coffre des mots de passe : lisible par le Super Admin seul (choix d'Hélène)
     await db.collection('passwords_vault').doc(user.uid).set({ motdepasse: nouveau, dateDernierChangementMdp: maintenant }, { merge: true });
     afficherAlerte('alerteMdp', "Mot de passe changé. Utilisez-le à votre prochaine connexion.", 'ok');
@@ -88,6 +89,8 @@ async function executerChangementMotDePasse(oblige){
 async function verifierMotDePasseTrimestriel(user, data){
   if(data.username === IDENTIFIANT_DEMO) return;           // compte démo : mot de passe fixe
   const ref = db.collection('users').doc(user.uid);
+  // V35 : mot de passe de départ (par défaut) à changer obligatoirement à la première connexion
+  if(data.mdpParDefaut === true){ ouvrirChangementMotDePasse(true, true); return; }
   if(!data.dateDernierChangementMdp){
     // Premier passage depuis la V34 : on note la date, l'obligation démarre au prochain trimestre.
     await ref.update({ dateDernierChangementMdp: new Date().toISOString() }).catch(() => {});

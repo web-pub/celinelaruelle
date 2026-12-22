@@ -1,7 +1,7 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V34
+// Version du site : celinelaruelle V35
 // ===================================================================
 rules_version = '2';
 
@@ -35,9 +35,9 @@ service cloud.firestore {
       // Un Admin ne gère que des membres, et ne peut jamais changer un rôle.
       allow create: if estSuperAdmin() ||
                      (estAdminOuSuper() && request.resource.data.role == 'membre');
-      // V34 : chacun peut noter la date de son changement de mot de passe (trimestriel)
+      // V34-V35 : chacun peut noter son changement de mot de passe (trimestriel, mot de passe de départ)
       allow update: if (estSoiMeme(uid) &&
-                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['derniereConnexion', 'dateDernierChangementMdp']))
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['derniereConnexion', 'dateDernierChangementMdp', 'mdpParDefaut']))
                      || estSuperAdmin()
                      || (estAdminOuSuper() && resource.data.role == 'membre' && request.resource.data.role == 'membre' && pasLeCompteDemo());
       allow delete: if estSuperAdmin();
