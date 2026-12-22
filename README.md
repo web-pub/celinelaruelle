@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V48**
+Version : **celinelaruelle V49**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -325,7 +325,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Facebook : tâche GitHub `facebook-blog.yml` (dimanche 20h40) qui publie le nouvel article sur la page de Céline (photo + En bref + lien) et ajoute les articles au sitemap. Inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` ne sont pas créés. Lancement manuel possible en « essai à blanc ».
 
 ## État au 22/12/2026 (point de reprise)
-- En ligne : V48 (GitHub Pages) ; règles Firestore V48 publiées, identiques à `firestore.rules`.
+- En ligne : V49 (GitHub Pages) ; règles Firestore V49 publiées, identiques à `firestore.rules`.
 - Blog : 46 articles programmés en 2027 (dimanche 20h30, du 03/01 au 12/12) + 9 brouillons « Doublon » réactivables. Contenu dans Firestore `blog_articles`.
 - Tâches GitHub : `photos-blog.yml` (photos Unsplash) ; `facebook-blog.yml` inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` manquent.
 - À faire : supprimer la branche `import-temp` (vide) ; secrets Facebook après le pas-à-pas de Céline ; vérification vidéo Google Business puis description, horaires « sur rendez-vous » et catégorie « Centre de coaching » ; livre des recettes 2026 vide (2 ventes encodées) ; première sauvegarde depuis l'onglet Données.
@@ -382,3 +382,11 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - `articleEnHtml()` (assets/firebase-config.js) met en forme le texte écrit en clair dans l'admin : une ligne courte sans ponctuation finale (seule ou en tête de paragraphe) devient un intertitre (h2, souligné miel) ; « 1. … » devient une liste numérotée, « - … » une liste à puces ; « 1. Titre court » suivi d'un paragraphe devient un intertitre numéroté. Tout le texte reste échappé (anti-XSS).
 - Vérifié sur les 48 articles publiés : 203 intertitres reconnus, aucun faux positif repéré.
 - Rien à changer dans la façon d'écrire les articles.
+
+## V49 — Sitemap du blog automatique, publication Google Business de la semaine, images WebP
+
+- `outils/maj_sitemap.py` + `.github/workflows/sitemap-blog.yml` : chaque lundi à 6 h, ajoute au sitemap les articles parus (lecture publique de la base, comme un visiteur ; aucune clé secrète). Lancement manuel possible dans l'onglet Actions.
+- Super Admin, onglet Blog : panneau « Publication Google Business de la semaine » (`assets/google-business.js`) qui prépare le texte à partir du dernier article paru, avec « Copier le texte », lien vers la fiche et « C'est publié » (suivi dans `config/googleBusiness` : `dernierArticlePublie`, `datePublication`). Bandeau de rappel tant que ce n'est pas fait.
+- Images : toutes les photos existent en WebP ; le site affiche le WebP (`imageWebp()`), le JPG reste pour le partage sur les réseaux sociaux. L'automate des photos crée aussi le WebP. Couverture du livre par défaut en WebP dans l'admin.
+- `outils/controle_site.py` + `.github/workflows/controle-site.yml` : à chaque publication, refuse toute image JPG ou PNG affichée (hors favicons, logo et images de partage), toute image absente, toute photo d'article sans WebP et tout émoji. Croix rouge sur GitHub en cas d'erreur.
+- Champ Firestore ajouté : `config/googleBusiness` (Super Admin et Admin, règles existantes de `config`).

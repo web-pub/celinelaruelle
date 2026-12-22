@@ -82,6 +82,14 @@ function articleEnHtml(t){
     return blocEnHtml(lignes);
   }).join('');
 }
+/* V49 : image affichée en WebP. Les images du site (assets/…) existent en WebP ;
+   le JPG reste seulement pour le partage sur les réseaux sociaux (og:image).
+   Un chemin enregistré en .jpg dans la base est donc affiché en .webp. */
+function imageWebp(v){
+  if (typeof v !== 'string') return '';
+  if (/^assets\/[\w.\-]+\.(jpe?g|png)$/i.test(v)) return v.replace(/\.(jpe?g|png)$/i, '.webp');
+  return /^(assets\/[\w.\-]+|https:\/\/\S+)$/.test(v) ? v : '';
+}
 /* V39 : crédit photo (Unsplash) sous l'image, lien vérifié. */
 function creditPhoto(a){
   if(!a || !/^https:\/\/unsplash\.com\/photos\/[\w-]+$/.test(a.creditUrl || '')) return '';

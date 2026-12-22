@@ -980,7 +980,7 @@ async function ouvrirModalArticle(articleId){
     <p class="field-hint">Sert à proposer des articles proches et la bonne page de services en bas de l'article.</p>
     <label>Contenu</label><textarea id="bl_contenu" rows="12">${esc(a.contenu)}</textarea>
     <p class="field-hint">Une ligne vide sépare deux paragraphes.</p>
-    <label>Image (facultatif)</label><input id="bl_image" value="${esc(a.image || '')}" placeholder="assets/mon-image.jpg">
+    <label>Image (facultatif)</label><input id="bl_image" value="${esc(a.image || '')}" placeholder="assets/mon-image.webp">
     <p class="field-hint">Adresse d'une image du site (dossier assets) ou lien https. Format conseillé : 1200 × 630.</p>
     <label>Document à télécharger (facultatif)</label><input id="bl_fichier" value="${esc(a.fichier || '')}" placeholder="assets/mon-document.pdf">
     <label>Mise en ligne le</label><input id="bl_date" type="datetime-local" value="${esc(dateVersInputLocal(dateProposee))}">
@@ -1062,7 +1062,7 @@ async function chargerLivres(){
 }
 
 async function ouvrirModalLivre(livreId){
-  let l = { titre:'', description:'', statut:'bientot', prix:'', code:'', couverture:'assets/livre-cover.jpg' };
+  let l = { titre:'', description:'', statut:'bientot', prix:'', code:'', couverture:'assets/livre-cover.webp' };
   if(livreId){
     const snap = await db.collection('livres').doc(livreId).get();
     l = snap.data();
@@ -1080,8 +1080,8 @@ async function ouvrirModalLivre(livreId){
     </select>
     <label>Prix (€, optionnel)</label><input id="lv_prix" type="number" step="0.01" value="${esc(l.prix||'')}">
     <label>Code ISBN (ou référence interne)</label><input id="lv_code" value="${esc(l.code)}">
-    <label>Image de couverture (chemin dans assets/)</label><input id="lv_couverture" value="${esc(l.couverture||'assets/livre-cover.jpg')}">
-    <p class="field-hint">Le fichier de couverture est déjà dans assets/livre-cover.jpg — laissez ce champ tel quel sauf si vous ajoutez une autre image.</p>
+    <label>Image de couverture (chemin dans assets/)</label><input id="lv_couverture" value="${esc(l.couverture||'assets/livre-cover.webp')}">
+    <p class="field-hint">Le fichier de couverture est déjà dans assets/livre-cover.webp — laissez ce champ tel quel sauf si vous ajoutez une autre image.</p>
     <div class="text-center mt-24">
       <button class="btn" onclick="enregistrerLivre(${jsArg(livreId||'')})">Enregistrer</button>
       <button class="btn btn-outline" onclick="fermerModal()">Annuler</button>
@@ -1096,7 +1096,7 @@ async function enregistrerLivre(livreId){
   const prixVal = document.getElementById('lv_prix').value;
   const prix = prixVal ? parseFloat(prixVal) : null;
   const code = document.getElementById('lv_code').value.trim();
-  const couverture = document.getElementById('lv_couverture').value.trim() || 'assets/livre-cover.jpg';
+  const couverture = document.getElementById('lv_couverture').value.trim() || 'assets/livre-cover.webp';
   if(!titre || !description){ afficherAlerte('alerteModal', "Merci de compléter le titre et la description."); return; }
   if(livreId){
     await db.collection('livres').doc(livreId).update({ titre, description, statut, prix, code, couverture });

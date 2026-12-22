@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V48">
+<link rel="stylesheet" href="assets/style.css?v=V49">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://web-pub.github.io/celinelaruelle/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://web-pub.github.io/celinelaruelle/blog.html"}]}</script>
 </head>
 <body class="avec-barre-contact">
@@ -79,7 +79,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V48"></script>
+<script src="assets/firebase-config.js?v=V49"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
 
@@ -110,7 +110,7 @@ async function chargerArticlesPublics(){
     zone.innerHTML = '<div class="blog-liste">' + articles.map((a, i) => {
       const lien = 'article.html?id=' + encodeURIComponent(a.id);
       const resume = String(a.contenu || '').split(/\n/).map(l => l.trim()).filter(Boolean)[0] || '';
-      const img = imageSure(a.image) || 'assets/blog-defaut.jpg';
+      const img = imageWebp(imageSure(a.image)) || 'assets/blog-defaut.webp';
       return `<article class="blog-item">
         <div class="blog-item-tete">
           <a href="${esc(lien)}" class="blog-item-vignette" tabindex="-1" aria-hidden="true"><img src="${esc(img)}" alt="" width="120" height="120" loading="lazy"></a>
@@ -146,6 +146,6 @@ async function chargerArticlesPublics(){
 }
 chargerArticlesPublics();
 </script>
-<script src="assets/papillon.js?v=V48" defer></script>
+<script src="assets/papillon.js?v=V49" defer></script>
 </body>
 </html>

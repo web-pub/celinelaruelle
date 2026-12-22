@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V48">
+<link rel="stylesheet" href="assets/style.css?v=V49">
 </head>
 <body class="app-shell">
 
@@ -143,6 +143,19 @@
       <h2 style="margin:0;">Articles du blog</h2>
       <button class="btn" onclick="ouvrirModalArticle()"><svg class="ico-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nouvel article</button>
     </div>
+    <!-- V49 : publication Google Business de la semaine (assets/google-business.js) -->
+    <div class="card mt-24" id="gbpPublication" style="margin-bottom:24px;">
+      <h3 style="margin-top:0;">Publication Google Business de la semaine</h3>
+      <p class="small-muted" style="margin:0 0 8px;">Texte préparé à partir du dernier article paru : <strong id="gbpTitre">chargement…</strong></p>
+      <textarea id="gbpTexte" rows="8" style="width:100%; font-size:16px;" aria-label="Texte de la publication Google Business"></textarea>
+      <p class="small-muted" id="gbpNb" style="margin:4px 0 12px;"></p>
+      <div class="cta-group">
+        <button class="btn btn-accent" type="button" id="btnGbpCopier">Copier le texte</button>
+        <a class="btn btn-outline" id="gbpLien" href="https://business.google.com/" target="_blank" rel="noopener">Ouvrir la fiche Google</a>
+        <button class="btn" type="button" id="btnGbpFait">C'est publié</button>
+      </div>
+      <p class="small-muted" id="gbpEtat" style="margin:12px 0 0;" aria-live="polite"></p>
+    </div>
     <div id="listeArticles"></div>
   </section>
 
@@ -216,20 +229,21 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V48"></script>
-<script src="assets/version.js?v=V48"></script>
-<script src="assets/auth.js?v=V48"></script>
-<script src="assets/securite.js?v=V48"></script>
-<script src="assets/avis.js?v=V48"></script>
-<script src="assets/ipp.js?v=V48"></script>
-<script src="assets/dashboard-common.js?v=V48"></script>
-<script src="assets/convention.js?v=V48"></script>
-<script src="assets/vault.js?v=V48"></script>
+<script src="assets/firebase-config.js?v=V49"></script>
+<script src="assets/version.js?v=V49"></script>
+<script src="assets/auth.js?v=V49"></script>
+<script src="assets/securite.js?v=V49"></script>
+<script src="assets/avis.js?v=V49"></script>
+<script src="assets/ipp.js?v=V49"></script>
+<script src="assets/dashboard-common.js?v=V49"></script>
+<script src="assets/convention.js?v=V49"></script>
+<script src="assets/vault.js?v=V49"></script>
+<script src="assets/google-business.js?v=V49"></script>
 <script>
 document.getElementById('an').textContent = new Date().getFullYear();
 document.getElementById('versionTag').textContent = SITE_VERSION;
 document.getElementById('versionTag2').textContent = SITE_VERSION;
-protegerPage(['superadmin'], (user, data) => { chargerMembres(); initConvention(data.role); });
+protegerPage(['superadmin'], (user, data) => { chargerMembres(); initConvention(data.role); initGoogleBusiness(); });
 </script>
 </body>
 </html>

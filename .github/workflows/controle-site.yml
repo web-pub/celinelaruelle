@@ -1,0 +1,14 @@
+# Site de Céline Laruelle — V49
+# À chaque publication : images en WebP, images présentes, aucun émoji.
+# Gratuit (GitHub Actions, dépôt public). Échec = croix rouge sur GitHub.
+name: Contrôle du site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/controle_site.py

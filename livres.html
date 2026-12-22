@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V48">
+<link rel="stylesheet" href="assets/style.css?v=V49">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://web-pub.github.io/celinelaruelle/"}, {"@type": "ListItem", "position": 2, "name": "Livre", "item": "https://web-pub.github.io/celinelaruelle/livres.html"}]}</script>
 </head>
 <body class="avec-barre-contact">
@@ -79,7 +79,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V48"></script>
+<script src="assets/firebase-config.js?v=V49"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
 
@@ -98,7 +98,7 @@ async function chargerLivresPublics(){
     livres.forEach(l => {
       const statutLabel = { bientot:'Bientôt disponible', precommande:'Précommande ouverte', disponible:'Disponible' }[l.statut] || l.statut;
       html += `<div class="card mt-24 livre-card">
-        <img src="${esc(l.couverture || 'assets/livre-cover.webp')}" alt="Couverture — ${esc(l.titre)}" class="livre-cover" width="720" height="960" loading="lazy">
+        <img src="${esc(imageWebp(l.couverture) || 'assets/livre-cover.webp')}" alt="Couverture — ${esc(l.titre)}" class="livre-cover" width="720" height="960" loading="lazy">
         <div>
           <span class="pill pill-valide" style="margin-bottom:12px; display:inline-block;">${esc(statutLabel)}</span>
           <h2 style="font-size:1.5rem;">${esc(l.titre)}</h2>
@@ -119,7 +119,7 @@ async function chargerLivresPublics(){
 }
 chargerLivresPublics();
 </script>
-<script src="assets/papillon.js?v=V48" defer></script>
-<script src="assets/effets.js?v=V48" defer></script>
+<script src="assets/papillon.js?v=V49" defer></script>
+<script src="assets/effets.js?v=V49" defer></script>
 </body>
 </html>
