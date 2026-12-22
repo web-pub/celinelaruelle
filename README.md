@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V35**
+Version : **celinelaruelle V36**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -295,3 +295,11 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Plus aucun émoji ni symbole (→ ← ▾ +) : icônes SVG dessinées aux couleurs du site.
 - Mot de passe de départ (compte créé par l'admin) : changement obligatoire à la première connexion (`users.mdpParDefaut`).
 - Page 404 : une pointe d'humour belge.
+
+## V36 — Demande d'avis aux parents
+- À la prochaine connexion d'un parent (rôle membre, hors compte démo) : fenêtre « Votre avis compte pour Céline ».
+  - Bouton « Laisser un avis Google » : affiché dès que le lien est renseigné dans Contenu > Avis Google (fiche Google Business validée).
+  - Formulaire de témoignage pour le site : prénom seulement, accord de publication coché, 800 caractères max. (collection `temoignages`).
+  - « Plus tard » : redemandé après 30 jours. « Non merci » : plus jamais. Réponse notée dans `users.avisDemande`.
+- Admin / Super Admin, onglet Contenu : témoignages reçus, « Afficher sur l'accueil » (emplacement 1 à 3), suppression (retire aussi de l'accueil).
+- Règles : création limitée aux familles connectées, champs contrôlés ; lecture et modération réservées à l'Admin / Super Admin.

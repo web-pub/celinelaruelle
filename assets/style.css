@@ -612,3 +612,12 @@ section{padding:52px 0;}
   .barre-contact-mobile .btn{flex:1; min-height:46px; padding:10px 8px; font-size:.8rem;}
   body.avec-barre-contact{padding-bottom:76px;}
 }
+
+/* V36 — demande d'avis aux parents */
+.avis-choix{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}
+.avis-choix .btn{flex:1 1 220px;}
+.avis-plus-tard{display:flex; justify-content:center; gap:24px;}
+.case-accord{display:flex; gap:10px; align-items:flex-start; font-size:.9rem; color:var(--brown-mid); margin-top:12px; font-weight:400;}
+.case-accord input{width:auto; margin-top:4px; flex:0 0 auto;}
+.temoignage-recu{margin-bottom:14px;}
+.temoignage-recu select{width:auto; min-width:150px;}

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V35">
+<link rel="stylesheet" href="assets/style.css?v=V36">
 </head>
 <body class="app-shell">
 
@@ -155,6 +155,9 @@
   <section id="tab-contenu" class="tab-panel">
     <div class="toolbar"><h2 style="margin:0;">Contenu des pages publiques</h2></div>
     <div id="listeContenu"></div>
+    <h3 class="mt-24">Témoignages reçus des familles</h3>
+    <p class="small-muted">Les parents sont invités à en laisser un à leur prochaine connexion. Relisez-le, puis choisissez s'il s'affiche sur l'accueil.</p>
+    <div id="listeTemoignages"></div>
   </section>
 
   <section id="tab-motsdepasse" class="tab-panel">
@@ -210,13 +213,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V35"></script>
-<script src="assets/version.js?v=V35"></script>
-<script src="assets/auth.js?v=V35"></script>
-<script src="assets/securite.js?v=V35"></script>
-<script src="assets/dashboard-common.js?v=V35"></script>
-<script src="assets/convention.js?v=V35"></script>
-<script src="assets/vault.js?v=V35"></script>
+<script src="assets/firebase-config.js?v=V36"></script>
+<script src="assets/version.js?v=V36"></script>
+<script src="assets/auth.js?v=V36"></script>
+<script src="assets/securite.js?v=V36"></script>
+<script src="assets/avis.js?v=V36"></script>
+<script src="assets/dashboard-common.js?v=V36"></script>
+<script src="assets/convention.js?v=V36"></script>
+<script src="assets/vault.js?v=V36"></script>
 <script>
 document.getElementById('an').textContent = new Date().getFullYear();
 document.getElementById('versionTag').textContent = SITE_VERSION;

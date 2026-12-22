@@ -153,7 +153,7 @@ async function creerCompteDemo(){
 /* ---------- Sauvegarde et export ---------- */
 const COLLECTIONS_EXPORT = ['membres','enfants','journal_entries','planning_disponibilites','reservations',
   'compta_achats','compta_ventes','compta_recettes','compta_categories','boutique_produits','commandes',
-  'blog_articles','livres','site_content','demandes_inscription','config','contrat_versions','contrat_acceptations'];
+  'blog_articles','livres','site_content','demandes_inscription','config','contrat_versions','contrat_acceptations','temoignages'];
 function valeurExport(v){
   if(v && typeof v.toDate === 'function') return v.toDate().toISOString();
   if(Array.isArray(v) || (v && typeof v === 'object')) return JSON.stringify(v, (k, x) => (x && typeof x.toDate === 'function') ? x.toDate().toISOString() : x);
@@ -251,5 +251,7 @@ async function apresConnexionSecurite(user, data){
   roleConnecte = data.role;
   ajouterBoutonMotDePasse();
   await verifierMotDePasseTrimestriel(user, data);
+  // V36 : demande d'avis aux parents (Google + témoignage), si aucune autre fenêtre n'est ouverte
+  if(typeof demanderAvisSiBesoin === 'function') await demanderAvisSiBesoin(user, data);
   // La convention (signature bloquante de l'Admin) est gérée par assets/convention.js (V33).
 }

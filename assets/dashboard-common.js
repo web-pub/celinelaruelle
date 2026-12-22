@@ -1199,6 +1199,9 @@ const CHAMPS_CONTENU = [
     { cle:'temoignage3_texte', label:'Témoignage 3', type:'textarea' },
     { cle:'temoignage3_auteur', label:'Auteur 3', type:'input' },
   ]},
+  { section:'Avis Google : lien « Demander des avis » de la fiche Google Business (laisser vide tant que la fiche n\'est pas validée)', champs:[
+    { cle:'lien_avis_google', label:'Lien pour laisser un avis Google (https://g.page/r/...)', type:'input' },
+  ]},
   { section:'Tarifs (accueil) : laisser vide pour ne pas afficher la section', champs:[
     { cle:'tarifs_texte', label:'Tarifs (une ligne par formule)', type:'textarea', grand:true },
   ]},
@@ -1260,7 +1263,7 @@ function activerOnglet(nom){
   if(nom === 'blog') chargerBlog();
   if(nom === 'livres'){ chargerLivres(); }
   if(nom === 'convention' && typeof chargerConvention === 'function') chargerConvention();
-  if(nom === 'contenu') chargerContenuSite();
+  if(nom === 'contenu'){ chargerContenuSite(); if(typeof chargerTemoignagesRecus === 'function') chargerTemoignagesRecus(); }
   if(nom === 'motsdepasse' && typeof chargerVault === 'function') chargerVault();
   if(nom === 'donnees' && typeof chargerDonnees === 'function') chargerDonnees();
 }
