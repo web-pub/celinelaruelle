@@ -390,3 +390,9 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Images : toutes les photos existent en WebP ; le site affiche le WebP (`imageWebp()`), le JPG reste pour le partage sur les réseaux sociaux. L'automate des photos crée aussi le WebP. Couverture du livre par défaut en WebP dans l'admin.
 - `outils/controle_site.py` + `.github/workflows/controle-site.yml` : à chaque publication, refuse toute image JPG ou PNG affichée (hors favicons, logo et images de partage), toute image absente, toute photo d'article sans WebP et tout émoji. Croix rouge sur GitHub en cas d'erreur.
 - Champ Firestore ajouté : `config/googleBusiness` (Super Admin et Admin, règles existantes de `config`).
+
+### Clé web Firebase (22/12/2026)
+
+- La clé web (`assets/firebase-config.js`) est publique par nature. Dans Google Cloud (Identifiants > Browser key), elle est limitée aux sites `https://web-pub.github.io/*` et `https://celinelaruellecoach.firebaseapp.com/*`, et aux 25 API Firebase. Attention : le navigateur n'envoie que le domaine (pas le chemin /celinelaruelle/), d'où `web-pub.github.io/*`.
+- Les scripts GitHub Actions (sitemap, Facebook) lisent la base sans clé.
+- Alerte GitHub « Google API Key » fermée (Won't fix) avec cette explication.
