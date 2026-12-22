@@ -51,6 +51,37 @@ function usernameToEmail(username){
 function texteAvecLiens(t){
   return esc(t).replace(/https:\/\/[^\s<>"']+[^\s<>"'.,;:!?)]/g, u => `<a href="${u}" target="_blank" rel="noopener nofollow">${u}</a>`);
 }
+/* V48 : mise en forme du texte d'un article.
+   Le texte est écrit en clair dans l'admin (paragraphes séparés par une ligne vide).
+   - Une ligne courte, seule ou en tête de paragraphe, sans ponctuation finale
+     (. ! ? : ; , …) devient un intertitre (h2).
+   - Des lignes qui commencent toutes par « 1. », « 2) »… deviennent une liste numérotée ;
+     par « - » ou « • », une liste à puces.
+   - Le reste reste en paragraphes. Tout le texte passe par esc() (anti-XSS). */
+function estIntertitre(l){
+  l = l.trim();
+  return l.length >= 3 && l.length <= 80 && !/[.!?…:;,»"]$/.test(l) && !/^(\d+[.)]|[-•–])\s/.test(l) && /^[A-ZÀ-ÖØ-Þ«"]/.test(l);
+}
+function blocEnHtml(lignes){
+  if (!lignes.length) return '';
+  if (lignes.every(l => /^\s*\d+[.)]\s+/.test(l))) return '<ol>' + lignes.map(l => '<li>' + texteAvecLiens(l.replace(/^\s*\d+[.)]\s+/, '')) + '</li>').join('') + '</ol>';
+  if (lignes.every(l => /^\s*[-•–]\s+/.test(l))) return '<ul>' + lignes.map(l => '<li>' + texteAvecLiens(l.replace(/^\s*[-•–]\s+/, '')) + '</li>').join('') + '</ul>';
+  return '<p>' + lignes.map(texteAvecLiens).join('<br>') + '</p>';
+}
+function articleEnHtml(t){
+  return String(t || '').replace(/\r/g, '').split(/\n\s*\n/).map((bloc, i) => {
+    const lignes = bloc.split('\n').map(l => l.trim()).filter(Boolean);
+    if (!lignes.length) return '';
+    if (i > 0 && estIntertitre(lignes[0]) && !(lignes.length > 1 && /^\s*\d+[.)]\s/.test(lignes[0]))) {
+      return '<h2 class="article-intertitre">' + texteAvecLiens(lignes[0]) + '</h2>' + blocEnHtml(lignes.slice(1));
+    }
+    /* « 1. Revenir au rythme en douceur » suivi d'un paragraphe : intertitre numéroté. */
+    if (i > 0 && lignes.length > 1 && /^\d+[.)]\s+/.test(lignes[0]) && estIntertitre(lignes[0].replace(/^\d+[.)]\s+/, '')) && !lignes.every(l => /^\d+[.)]\s+/.test(l))) {
+      return '<h2 class="article-intertitre">' + texteAvecLiens(lignes[0]) + '</h2>' + blocEnHtml(lignes.slice(1));
+    }
+    return blocEnHtml(lignes);
+  }).join('');
+}
 /* V39 : crédit photo (Unsplash) sous l'image, lien vérifié. */
 function creditPhoto(a){
   if(!a || !/^https:\/\/unsplash\.com\/photos\/[\w-]+$/.test(a.creditUrl || '')) return '';
