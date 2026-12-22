@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V42**
+Version : **celinelaruelle V43**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -325,7 +325,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Facebook : tâche GitHub `facebook-blog.yml` (dimanche 20h40) qui publie le nouvel article sur la page de Céline (photo + En bref + lien) et ajoute les articles au sitemap. Inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` ne sont pas créés. Lancement manuel possible en « essai à blanc ».
 
 ## État au 22/12/2026 (point de reprise)
-- En ligne : V42 (GitHub Pages) ; règles Firestore V42 publiées, identiques à `firestore.rules`.
+- En ligne : V43 (GitHub Pages) ; règles Firestore V43 publiées, identiques à `firestore.rules`.
 - Blog : 46 articles programmés en 2027 (dimanche 20h30, du 03/01 au 12/12) + 9 brouillons « Doublon » réactivables. Contenu dans Firestore `blog_articles`.
 - Tâches GitHub : `photos-blog.yml` (photos Unsplash) ; `facebook-blog.yml` inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` manquent.
 - À faire : supprimer la branche `import-temp` (vide) ; secrets Facebook après le pas-à-pas de Céline ; vérification vidéo Google Business puis description, horaires « sur rendez-vous » et catégorie « Centre de coaching » ; livre des recettes 2026 vide (2 ventes encodées) ; première sauvegarde depuis l'onglet Données.
@@ -342,3 +342,12 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 ## V42 — Logo
 - Logo Google « tampon » (disque terracotta, papillon, Céline Laruelle, Coach scolaire · Huy) : `assets/logo-celine.png` (720 x 720), déclaré dans les données structurées (`logo`).
 - Icône d'onglet simplifiée (papillon sur disque terracotta) : `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` (180), `icone-192.png`, `icone-512.png`.
+
+## V43 — Pages intérieures au style « Terre et miel »
+
+- Logo papillon (`assets/favicon.svg`) devant « Céline Laruelle » en haut de chaque page publique.
+- En-têtes de page : forme miel à droite (remplace le demi-cercle pâle), papillon tracé en pointillés, titre souligné à la main, petite note manuscrite (Caveat).
+- Cartes de contenu : trait d'encre et ombre miel ou rose décalée. Cartes de la page Contact à la même hauteur.
+- Boutons principaux en terracotta. Bas des pages Accompagnement, Qui suis-je et des 4 pages « besoins » en bande terracotta, comme à l'accueil.
+- Tuiles « besoins » : 4 sur une ligne sur ordinateur.
+- Aucun champ Firestore ajouté. Textes nouveaux à faire relire par Céline : les notes manuscrites et « Et si on en parlait ? ».

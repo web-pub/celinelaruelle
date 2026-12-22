@@ -20,14 +20,14 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V42">
+<link rel="stylesheet" href="assets/style.css?v=V43">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://web-pub.github.io/celinelaruelle/"}, {"@type": "ListItem", "position": 2, "name": "Qui suis-je", "item": "https://web-pub.github.io/celinelaruelle/qui-suis-je.html"}]}</script>
 </head>
 <body class="avec-barre-contact">
 
 <nav class="site-nav">
   <div class="container">
-    <a href="index.html" class="brand">Céline Laruelle</a>
+    <a href="index.html" class="brand"><img src="assets/favicon.svg" alt="" class="brand-logo" width="30" height="30">Céline Laruelle</a>
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="var o=this.closest('.site-nav').classList.toggle('nav-open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
     <div class="nav-links">
       <a href="qui-suis-je.html">Qui suis-je</a>
@@ -44,6 +44,7 @@
   <div class="container text-center">
     <span class="hero-eyebrow">Mon parcours</span>
     <h1 style="font-size:clamp(2rem,4vw,2.8rem);">Qui suis-je ?</h1>
+    <p class="annotation">18 ans d'enseignement, et toujours la même passion.</p>
   </div>
 </header>
 
@@ -87,10 +88,11 @@ Je sais à quel point il peut être difficile, en tant que parent, de trouver le
   </div>
 </section>
 
-<section class="section-alt text-center">
-  <div class="container">
-    <div class="cta-group" style="justify-content:center;">
-      <a href="accompagnement.html" class="btn">Découvrir l'accompagnement</a>
+<section class="text-center">
+  <div class="container cta-bande">
+    <h2>Et si on en parlait ?</h2>
+    <div class="cta-group mt-24" style="justify-content:center;">
+      <a href="accompagnement.html" class="btn btn-accent">Découvrir l'accompagnement</a>
       <a href="contact.html" class="btn btn-outline">Me contacter</a>
     </div>
   </div>
@@ -121,7 +123,7 @@ Je sais à quel point il peut être difficile, en tant que parent, de trouver le
 <script>document.getElementById('anneeCourante').textContent = new Date().getFullYear();</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V42"></script>
-<script src="assets/content.js?v=V42"></script>
+<script src="assets/firebase-config.js?v=V43"></script>
+<script src="assets/content.js?v=V43"></script>
 </body>
 </html>
