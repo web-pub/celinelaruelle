@@ -794,3 +794,6 @@ footer{background:var(--brun);}
 .hero-photo-wrap{width:min(100%, 400px); margin-inline:auto;}
 @media(max-width:820px){ .hero-photo-wrap{width:260px; padding:14px; margin-bottom:8px;} }
 @media(max-width:400px){ .hero-photo-wrap{width:232px;} }
+/* V41 : annotation en Caveat demi-gras ; menu moins serré sur les écrans moyens */
+.annotation{font-weight:600;}
+@media(min-width:900px) and (max-width:1180px){ .nav-links{gap:16px;} .nav-links a{font-size:.92rem;} .brand{font-size:1.3rem;} }
