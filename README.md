@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V37**
+Version : **celinelaruelle V38**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -310,3 +310,10 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Codes repris du document préparatoire officiel du SPF Finances, exercice d'imposition 2026 (revenus 2025) : à revoir chaque année (`assets/ipp.js`, constante IPP_CASES).
 - Contrôle : écart entre le livre des recettes et les ventes, achats sans catégorie.
 - Bouton « Télécharger le dossier IPP (Excel) » : onglets IPP partie 2, Livre des recettes, Frais, Amortissements.
+
+## V38 — Blog : rythme hebdomadaire, En bref, maillage interne
+- Un article par semaine (dimanche 20h30) : ECART_JOURS = 7.
+- Champ « En bref » (2-3 phrases) : encadré en tête d'article et meta description (réponse directe pour Google).
+- Champ « Thème » : bouton vers la page de services liée et articles du même thème en premier dans « À lire aussi ».
+- Champ « Document à télécharger » (PDF du dossier assets) : bouton de téléchargement sous l'article.
+- 20 illustrations dessinées supplémentaires ; PDF « Plan de révision CEB 2027 en 12 semaines » (assets/plan-revision-ceb-2027.pdf).

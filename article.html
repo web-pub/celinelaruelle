@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V37">
+<link rel="stylesheet" href="assets/style.css?v=V38">
 </head>
 <body class="avec-barre-contact">
 
@@ -77,7 +77,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V37"></script>
+<script src="assets/firebase-config.js?v=V38"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
 const BASE_URL = 'https://web-pub.github.io/celinelaruelle/';
@@ -90,6 +90,15 @@ function majMeta(selecteur, attribut, valeur){
   el.setAttribute(attribut, valeur);
 }
 
+// V38 : thème de l'article -> page de services (maillage interne)
+const THEMES_PAGES = {
+  methode:   { page: 'methode-de-travail.html', lien: 'La méthode de travail' },
+  examens:   { page: 'stress-examens.html', lien: 'Le stress des examens' },
+  stress:    { page: 'stress-examens.html', lien: 'Le stress des examens' },
+  confiance: { page: 'confiance-en-soi.html', lien: 'La confiance en soi' },
+  devoirs:   { page: 'devoirs-parents.html', lien: 'Les devoirs sans conflit' },
+  ceb:       { page: 'accompagnement.html', lien: "L'accompagnement" }
+};
 const imageSure = v => (typeof v === 'string' && /^(assets\/[\w.\-]+|https:\/\/\S+)$/.test(v)) ? v : '';
 
 async function chargerArticle(){
@@ -105,7 +114,7 @@ async function chargerArticle(){
 
     const img = imageSure(a.image);
     const imageAbs = img ? (img.startsWith('https://') ? img : BASE_URL + img) : BASE_URL + 'assets/og-image.jpg';
-    const resume = (c => c.length > 155 ? c.slice(0, 155).replace(/\s\S*$/,'') + '…' : c)(String(a.contenu || '').replace(/\s+/g,' '));
+    const resume = (c => c.length > 158 ? c.slice(0, 158).replace(/\s\S*$/,'') + '…' : c)(String(a.enBref || a.contenu || '').replace(/\s+/g,' '));
     const url = BASE_URL + 'article.html?id=' + encodeURIComponent(id);
     document.title = a.titre + ' | Blog de Céline Laruelle, coach scolaire';
     majMeta('meta[name="description"]','content', resume);
@@ -128,14 +137,17 @@ async function chargerArticle(){
 
     zone.innerHTML = `<p class="small-muted" style="margin-bottom:4px;">${esc(a.dateAffichage || '')} · Céline Laruelle, coach scolaire à Huy</p>
       <h1 style="font-size:clamp(1.9rem,4vw,2.6rem);">${esc(a.titre)}</h1>
+      ${a.enBref ? `<div class="en-bref"><strong>En bref</strong><p>${esc(a.enBref)}</p></div>` : ''}
       ${img ? `<img src="${esc(img)}" alt="Illustration de l'article : ${esc(a.titre)}" class="article-image" width="1200" height="630">` : ''}
-      <div class="article-corps">${esc(a.contenu)}</div>`;
+      <div class="article-corps">${esc(a.contenu)}</div>
+      ${/^assets\/[\w.\-]+\.pdf$/.test(a.fichier || '') ? `<p class="text-center mt-24"><a class="btn btn-accent" href="${esc(a.fichier)}" download>Télécharger le document (PDF)</a></p>` : ''}
+      ${THEMES_PAGES[a.theme] ? `<div class="card lien-service"><p>Céline accompagne les élèves à Huy sur ce sujet.</p><a class="btn btn-accent" href="${esc(THEMES_PAGES[a.theme].page)}">${esc(THEMES_PAGES[a.theme].lien)}</a> <a class="btn btn-outline" href="contact.html">Prendre contact</a></div>` : ''}`;
 
     const tous = await db.collection('blog_articles').where('publie','==',true).get();
     const maintenant = new Date();
     const autres = tous.docs.filter(x => x.id !== id).map(x => ({ id: x.id, ...x.data() }))
       .filter(x => { const dx = versDate(x.datePublication); return !dx || dx <= maintenant; })
-      .sort((x, y) => (versDate(y.datePublication) || 0) - (versDate(x.datePublication) || 0)).slice(0, 4);
+      .sort((x, y) => ((y.theme && y.theme === a.theme) - (x.theme && x.theme === a.theme)) || ((versDate(y.datePublication) || 0) - (versDate(x.datePublication) || 0))).slice(0, 4);
     document.getElementById('autresArticles').innerHTML = autres.length
       ? autres.map(x => `<li><a href="article.html?id=${esc(encodeURIComponent(x.id))}">${esc(x.titre)}</a></li>`).join('')
       : '<li><a href="blog.html">Tous les articles du blog</a></li>';

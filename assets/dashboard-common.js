@@ -888,7 +888,7 @@ async function supprimerProduit(id){
 /* Publication programmée (V23) : un article "publie" n'apparaît sur blog.html
    qu'à partir de sa datePublication. Brouillon = publie:false. */
 const HEURE_PUBLICATION = { h: 20, m: 30 };   // dimanche 20h30
-const ECART_JOURS = 14;                        // un article toutes les 2 semaines
+const ECART_JOURS = 7;                         // V38 : un article par semaine
 
 function tsVersDate(v){
   if(!v) return null;
@@ -910,6 +910,16 @@ function prochainDimancheSoir(apres){
   return d;
 }
 /* Prochain créneau libre : 2 semaines après le dernier article programmé, sinon dimanche prochain */
+/* V38 : thèmes du blog, reliés à une page de services (maillage interne) */
+const THEMES_BLOG = {
+  '':        { libelle: '(aucun)' },
+  methode:   { libelle: 'Méthode de travail', page: 'methode-de-travail.html', lien: 'La méthode de travail' },
+  examens:   { libelle: 'Examens et interros', page: 'stress-examens.html', lien: 'Le stress des examens' },
+  stress:    { libelle: 'Stress', page: 'stress-examens.html', lien: 'Le stress des examens' },
+  confiance: { libelle: 'Confiance et motivation', page: 'confiance-en-soi.html', lien: 'La confiance en soi' },
+  devoirs:   { libelle: 'Devoirs et parents', page: 'devoirs-parents.html', lien: 'Les devoirs sans conflit' },
+  ceb:       { libelle: 'CEB et CE1D', page: 'accompagnement.html', lien: "L'accompagnement" }
+};
 async function prochaineDateLibre(){
   const snap = await db.collection('blog_articles').get();
   let derniere = null;
@@ -949,7 +959,7 @@ async function chargerBlog(){
       </td>
     </tr>`;
   });
-  zone.innerHTML = `<p class="small-muted mb-24">Un article programmé se met en ligne tout seul à la date indiquée. Rythme conseillé : le dimanche à 20h30, toutes les deux semaines.</p>
+  zone.innerHTML = `<p class="small-muted mb-24">Un article programmé se met en ligne tout seul à la date indiquée. Rythme conseillé : le dimanche à 20h30, chaque semaine.</p>
     <div class="table-wrap"><table><thead><tr><th>Titre</th><th>Statut</th><th>Mise en ligne</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
@@ -964,10 +974,15 @@ async function ouvrirModalArticle(articleId){
     <h2>${articleId ? 'Modifier l\'article' : 'Nouvel article'}</h2>
     <div id="alerteModal" class="alert alert-error hidden"></div>
     <label>Titre</label><input id="bl_titre" value="${esc(a.titre)}">
+    <label>En bref (2 ou 3 phrases)</label><textarea id="bl_enbref" rows="3" maxlength="320">${esc(a.enBref || '')}</textarea>
+    <p class="field-hint">Réponse directe à la question du titre. Affichée en haut de l'article et reprise par Google.</p>
+    <label>Thème</label><select id="bl_theme">${Object.entries(THEMES_BLOG).map(([k, t]) => `<option value="${esc(k)}"${(a.theme || '') === k ? ' selected' : ''}>${esc(t.libelle)}</option>`).join('')}</select>
+    <p class="field-hint">Sert à proposer des articles proches et la bonne page de services en bas de l'article.</p>
     <label>Contenu</label><textarea id="bl_contenu" rows="12">${esc(a.contenu)}</textarea>
     <p class="field-hint">Une ligne vide sépare deux paragraphes.</p>
     <label>Image (facultatif)</label><input id="bl_image" value="${esc(a.image || '')}" placeholder="assets/mon-image.jpg">
     <p class="field-hint">Adresse d'une image du site (dossier assets) ou lien https. Format conseillé : 1200 × 630.</p>
+    <label>Document à télécharger (facultatif)</label><input id="bl_fichier" value="${esc(a.fichier || '')}" placeholder="assets/mon-document.pdf">
     <label>Mise en ligne le</label><input id="bl_date" type="datetime-local" value="${esc(dateVersInputLocal(dateProposee))}">
     <p class="field-hint">Date proposée : prochain dimanche libre à 20h30. Pour publier tout de suite, choisis la date et l'heure du moment.</p>
     <div class="text-center mt-24">
@@ -986,7 +1001,11 @@ async function enregistrerArticle(articleId, programmer){
   if(programmer && !dateSaisie){ afficherAlerte('alerteModal', "Merci d'indiquer la date de mise en ligne."); return; }
   const image = (document.getElementById('bl_image')?.value || '').trim();
   if(image && !/^(assets\/[\w.\-]+|https:\/\/\S+)$/.test(image)){ afficherAlerte('alerteModal', "L'image doit être une adresse assets/... ou https://..."); return; }
-  const donnees = { titre, contenu, image };
+  const enBref = (document.getElementById('bl_enbref')?.value || '').trim().slice(0, 320);
+  const theme = document.getElementById('bl_theme')?.value || '';
+  const fichier = (document.getElementById('bl_fichier')?.value || '').trim();
+  if(fichier && !/^assets\/[\w.\-]+\.pdf$/.test(fichier)){ afficherAlerte('alerteModal', "Le document doit être un PDF du site : assets/....pdf"); return; }
+  const donnees = { titre, contenu, image, enBref, theme: THEMES_BLOG[theme] ? theme : '', fichier };
   if(dateSaisie){
     const d = new Date(dateSaisie);
     donnees.datePublication = firebase.firestore.Timestamp.fromDate(d);
