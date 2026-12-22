@@ -8,10 +8,9 @@ import json, sys, urllib.request
 from datetime import datetime, timezone
 
 BASE = "https://web-pub.github.io/celinelaruelle/"
-# Clé web publique du projet (la même que dans assets/firebase-config.js, pas un secret).
-CLE = "AIzaSyBlQocbjltMD6x-JZsRVQoEuYIfqOJmbPU"
+# Lecture publique sans clé : les règles Firestore autorisent la lecture des articles publiés.
 URL = ("https://firestore.googleapis.com/v1/projects/celinelaruellecoach/databases/(default)"
-       "/documents:runQuery?key=" + CLE)
+       "/documents:runQuery")
 requete = {"structuredQuery": {
     "from": [{"collectionId": "blog_articles"}],
     "where": {"fieldFilter": {"field": {"fieldPath": "publie"}, "op": "EQUAL", "value": {"booleanValue": True}}},
