@@ -323,3 +323,9 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Photos libres de droit (licence Unsplash) : `scripts/photos-blog.json` + tâche GitHub `photos-blog.yml` qui les télécharge dans `assets/` (1200 x 630). Le site sert ses propres images : pas d'appel à un serveur tiers pour les visiteurs. Crédit « Photo : Unsplash » sous l'image.
 - Liens https cliquables dans le texte des articles (`texteAvecLiens`).
 - Facebook : tâche GitHub `facebook-blog.yml` (dimanche 20h40) qui publie le nouvel article sur la page de Céline (photo + En bref + lien) et ajoute les articles au sitemap. Inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` ne sont pas créés. Lancement manuel possible en « essai à blanc ».
+
+## État au 22/12/2026 (point de reprise)
+- En ligne : V39 (GitHub Pages) ; règles Firestore V39 publiées, identiques à `firestore.rules`.
+- Blog : 46 articles programmés en 2027 (dimanche 20h30, du 03/01 au 12/12) + 9 brouillons « Doublon » réactivables. Contenu dans Firestore `blog_articles`.
+- Tâches GitHub : `photos-blog.yml` (photos Unsplash) ; `facebook-blog.yml` inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` manquent.
+- À faire : supprimer la branche `import-temp` (vide) ; secrets Facebook après le pas-à-pas de Céline ; vérification vidéo Google Business puis description, horaires « sur rendez-vous » et catégorie « Centre de coaching » ; livre des recettes 2026 vide (2 ventes encodées) ; première sauvegarde depuis l'onglet Données.
