@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V49**
+Version : **celinelaruelle V50**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -325,7 +325,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Facebook : tâche GitHub `facebook-blog.yml` (dimanche 20h40) qui publie le nouvel article sur la page de Céline (photo + En bref + lien) et ajoute les articles au sitemap. Inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` ne sont pas créés. Lancement manuel possible en « essai à blanc ».
 
 ## État au 22/12/2026 (point de reprise)
-- En ligne : V49 (GitHub Pages) ; règles Firestore V49 publiées, identiques à `firestore.rules`.
+- En ligne : V50 (GitHub Pages) ; règles Firestore V49 publiées, identiques à `firestore.rules`.
 - Blog : 46 articles programmés en 2027 (dimanche 20h30, du 03/01 au 12/12) + 9 brouillons « Doublon » réactivables. Contenu dans Firestore `blog_articles`.
 - Tâches GitHub : `photos-blog.yml` (photos Unsplash) ; `facebook-blog.yml` inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` manquent.
 - À faire : supprimer la branche `import-temp` (vide) ; secrets Facebook après le pas-à-pas de Céline ; vérification vidéo Google Business puis description, horaires « sur rendez-vous » et catégorie « Centre de coaching » ; livre des recettes 2026 vide (2 ventes encodées) ; première sauvegarde depuis l'onglet Données.
@@ -396,3 +396,11 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - La clé web (`assets/firebase-config.js`) est publique par nature. Dans Google Cloud (Identifiants > Browser key), elle est limitée aux sites `https://web-pub.github.io/*` et `https://celinelaruellecoach.firebaseapp.com/*`, et aux 25 API Firebase. Attention : le navigateur n'envoie que le domaine (pas le chemin /celinelaruelle/), d'où `web-pub.github.io/*`.
 - Les scripts GitHub Actions (sitemap, Facebook) lisent la base sans clé.
 - Alerte GitHub « Google API Key » fermée (Won't fix) avec cette explication.
+
+## V50 — Point rouge « nouvel article » dans l'espace membre
+
+- Nouvelle tuile « Blog » dans l'espace membre (lien vers blog.html). Elle porte un point rouge qui pulse doucement quand un article est paru depuis la dernière visite du blog, et un encart « Nouveau sur le blog » (titre, début de l'article, bouton « Lire l'article ») s'affiche au-dessus des onglets. Même fonctionnement sur les sites des Cabots et de Lar'Allegria (règle d'Hélène).
+- `assets/nouveaux-articles.js` : lit les articles publiés comme la page Blog (publication programmée respectée). Seule donnée gardée : la date de la dernière visite du blog, dans le navigateur du membre (localStorage), jamais envoyée. Premier passage : seulement les articles des 14 derniers jours.
+- Le point s'éteint dès que le membre ouvre le blog, un article, ou clique sur la tuile.
+- Aucune règle Firebase à changer (lecture publique des articles publiés, déjà permise).
+
