@@ -139,5 +139,5 @@ async function commanderProduit(produitId, produitNom){
     produitId, produitNom, quantite, statut: 'en_attente',
     date: new Date().toLocaleDateString('fr-BE')
   });
-  alert("Commande envoyée ! Céline reviendra vers toi pour la confirmation.");
+  alert("Commande envoyée ! Céline reviendra vers vous pour la confirmation.");
 }

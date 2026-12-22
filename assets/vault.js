@@ -51,7 +51,7 @@ async function reinitialiserMotDePasse(uid, username){
     return;
   }
   alert("Attention : Pour des raisons de sécurité Firebase, la réinitialisation du mot de passe d'un autre compte doit être effectuée depuis la console Firebase (Authentication > " + username + " > Réinitialiser le mot de passe), ou en demandant au membre d'utiliser 'Mot de passe oublié' sur la page de connexion. Une fois fait, mets à jour la valeur ici :");
-  const confirmerMaj = confirm("As-tu déjà changé le mot de passe dans la console Firebase ? Cliquer OK pour mettre à jour le tableau ci-dessous avec la nouvelle valeur.");
+  const confirmerMaj = confirm("Avez-vous déjà changé le mot de passe dans la console Firebase ? Cliquer OK pour mettre à jour le tableau ci-dessous avec la nouvelle valeur.");
   if(confirmerMaj){
     await db.collection('passwords_vault').doc(uid).update({ motdepasse: nouveau });
     chargerVault();

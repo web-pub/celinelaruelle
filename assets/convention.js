@@ -183,7 +183,7 @@ function ouvrirSignatureConvention(bloquante){
     const statut = document.getElementById('cv-statut');
     const nom = document.getElementById('cv-nom').value.trim();
     const qualite = document.getElementById('cv-qualite').value.trim();
-    if(nom.length < 2){ statut.textContent = 'Merci d\'indiquer ton nom et prénom.'; return; }
+    if(nom.length < 2){ statut.textContent = 'Merci d\'indiquer votre nom et prénom.'; return; }
     if(!document.getElementById('cv-accord').checked){ statut.textContent = 'Merci de cocher la case d\'acceptation.'; return; }
     const btn = document.getElementById('cv-signer');
     btn.disabled = true;

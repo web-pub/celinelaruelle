@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V43**
+Version : **celinelaruelle V44**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -325,7 +325,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Facebook : tâche GitHub `facebook-blog.yml` (dimanche 20h40) qui publie le nouvel article sur la page de Céline (photo + En bref + lien) et ajoute les articles au sitemap. Inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` ne sont pas créés. Lancement manuel possible en « essai à blanc ».
 
 ## État au 22/12/2026 (point de reprise)
-- En ligne : V43 (GitHub Pages) ; règles Firestore V43 publiées, identiques à `firestore.rules`.
+- En ligne : V44 (GitHub Pages) ; règles Firestore V44 publiées, identiques à `firestore.rules`.
 - Blog : 46 articles programmés en 2027 (dimanche 20h30, du 03/01 au 12/12) + 9 brouillons « Doublon » réactivables. Contenu dans Firestore `blog_articles`.
 - Tâches GitHub : `photos-blog.yml` (photos Unsplash) ; `facebook-blog.yml` inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` manquent.
 - À faire : supprimer la branche `import-temp` (vide) ; secrets Facebook après le pas-à-pas de Céline ; vérification vidéo Google Business puis description, horaires « sur rendez-vous » et catégorie « Centre de coaching » ; livre des recettes 2026 vide (2 ventes encodées) ; première sauvegarde depuis l'onglet Données.
@@ -351,3 +351,8 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Boutons principaux en terracotta. Bas des pages Accompagnement, Qui suis-je et des 4 pages « besoins » en bande terracotta, comme à l'accueil.
 - Tuiles « besoins » : 4 sur une ligne sur ordinateur.
 - Aucun champ Firestore ajouté. Textes nouveaux à faire relire par Céline : les notes manuscrites et « Et si on en parlait ? ».
+
+## V44 — Vouvoiement partout
+
+- Tous les textes du site passent au vouvoiement : Contact, demande d'accès, connexion, CGV, RGPD, messages d'erreur et de confirmation, espace membre, aides de l'espace admin.
+- Le texte « Texte sous le titre de la page Contact » (`contact_lead`) peut être modifié depuis l'admin (onglet Contenus) : s'il y a été enregistré, c'est cette version qui s'affiche.

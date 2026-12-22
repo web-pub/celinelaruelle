@@ -90,14 +90,14 @@ async function validerDemande(demandeId){
 
     if(!username || !motdepasse){
       while(true){
-        username = prompt("Cette demande vient de la mini fiche \"Devenir membre\" : choisis un identifiant pour " + d.prenom + " " + d.nom + " (lettres et chiffres uniquement) :");
+        username = prompt("Cette demande vient de la mini fiche \"Devenir membre\" : choisissez un identifiant pour " + d.prenom + " " + d.nom + " (lettres et chiffres uniquement) :");
         if(username === null) return;
         username = username.trim();
         if(username && !/[^a-zA-Z0-9]/.test(username)) break;
         alert("Identifiant invalide : lettres et chiffres uniquement, sans espace.");
       }
       while(true){
-        motdepasse = prompt("Choisis un mot de passe pour " + username + " (6 caractères min., lettres et chiffres uniquement) :");
+        motdepasse = prompt("Choisissez un mot de passe pour " + username + " (6 caractères min., lettres et chiffres uniquement) :");
         if(motdepasse === null) return;
         if(motdepasse.length >= 6 && !/[^a-zA-Z0-9]/.test(motdepasse)) break;
         alert("Mot de passe invalide : 6 caractères minimum, sans caractère spécial.");
@@ -303,7 +303,7 @@ async function creerMembreManuel(){
   const motdepasse = document.getElementById('am_motdepasse').value;
 
   if(!nom || !prenom || !email || !username || motdepasse.length < 6 || /[^a-zA-Z0-9]/.test(motdepasse)){
-    afficherAlerte('alerteModal', "Vérifie les champs : mot de passe 6 caractères min., sans caractère spécial.");
+    afficherAlerte('alerteModal', "Vérifiez les champs : mot de passe 6 caractères min., sans caractère spécial.");
     return;
   }
   if(/[^a-zA-Z0-9]/.test(username)){
@@ -984,7 +984,7 @@ async function ouvrirModalArticle(articleId){
     <p class="field-hint">Adresse d'une image du site (dossier assets) ou lien https. Format conseillé : 1200 × 630.</p>
     <label>Document à télécharger (facultatif)</label><input id="bl_fichier" value="${esc(a.fichier || '')}" placeholder="assets/mon-document.pdf">
     <label>Mise en ligne le</label><input id="bl_date" type="datetime-local" value="${esc(dateVersInputLocal(dateProposee))}">
-    <p class="field-hint">Date proposée : prochain dimanche libre à 20h30. Pour publier tout de suite, choisis la date et l'heure du moment.</p>
+    <p class="field-hint">Date proposée : prochain dimanche libre à 20h30. Pour publier tout de suite, choisissez la date et l'heure du moment.</p>
     <div class="text-center mt-24">
       <button class="btn" onclick="enregistrerArticle(${jsArg(articleId||'')}, true)">${a.publie ? 'Enregistrer' : 'Programmer'}</button>
       ${a.publie ? '' : `<button class="btn btn-outline" onclick="enregistrerArticle(${jsArg(articleId||'')}, false)">Garder en brouillon</button>`}
@@ -1081,7 +1081,7 @@ async function ouvrirModalLivre(livreId){
     <label>Prix (€, optionnel)</label><input id="lv_prix" type="number" step="0.01" value="${esc(l.prix||'')}">
     <label>Code ISBN (ou référence interne)</label><input id="lv_code" value="${esc(l.code)}">
     <label>Image de couverture (chemin dans assets/)</label><input id="lv_couverture" value="${esc(l.couverture||'assets/livre-cover.jpg')}">
-    <p class="field-hint">Le fichier de couverture est déjà dans assets/livre-cover.jpg — laisse ce champ tel quel sauf si tu ajoutes une autre image.</p>
+    <p class="field-hint">Le fichier de couverture est déjà dans assets/livre-cover.jpg — laissez ce champ tel quel sauf si vous ajoutez une autre image.</p>
     <div class="text-center mt-24">
       <button class="btn" onclick="enregistrerLivre(${jsArg(livreId||'')})">Enregistrer</button>
       <button class="btn btn-outline" onclick="fermerModal()">Annuler</button>
@@ -1236,7 +1236,7 @@ async function chargerContenuSite(){
   const data = snap.exists ? snap.data() : {};
 
   let html = `<div id="alerteContenu" class="alert alert-error hidden"></div>
-    <p class="small-muted mb-24">Laisse un champ vide pour garder le texte par défaut du site. Ce contenu est visible sur les pages publiques dès l'enregistrement.</p>`;
+    <p class="small-muted mb-24">Laissez un champ vide pour garder le texte par défaut du site. Ce contenu est visible sur les pages publiques dès l'enregistrement.</p>`;
 
   CHAMPS_CONTENU.forEach(section => {
     html += `<details class="settings-block mt-24" open><summary>${section.section}</summary><div class="mt-24">`;

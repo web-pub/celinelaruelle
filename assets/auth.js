@@ -7,17 +7,17 @@ function traduireErreur(err){
   const code = err && err.code ? err.code : '';
   const map = {
     'auth/invalid-email': "Identifiant invalide.",
-    'auth/user-not-found': "Ce compte n'existe pas. Vérifie ton identifiant.",
+    'auth/user-not-found': "Ce compte n'existe pas. Vérifiez votre identifiant.",
     'auth/wrong-password': "Mot de passe incorrect.",
     'auth/invalid-credential': "Identifiant ou mot de passe incorrect.",
     'auth/invalid-login-credentials': "Identifiant ou mot de passe incorrect.",
-    'auth/too-many-requests': "Trop de tentatives. Réessaie dans quelques minutes.",
+    'auth/too-many-requests': "Trop de tentatives. Réessayez dans quelques minutes.",
     'auth/network-request-failed': "Problème de connexion internet. Réessaie.",
     'auth/email-already-in-use': "Cet identifiant est déjà utilisé.",
     'auth/weak-password': "Le mot de passe doit contenir au moins 6 caractères.",
-    'permission-denied': "Accès refusé : tu n'as pas les droits pour cette action."
+    'permission-denied': "Accès refusé : vous n'avez pas les droits pour cette action."
   };
-  return map[code] || ("Une erreur est survenue (" + (code || err.message || 'inconnue') + "). Réessaie ou contacte Hélène.");
+  return map[code] || ("Une erreur est survenue (" + (code || err.message || 'inconnue') + "). Réessayez ou contactez Hélène.");
 }
 
 function afficherAlerte(elementId, message, type){
@@ -58,7 +58,7 @@ function connecter(identifiant, motDePasse, alerteId, onSuccess){
       const userRef = db.collection('users').doc(uid);
       const snap = await userRef.get();
       if(!snap.exists){
-        afficherAlerte(alerteId, "Ton compte existe mais ta fiche est introuvable. Contacte Hélène.");
+        afficherAlerte(alerteId, "Votre compte existe mais votre fiche est introuvable. Contactez Hélène.");
         auth.signOut();
         return;
       }
@@ -96,7 +96,7 @@ function protegerPage(rolesAutorises, callback){
       }
       const data = snap.data();
       if(!rolesAutorises.includes(data.role)){
-        alert("Accès refusé : cette page ne correspond pas à ton rôle.");
+        alert("Accès refusé : cette page ne correspond pas à votre rôle.");
         window.location.href = 'login.html';
         return;
       }

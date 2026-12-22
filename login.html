@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V43">
+<link rel="stylesheet" href="assets/style.css?v=V44">
 </head>
 <body>
 <nav class="site-nav">
@@ -24,7 +24,7 @@
   <div class="container">
     <div class="form-box">
       <h2 class="text-center">Espace membres</h2>
-      <p class="small-muted text-center">Connecte-toi avec ton identifiant et ton mot de passe.</p>
+      <p class="small-muted text-center">Connectez-vous avec votre identifiant et votre mot de passe.</p>
       <div id="alerte" class="alert alert-error hidden"></div>
       <label for="identifiant">Identifiant <span class="req">*</span></label>
       <input type="text" id="identifiant" autocomplete="username">
@@ -58,8 +58,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V43"></script>
-<script src="assets/auth.js?v=V43"></script>
+<script src="assets/firebase-config.js?v=V44"></script>
+<script src="assets/auth.js?v=V44"></script>
 <script>
 document.getElementById('btnConnexion').addEventListener('click', () => {
   const id = document.getElementById('identifiant').value;
@@ -68,7 +68,7 @@ document.getElementById('btnConnexion').addEventListener('click', () => {
     if(data.role === 'superadmin') window.location.href = 'super.html';
     else if(data.role === 'admin') window.location.href = 'admin.html';
     else if(data.role === 'membre') window.location.href = 'membre.html';
-    else afficherAlerte('alerte', "Rôle inconnu pour ce compte. Contacte Hélène.");
+    else afficherAlerte('alerte', "Rôle inconnu pour ce compte. Contactez Hélène.");
   });
 });
 document.getElementById('motdepasse').addEventListener('keydown', e => {
@@ -97,7 +97,7 @@ document.getElementById('btnDevenirMembre').addEventListener('click', async () =
       dateCreation: firebase.firestore.FieldValue.serverTimestamp()
     });
     document.getElementById('formulaireMini').classList.add('hidden');
-    afficherAlerte('succesMini', "Merci ! Céline reviendra vers toi pour activer ton accès membre.", 'ok');
+    afficherAlerte('succesMini', "Merci ! Céline reviendra vers vous pour activer votre accès membre.", 'ok');
     document.getElementById('succesMini').classList.remove('hidden');
   }catch(err){
     afficherAlerte('alerteMini', traduireErreur(err));

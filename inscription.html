@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V43">
+<link rel="stylesheet" href="assets/style.css?v=V44">
 </head>
 <body>
 <nav class="site-nav">
@@ -24,7 +24,7 @@
   <div class="container">
     <div class="form-box" style="max-width:560px;">
       <h2 class="text-center">Demande d'accompagnement</h2>
-      <p class="small-muted text-center">Complète ce formulaire, ta demande sera examinée avant activation de ton accès.</p>
+      <p class="small-muted text-center">Complétez ce formulaire, votre demande sera examinée avant l'activation de votre accès.</p>
       <div id="alerte" class="alert alert-error hidden"></div>
       <div id="succes" class="alert alert-ok hidden"></div>
 
@@ -33,11 +33,11 @@
         <label>Prénom <span class="req">*</span></label><input type="text" id="prenom">
         <label>Adresse e-mail <span class="req">*</span></label><input type="email" id="email">
         <label>Téléphone <span class="req">*</span></label><input type="tel" id="telephone">
-        <label>Pourquoi as-tu besoin d'aide ?</label>
+        <label>Pourquoi avez-vous besoin d'aide ?</label>
         <textarea id="raison" rows="4" placeholder="Décris brièvement la situation (matière, difficulté, âge de l'enfant...)"></textarea>
 
         <div class="divider"></div>
-        <p class="small-muted">Choisis un identifiant et un mot de passe pour ton futur espace membre (utilisés seulement si ta demande est acceptée).</p>
+        <p class="small-muted">Choisissez un identifiant et un mot de passe pour votre futur espace membre (utilisés seulement si votre demande est acceptée).</p>
         <label>Identifiant souhaité <span class="req">*</span></label><input type="text" id="username">
         <p class="field-hint">Uniquement lettres et chiffres, sans caractère spécial.</p>
         <label>Mot de passe (6 caractères min., sans caractère spécial) <span class="req">*</span></label>
@@ -57,8 +57,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V43"></script>
-<script src="assets/auth.js?v=V43"></script>
+<script src="assets/firebase-config.js?v=V44"></script>
+<script src="assets/auth.js?v=V44"></script>
 <script>
 document.getElementById('btnEnvoyer').addEventListener('click', async () => {
   masquerAlerte('alerte');
@@ -93,7 +93,7 @@ document.getElementById('btnEnvoyer').addEventListener('click', async () => {
       dateCreation: firebase.firestore.FieldValue.serverTimestamp()
     });
     document.getElementById('formulaire').classList.add('hidden');
-    afficherAlerte('succes', "Ta demande a bien été envoyée ! Céline reviendra vers toi rapidement.", 'ok');
+    afficherAlerte('succes', "Votre demande a bien été envoyée ! Céline reviendra vers vous rapidement.", 'ok');
     document.getElementById('succes').classList.remove('hidden');
   }catch(err){
     afficherAlerte('alerte', traduireErreur(err));
