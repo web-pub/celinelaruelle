@@ -840,3 +840,20 @@ footer{background:var(--brun);}
 section > .cta-bande{max-width:1000px;}
 .cta-bande h2{margin:0;}
 .cta-bande .cta-group .btn-outline{color:#fff; border-color:#fff;}
+
+/* ===================================================================
+   V45 — Papillon qui s'envole vers le haut dans les bandeaux (assets/papillon.js)
+   Remplace le papillon fixe quand le script est chargé.
+   =================================================================== */
+.papillon-vivant::after, .papillon-vivant .butterfly-line{display:none;}
+.vol-papillon{position:absolute; z-index:0; pointer-events:none; right:max(2vw, calc((100vw - 1100px) / 2 - 30px)); top:0; width:190px; height:228px;}
+.hero-splash .vol-papillon{width:240px; height:288px; right:max(1vw, calc((100vw - 1100px) / 2 - 90px)); top:-6px;}
+.vol-papillon .trace{fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; stroke-dasharray:5 7; opacity:.5;}
+.vol-papillon .aile .avant{fill:var(--accent);}
+.vol-papillon .aile .arriere{fill:var(--miel);}
+.vol-papillon .corps{fill:var(--brown-dark);}
+.vol-papillon .antennes{fill:none; stroke:var(--brown-dark); stroke-width:1.4; stroke-linecap:round;}
+@media(max-width:820px){
+  .vol-papillon{width:120px; height:144px; right:-6px; opacity:.85;}
+  .hero-splash .vol-papillon{width:130px; height:156px; right:-8px; top:-4px;}
+}
