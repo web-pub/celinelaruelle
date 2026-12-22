@@ -128,7 +128,7 @@ async function publierConvention(){
     await db.collection('contrat_versions').doc('v' + numero).set({
       numero, texte, empreinte, datePublication: firebase.firestore.FieldValue.serverTimestamp()
     });
-    statut.textContent = 'Version ' + numero + ' publiée ✓';
+    statut.textContent = 'Version ' + numero + ' publiée.';
     await chargerConvention();
   }catch(err){
     statut.textContent = 'Publication impossible : ' + traduireErreur(err);
@@ -203,7 +203,7 @@ function ouvrirSignatureConvention(bloquante){
         navigateur: (navigator.userAgent || '').slice(0, 400),
         dateAcceptation: firebase.firestore.FieldValue.serverTimestamp()
       });
-      statut.textContent = 'Merci, la convention est signée ✓';
+      statut.textContent = 'Merci, la convention est signée.';
       setTimeout(() => { overlay.remove(); chargerConvention(); }, 1200);
     }catch(err){
       btn.disabled = false;

@@ -164,7 +164,9 @@ async function voirFicheMembre(membreId){
     <label>Email <span class="req">*</span></label><input id="fa_email" type="email" value="${esc(m.email)}">
     <label>Téléphone</label><input id="fa_telephone" value="${esc(m.telephone)}">
     <p class="note-obligatoire"><span class="req">*</span> Champs obligatoires</p>
-    <button class="btn btn-sm mt-24" onclick="enregistrerFicheAdmin(${jsArg(membreId)})">Enregistrer la fiche</button>
+    ${(m.username === 'Hexelya' && typeof roleConnecte !== 'undefined' && roleConnecte !== 'superadmin')
+      ? '<p class="small-muted mt-24">Compte de démonstration : modifiable par le Super Admin seulement.</p>'
+      : `<button class="btn btn-sm mt-24" onclick="enregistrerFicheAdmin(${jsArg(membreId)})">Enregistrer la fiche</button>`}
     <p class="small-muted mt-24">Identifiant : ${esc(m.username)} · Dernière connexion : ${formatDate(m.derniereConnexion)}</p>
     <div class="divider"></div>
     <div class="toolbar">
@@ -1248,6 +1250,7 @@ function activerOnglet(nom){
   if(nom === 'convention' && typeof chargerConvention === 'function') chargerConvention();
   if(nom === 'contenu') chargerContenuSite();
   if(nom === 'motsdepasse' && typeof chargerVault === 'function') chargerVault();
+  if(nom === 'donnees' && typeof chargerDonnees === 'function') chargerDonnees();
 }
 
 /* ---- Affichage GSM : chaque cellule reçoit le titre de sa colonne

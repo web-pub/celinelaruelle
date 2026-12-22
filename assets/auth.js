@@ -101,6 +101,8 @@ function protegerPage(rolesAutorises, callback){
         return;
       }
       callback(user, data);
+      // V34 : mot de passe trimestriel (assets/securite.js)
+      if(typeof apresConnexionSecurite === 'function') apresConnexionSecurite(user, data);
     }catch(err){
       alert(traduireErreur(err));
     }

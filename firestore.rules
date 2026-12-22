@@ -1,7 +1,7 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V33
+// Version du site : celinelaruelle V34
 // ===================================================================
 rules_version = '2';
 
@@ -20,6 +20,10 @@ service cloud.firestore {
     function estSuperAdmin() {
       return estConnecte() && monRole() == 'superadmin';
     }
+    // V34 : compte de démonstration « Hexelya » — modifiable par le Super Admin seul
+    function pasLeCompteDemo() {
+      return resource.data.get('username', '') != 'Hexelya';
+    }
     function estSoiMeme(uid) {
       return estConnecte() && request.auth.uid == uid;
     }
@@ -31,10 +35,11 @@ service cloud.firestore {
       // Un Admin ne gère que des membres, et ne peut jamais changer un rôle.
       allow create: if estSuperAdmin() ||
                      (estAdminOuSuper() && request.resource.data.role == 'membre');
+      // V34 : chacun peut noter la date de son changement de mot de passe (trimestriel)
       allow update: if (estSoiMeme(uid) &&
-                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['derniereConnexion']))
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['derniereConnexion', 'dateDernierChangementMdp']))
                      || estSuperAdmin()
-                     || (estAdminOuSuper() && resource.data.role == 'membre' && request.resource.data.role == 'membre');
+                     || (estAdminOuSuper() && resource.data.role == 'membre' && request.resource.data.role == 'membre' && pasLeCompteDemo());
       allow delete: if estSuperAdmin();
     }
 
@@ -44,7 +49,7 @@ service cloud.firestore {
       allow create: if estSuperAdmin() ||
                      (estAdminOuSuper() && request.resource.data.role == 'membre');
       allow update: if estSuperAdmin() ||
-                     (estSoiMeme(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['derniereConnexion']));
+                     (estSoiMeme(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['derniereConnexion', 'motdepasse', 'dateDernierChangementMdp']));
       allow delete: if estSuperAdmin();
     }
 
@@ -52,8 +57,8 @@ service cloud.firestore {
     match /membres/{uid} {
       allow read: if estSoiMeme(uid) || estAdminOuSuper();
       allow create: if estAdminOuSuper();
-      allow update: if estSoiMeme(uid) || estAdminOuSuper();
-      allow delete: if estAdminOuSuper();
+      allow update: if estSoiMeme(uid) || estSuperAdmin() || (estAdminOuSuper() && pasLeCompteDemo());
+      allow delete: if estSuperAdmin() || (estAdminOuSuper() && pasLeCompteDemo());
     }
 
     // ---- enfants ----
@@ -130,7 +135,17 @@ service cloud.firestore {
 
     // ---- demandes_inscription : formulaire public ----
     match /demandes_inscription/{id} {
-      allow create: if true;
+      // V34 : formulaire public limité (champs connus, tailles maximales) contre le spam
+      allow create: if request.resource.data.keys().hasOnly(['nom','prenom','email','telephone','raison','username','motdepasse','statut','dateCreation'])
+        && request.resource.data.statut == 'en_attente'
+        && request.resource.data.dateCreation == request.time
+        && request.resource.data.nom is string && request.resource.data.nom.size() >= 1 && request.resource.data.nom.size() <= 80
+        && request.resource.data.prenom is string && request.resource.data.prenom.size() >= 1 && request.resource.data.prenom.size() <= 80
+        && request.resource.data.email is string && request.resource.data.email.size() >= 3 && request.resource.data.email.size() <= 120
+        && request.resource.data.get('telephone', '') is string && request.resource.data.get('telephone', '').size() <= 30
+        && request.resource.data.get('raison', '') is string && request.resource.data.get('raison', '').size() <= 2000
+        && request.resource.data.get('username', '') is string && request.resource.data.get('username', '').size() <= 40
+        && request.resource.data.get('motdepasse', '') is string && request.resource.data.get('motdepasse', '').size() <= 64;
       allow read, update, delete: if estAdminOuSuper();
     }
 
@@ -144,7 +159,8 @@ service cloud.firestore {
     match /connexions_log/{id} {
       allow create: if estConnecte();
       allow read: if estAdminOuSuper();
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if estSuperAdmin();    // V34 : purge RGPD (plus d'1 an)
     }
 
     // ---- V33 : convention d'utilisation (reprise des Cabots) ----

@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V33**
+Version : **celinelaruelle V34**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -275,3 +275,14 @@ Onglets des espaces privés sur plusieurs lignes (plus d'onglet caché hors de l
 - Céline voit seulement « signée ». La date, le nom et l'historique ne sont visibles que du Super Admin.
 - Nouvelles collections Firestore : `contrat_versions` (numero, texte, empreinte, datePublication) et `contrat_acceptations` (versionId, numero, empreinte, nomRepresentant, qualite, uid, navigateur, dateAcceptation). Ni modification ni suppression possibles.
 - Le texte de la convention est stocké dans Firestore, jamais dans ce dépôt (public).
+
+## V34 — Sécurité et données
+
+Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `protegerPage` après la connexion. La convention reste gérée par `assets/convention.js` (V33).
+
+- **Mot de passe trimestriel** : changement obligatoire au 1er janvier, 1er avril, 1er juillet, 1er octobre (fenêtre bloquante, seule autre issue : se déconnecter). Prévenu 7 jours avant. Bouton cadenas dans l'en-tête pour le changer à tout moment. Champ `users/{uid}.dateDernierChangementMdp` ; le coffre (`passwords_vault`) est mis à jour. Le compte démo n'est pas concerné. Premier passage : la date est notée, l'obligation démarre au trimestre suivant.
+- **Compte démo « Hexelya »** (mot de passe `hexelya`, données fictives) : créé par le Super Admin (onglet Données) ; l'Admin le voit mais ne peut ni le modifier ni le supprimer (règles `pasLeCompteDemo()`).
+- **Onglet « Données »** : export Excel (Admin et Super Admin, sans mots de passe) ; sauvegarde complète JSON (Super Admin, sans mots de passe, date de la dernière sauvegarde dans `config/derniere_sauvegarde`) ; purge RGPD (Super Admin : demandes refusées > 3 mois, connexions > 1 an, liste des familles sans connexion depuis 1 an).
+- **Formulaire d'inscription** : champs et tailles limités par les règles (anti-spam).
+- **Menus en tuiles** : ~46 px, icône 18 px, 5 par ligne (ordinateur), 4 (tablette), 3 (téléphone). Aucun émoji sur le site.
+- `assets/xlsx-0.18.5.full.min.js` : SheetJS (écriture Excel uniquement), chargé seulement au clic sur « Exporter ».
