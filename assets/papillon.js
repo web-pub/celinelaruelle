@@ -1,4 +1,4 @@
-/* Site de Céline Laruelle — V45
+/* Site de Céline Laruelle — V46
    © 2026 Hélène Laruelle. Tous droits réservés.
 
    PAPILLON QUI S'ENVOLE dans les bandeaux du haut (même principe que les

@@ -857,3 +857,57 @@ section > .cta-bande{max-width:1000px;}
   .vol-papillon{width:120px; height:144px; right:-6px; opacity:.85;}
   .hero-splash .vol-papillon{width:130px; height:156px; right:-8px; top:-4px;}
 }
+
+/* ===================================================================
+   V46 — Effets choisis sur la page de démo (assets/effets.js)
+   =================================================================== */
+/* Livre en 3D : la couverture garde ses proportions 3:4 */
+.avec-livre3d, .livre-couverture.avec-livre3d{transform:none; box-shadow:none; display:block; width:100%;}
+.livre-couverture.avec-livre3d:hover{transform:none;}
+.livre3d{--w:200px; --e:calc(var(--w) * .16); width:100%; max-width:220px; margin:0 auto; perspective:1000px; padding:14px 0 26px; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; position:relative;}
+.livre3d:active{cursor:grabbing;}
+.livre3d::after{content:""; position:absolute; left:8%; right:8%; bottom:4px; height:18px; border-radius:50%; background:radial-gradient(rgba(43,38,34,.28), transparent 70%);}
+.l3{position:relative; width:100%; aspect-ratio:3 / 4; transform-style:preserve-3d; transform:rotateX(-5deg) rotateY(-26deg);}
+.l3 > div{position:absolute; backface-visibility:hidden; -webkit-backface-visibility:hidden;}
+.l3-couv{inset:0; transform:translateZ(calc(var(--e) / 2)); border-radius:2px 6px 6px 2px; overflow:hidden; background:#fff; box-shadow:inset 4px 0 8px rgba(0,0,0,.15);}
+.l3-couv img, .l3-couv img.livre-cover{width:100%; height:100%; aspect-ratio:auto; object-fit:contain; border-radius:0; box-shadow:none; display:block; margin:0; max-width:none; pointer-events:none;}
+.l3-dos{inset:0; transform:rotateY(180deg) translateZ(calc(var(--e) / 2)); background:var(--cream-light); border:1px solid var(--cream-shade); border-radius:6px 2px 2px 6px; display:grid; place-items:center;}
+.l3-dos svg{width:34%; height:auto;}
+.l3-tranche{top:0; bottom:0; width:var(--e); left:calc(50% - var(--e) / 2); transform:rotateY(-90deg) translateZ(calc(var(--w) / 2)); background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center;}
+.l3-tranche span{writing-mode:vertical-rl; transform:rotate(180deg); font-family:var(--font-display); font-size:.78rem; white-space:nowrap;}
+.l3-pages{top:3px; bottom:3px; width:var(--e); left:calc(50% - var(--e) / 2); transform:rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px)); background:repeating-linear-gradient(90deg, #fff 0 2px, #EFE6D6 2px 3px);}
+.l3-haut, .l3-bas{left:3px; right:3px; height:var(--e); top:calc(50% - var(--e) / 2); background:repeating-linear-gradient(0deg, #fff 0 2px, #EFE6D6 2px 3px);}
+.l3-haut{transform:rotateX(90deg) translateZ(calc(var(--w) * 2 / 3));}
+.l3-bas{transform:rotateX(-90deg) translateZ(calc(var(--w) * 2 / 3));}
+.livre-card .livre3d{max-width:180px;}
+
+/* Chemin des étapes */
+.etapes.chemin-actif{position:relative;}
+.chemin-actif .etape{position:relative; z-index:1; transition:opacity .5s ease, transform .5s ease;}
+.chemin-actif .etape:not(.etape-vue){opacity:.32; transform:translateY(12px);}
+.chemin-svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:0;}
+.chemin-fond{fill:none; stroke:rgba(247,240,228,.14); stroke-width:3;}
+.chemin-trait{fill:none; stroke:var(--miel); stroke-width:3; stroke-linecap:round; stroke-dasharray:2 10;}
+.chemin-pap{transition:opacity .3s;}
+.chemin-pap .ar{fill:var(--miel);} .chemin-pap .av{fill:var(--rose);} .chemin-pap .co{fill:var(--cream-bg);}
+@media(max-width:900px){
+  .section-brune .etapes{grid-template-columns:minmax(0,1fr); gap:26px;}
+  .section-brune .etape{padding:0 0 0 76px; min-height:56px;}
+  .section-brune .etape-num{position:absolute; left:0; top:0;}
+  .section-brune .etape h3{margin:6px 0 6px;}
+}
+
+/* Photo en relief : chaque calque bouge à sa vitesse */
+.relief-actif::before, .relief-actif::after, .relief-actif .hero-photo, .relief-actif picture, .relief-actif .ruban, .relief-actif .tampon{transition:translate .25s ease-out;}
+.relief-actif::before{translate:calc(var(--rx, 0) * -16px) calc(var(--ry, 0) * -16px);}
+.relief-actif::after{translate:calc(var(--rx, 0) * 12px) calc(var(--ry, 0) * 12px);}
+.relief-actif picture{display:block; translate:calc(var(--rx, 0) * 5px) calc(var(--ry, 0) * 5px);}
+.relief-actif .ruban{translate:calc(var(--rx, 0) * 18px) calc(var(--ry, 0) * 18px);}
+.relief-actif .tampon{translate:calc(var(--rx, 0) * 24px) calc(var(--ry, 0) * 24px);}
+
+/* Envol de papillons après une demande envoyée */
+.envol-pap{position:fixed; width:46px; height:46px; pointer-events:none; z-index:9999; opacity:0; animation:envol-pap 2.4s cubic-bezier(.2,.6,.4,1) forwards;}
+.envol-pap g{animation:envol-bat .28s ease-in-out infinite; transform-origin:center;}
+@keyframes envol-pap{0%{transform:translate(0,0) scale(.4); opacity:0;} 10%{opacity:1;} 100%{transform:translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); opacity:0;}}
+@keyframes envol-bat{50%{transform:scaleX(.55);}}
+@media (prefers-reduced-motion: reduce){ .envol-pap{display:none;} .chemin-actif .etape{opacity:1 !important; transform:none !important;} }

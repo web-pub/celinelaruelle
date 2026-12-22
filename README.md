@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V45**
+Version : **celinelaruelle V46**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -325,7 +325,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Facebook : tâche GitHub `facebook-blog.yml` (dimanche 20h40) qui publie le nouvel article sur la page de Céline (photo + En bref + lien) et ajoute les articles au sitemap. Inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` ne sont pas créés. Lancement manuel possible en « essai à blanc ».
 
 ## État au 22/12/2026 (point de reprise)
-- En ligne : V45 (GitHub Pages) ; règles Firestore V45 publiées, identiques à `firestore.rules`.
+- En ligne : V46 (GitHub Pages) ; règles Firestore V46 publiées, identiques à `firestore.rules`.
 - Blog : 46 articles programmés en 2027 (dimanche 20h30, du 03/01 au 12/12) + 9 brouillons « Doublon » réactivables. Contenu dans Firestore `blog_articles`.
 - Tâches GitHub : `photos-blog.yml` (photos Unsplash) ; `facebook-blog.yml` inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` manquent.
 - À faire : supprimer la branche `import-temp` (vide) ; secrets Facebook après le pas-à-pas de Céline ; vérification vidéo Google Business puis description, horaires « sur rendez-vous » et catégorie « Centre de coaching » ; livre des recettes 2026 vide (2 ventes encodées) ; première sauvegarde depuis l'onglet Données.
@@ -362,3 +362,12 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Dans le bandeau du haut de chaque page publique (accueil compris), un papillon part du bas et monte vers le haut de la page en battant des ailes. Un trait en pointillés se dessine derrière lui, puis tout s'efface et le vol recommence (cycle de 8 s). Même principe que les pattes qui marchent du site des Cabots.
 - Fichier `assets/papillon.js` (animation SVG, aucun service extérieur), styles en fin de `assets/style.css` (bloc V45).
 - Sans JavaScript, le papillon fixe reste affiché. Si le visiteur a demandé moins d'animations à son appareil, le papillon reste posé en haut du trajet, sans mouvement.
+
+## V46 — Effets 3D et micro-animations (choisis sur la page de démo)
+
+- Livre en 3D (accueil et page Livres) : la couverture devient un vrai livre (tranche terracotta, pages, dos avec le logo) qui tourne doucement ; on le fait pivoter en le tirant. Couverture toujours en 3:4, sans déformation. Un livre qu'on vient de faire tourner ne suit pas le lien.
+- Chemin des étapes (« Comment ça se passe ? », accueil) : un chemin en pointillés se dessine au défilement, un papillon le suit et allume chaque étape. Sur téléphone et tablette, les étapes passent en colonne avec la pastille à gauche.
+- Photo en relief (accueil, Qui suis-je) : forme miel, pointillés, ruban et tampon bougent chacun à leur vitesse (souris sur ordinateur, défilement sur téléphone).
+- Envol de papillons quand une demande est bien envoyée (demande d'accompagnement, devenir membre) : `window.envolPapillons(element)`.
+- Fichier `assets/effets.js`, styles en fin de `assets/style.css` (bloc V46). Sans bibliothèque ni service extérieur. Tout s'arrête si le visiteur a demandé moins d'animations.
+- Correction : « Deviens membre » → « Devenez membre » (page Livres).
