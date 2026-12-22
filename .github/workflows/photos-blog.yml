@@ -29,18 +29,10 @@ jobs:
             file "$f" | grep -q 'JPEG' || { echo "Pas un JPEG : $f"; rm -f "$f"; exit 1; }
             echo "Téléchargé : $f ($(stat -c %s "$f") octets)"
           done
-      - name: Créer les versions WebP (V49 : le site affiche du WebP, le JPG sert au partage)
+      - name: "Créer les versions WebP (V49)"
         run: |
           pip install --quiet pillow
-          python3 - <<'PY'
-          import glob, os
-          from PIL import Image
-          for f in glob.glob('assets/photo-*.jpg'):
-              w = f[:-4] + '.webp'
-              if not os.path.exists(w):
-                  Image.open(f).convert('RGB').save(w, 'WEBP', quality=80, method=6)
-                  print('WebP créé :', w)
-          PY
+          python3 outils/photos_webp.py
       - name: Enregistrer
         run: |
           git config user.name "photos-blog"
