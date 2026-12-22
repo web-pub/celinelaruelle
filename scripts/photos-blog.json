@@ -1,0 +1,180 @@
+{
+ "licence": "Licence Unsplash : utilisation gratuite, y compris commerciale, sans autorisation (https://unsplash.com/license)",
+ "photos": [
+  {
+   "article": 1,
+   "fichier": "assets/photo-mauvais-bulletin.jpg",
+   "unsplash": "EPppwcVTZEo",
+   "image": "photo-1454166155302-ef4863c27e70",
+   "page": "https://unsplash.com/photos/EPppwcVTZEo"
+  },
+  {
+   "article": 2,
+   "fichier": "assets/photo-methode-travail.jpg",
+   "unsplash": "Mw9KxYkqsnk",
+   "image": "photo-1544654803-b69140b285a1",
+   "page": "https://unsplash.com/photos/Mw9KxYkqsnk"
+  },
+  {
+   "article": 3,
+   "fichier": "assets/photo-organisation.jpg",
+   "unsplash": "FoKO4DpXamQ",
+   "image": "photo-1435527173128-983b87201f4d",
+   "page": "https://unsplash.com/photos/FoKO4DpXamQ"
+  },
+  {
+   "article": 4,
+   "fichier": "assets/photo-demotivation.jpg",
+   "unsplash": "zNFT3o8HWks",
+   "image": "photo-1585432959449-b1c9c8cc49ac",
+   "page": "https://unsplash.com/photos/zNFT3o8HWks"
+  },
+  {
+   "article": 5,
+   "fichier": "assets/photo-dyslexie.jpg",
+   "unsplash": "mmWqrsjZ4Lw",
+   "image": "photo-1491309055486-24ae511c15c7",
+   "page": "https://unsplash.com/photos/mmWqrsjZ4Lw"
+  },
+  {
+   "article": 6,
+   "fichier": "assets/photo-tdah.jpg",
+   "unsplash": "OEvLi8LM7cc",
+   "image": "photo-1712762056200-50d8f803ba10",
+   "page": "https://unsplash.com/photos/OEvLi8LM7cc"
+  },
+  {
+   "article": 7,
+   "fichier": "assets/photo-dyscalculie.jpg",
+   "unsplash": "h2aDKwigQeA",
+   "image": "photo-1611125832047-1d7ad1e8e48f",
+   "page": "https://unsplash.com/photos/h2aDKwigQeA"
+  },
+  {
+   "article": 8,
+   "fichier": "assets/photo-vacances-detente.jpg",
+   "unsplash": "6R1QdBuyG6g",
+   "image": "photo-1482474800037-6a26fa1c72ac",
+   "page": "https://unsplash.com/photos/6R1QdBuyG6g"
+  },
+  {
+   "article": 9,
+   "fichier": "assets/photo-amenagements.jpg",
+   "unsplash": "PDRFeeDniCk",
+   "image": "photo-1580582932707-520aed937b7b",
+   "page": "https://unsplash.com/photos/PDRFeeDniCk"
+  },
+  {
+   "article": 10,
+   "fichier": "assets/photo-confiance-ado.jpg",
+   "unsplash": "SWAHvtC8S2E",
+   "image": "photo-1712342109846-a8fcb1c883ba",
+   "page": "https://unsplash.com/photos/SWAHvtC8S2E"
+  },
+  {
+   "article": 11,
+   "fichier": "assets/photo-concentration-ado.jpg",
+   "unsplash": "m6uAFm148hA",
+   "image": "photo-1623599008581-79de6f90594e",
+   "page": "https://unsplash.com/photos/m6uAFm148hA"
+  },
+  {
+   "article": 12,
+   "fichier": "assets/photo-conflits-devoirs.jpg",
+   "unsplash": "E26TmOHAJfY",
+   "image": "photo-1698434156099-5fa64f7fddad",
+   "page": "https://unsplash.com/photos/E26TmOHAJfY"
+  },
+  {
+   "article": 13,
+   "fichier": "assets/photo-coaching-ou-cours.jpg",
+   "unsplash": "n9AaeihA9HI",
+   "image": "photo-1761322572550-967ea8c0bfd9",
+   "page": "https://unsplash.com/photos/n9AaeihA9HI"
+  },
+  {
+   "article": 14,
+   "fichier": "assets/photo-planning-avril.jpg",
+   "unsplash": "bwOAixLG0uc",
+   "image": "photo-1633526543814-9718c8922b7a",
+   "page": "https://unsplash.com/photos/bwOAixLG0uc"
+  },
+  {
+   "article": 15,
+   "fichier": "assets/photo-memorisation.jpg",
+   "unsplash": "K9rpWtQo1V4",
+   "image": "photo-1703000970463-bd63dbe98e15",
+   "page": "https://unsplash.com/photos/K9rpWtQo1V4"
+  },
+  {
+   "article": 16,
+   "fichier": "assets/photo-ce1d.jpg",
+   "unsplash": "cbEvoHbJnIE",
+   "image": "photo-1606326608690-4e0281b1e588",
+   "page": "https://unsplash.com/photos/cbEvoHbJnIE"
+  },
+  {
+   "article": 17,
+   "fichier": "assets/photo-printemps.jpg",
+   "unsplash": "5bXUxtRXi8w",
+   "image": "photo-1556066138-cfac27159329",
+   "page": "https://unsplash.com/photos/5bXUxtRXi8w"
+  },
+  {
+   "article": 18,
+   "fichier": "assets/photo-consignes.jpg",
+   "unsplash": "tdLECRb5r6E",
+   "image": "photo-1769794371008-954a71d95ce8",
+   "page": "https://unsplash.com/photos/tdLECRb5r6E"
+  },
+  {
+   "article": 19,
+   "fichier": "assets/photo-stress-ado.jpg",
+   "unsplash": "j3CjZYckM88",
+   "image": "photo-1533757879476-8f4a3cb1ae4b",
+   "page": "https://unsplash.com/photos/j3CjZYckM88"
+  },
+  {
+   "article": 20,
+   "fichier": "assets/photo-procrastination.jpg",
+   "unsplash": "L0xOtAnv94Y",
+   "image": "photo-1563861826100-9cb868fdbe1c",
+   "page": "https://unsplash.com/photos/L0xOtAnv94Y"
+  },
+  {
+   "article": 21,
+   "fichier": "assets/photo-examens-blancs.jpg",
+   "unsplash": "qDgTQOYk6B8",
+   "image": "photo-1606326608606-aa0b62935f2b",
+   "page": "https://unsplash.com/photos/qDgTQOYk6B8"
+  },
+  {
+   "article": 22,
+   "fichier": "assets/photo-dernieres-revisions.jpg",
+   "unsplash": "2JIvboGLeho",
+   "image": "photo-1524995997946-a1c2e315a42f",
+   "page": "https://unsplash.com/photos/2JIvboGLeho"
+  },
+  {
+   "article": 23,
+   "fichier": "assets/photo-soutien-parents.jpg",
+   "unsplash": "cmWUcVSJWOw",
+   "image": "photo-1531551622092-4bca6a0f3bf0",
+   "page": "https://unsplash.com/photos/cmWUcVSJWOw"
+  },
+  {
+   "article": 24,
+   "fichier": "assets/photo-rebondir-ado.jpg",
+   "unsplash": "7_kRuX1hSXM",
+   "image": "photo-1448387473223-5c37445527e7",
+   "page": "https://unsplash.com/photos/7_kRuX1hSXM"
+  },
+  {
+   "article": 25,
+   "fichier": "assets/photo-bilan-rentree.jpg",
+   "unsplash": "7_bz84zOU7g",
+   "image": "photo-1654931800100-2ecf6eee7c64",
+   "page": "https://unsplash.com/photos/7_bz84zOU7g"
+  }
+ ]
+}

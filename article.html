@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#3E362C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V38">
+<link rel="stylesheet" href="assets/style.css?v=V39">
 </head>
 <body class="avec-barre-contact">
 
@@ -77,7 +77,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V38"></script>
+<script src="assets/firebase-config.js?v=V39"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
 const BASE_URL = 'https://web-pub.github.io/celinelaruelle/';
@@ -138,8 +138,8 @@ async function chargerArticle(){
     zone.innerHTML = `<p class="small-muted" style="margin-bottom:4px;">${esc(a.dateAffichage || '')} · Céline Laruelle, coach scolaire à Huy</p>
       <h1 style="font-size:clamp(1.9rem,4vw,2.6rem);">${esc(a.titre)}</h1>
       ${a.enBref ? `<div class="en-bref"><strong>En bref</strong><p>${esc(a.enBref)}</p></div>` : ''}
-      ${img ? `<img src="${esc(img)}" alt="Illustration de l'article : ${esc(a.titre)}" class="article-image" width="1200" height="630">` : ''}
-      <div class="article-corps">${esc(a.contenu)}</div>
+      ${img ? `<img src="${esc(img)}" alt="Illustration de l'article : ${esc(a.titre)}" class="article-image" width="1200" height="630">${creditPhoto(a)}` : ''}
+      <div class="article-corps">${texteAvecLiens(a.contenu)}</div>
       ${/^assets\/[\w.\-]+\.pdf$/.test(a.fichier || '') ? `<p class="text-center mt-24"><a class="btn btn-accent" href="${esc(a.fichier)}" download>Télécharger le document (PDF)</a></p>` : ''}
       ${THEMES_PAGES[a.theme] ? `<div class="card lien-service"><p>Céline accompagne les élèves à Huy sur ce sujet.</p><a class="btn btn-accent" href="${esc(THEMES_PAGES[a.theme].page)}">${esc(THEMES_PAGES[a.theme].lien)}</a> <a class="btn btn-outline" href="contact.html">Prendre contact</a></div>` : ''}`;
 

@@ -46,3 +46,13 @@ function jsArg(v){
 function usernameToEmail(username){
   return username.trim().toLowerCase().replace(/\s+/g,'') + AUTH_DOMAIN_SUFFIX;
 }
+
+/* V39 : texte d'article échappé, avec les liens https rendus cliquables (ouverture dans un nouvel onglet). */
+function texteAvecLiens(t){
+  return esc(t).replace(/https:\/\/[^\s<>"']+[^\s<>"'.,;:!?)]/g, u => `<a href="${u}" target="_blank" rel="noopener nofollow">${u}</a>`);
+}
+/* V39 : crédit photo (Unsplash) sous l'image, lien vérifié. */
+function creditPhoto(a){
+  if(!a || !/^https:\/\/unsplash\.com\/photos\/[\w-]+$/.test(a.creditUrl || '')) return '';
+  return `<p class="credit-photo">Photo : <a href="${esc(a.creditUrl)}" target="_blank" rel="noopener nofollow">Unsplash</a></p>`;
+}

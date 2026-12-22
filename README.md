@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V38**
+Version : **celinelaruelle V39**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -317,3 +317,9 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Champ « Thème » : bouton vers la page de services liée et articles du même thème en premier dans « À lire aussi ».
 - Champ « Document à télécharger » (PDF du dossier assets) : bouton de téléchargement sous l'article.
 - 20 illustrations dessinées supplémentaires ; PDF « Plan de révision CEB 2027 en 12 semaines » (assets/plan-revision-ceb-2027.pdf).
+
+## V39 — Calendrier 2027, photos libres de droit, Facebook automatique
+- 25 articles (fichier « Coaching scolaire Huy 25 articles V01.01 ») programmés avec les autres : un article chaque dimanche 20h30, de janvier à décembre 2027. Les articles en doublon sont passés en brouillon (rien n'est supprimé).
+- Photos libres de droit (licence Unsplash) : `scripts/photos-blog.json` + tâche GitHub `photos-blog.yml` qui les télécharge dans `assets/` (1200 x 630). Le site sert ses propres images : pas d'appel à un serveur tiers pour les visiteurs. Crédit « Photo : Unsplash » sous l'image.
+- Liens https cliquables dans le texte des articles (`texteAvecLiens`).
+- Facebook : tâche GitHub `facebook-blog.yml` (dimanche 20h40) qui publie le nouvel article sur la page de Céline (photo + En bref + lien) et ajoute les articles au sitemap. Inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` ne sont pas créés. Lancement manuel possible en « essai à blanc ».
