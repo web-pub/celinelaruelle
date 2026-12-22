@@ -1147,6 +1147,7 @@ async function calculerPL(){
       <tr><td><strong>Total</strong></td><td></td><td><strong>${esc(formatMontant(Object.values(parCategorie).reduce((t, c) => t + c.brut, 0)))}</strong></td><td></td><td><strong>${esc(formatMontant(totalCharges))}</strong></td></tr>
     </tbody></table></div>
     <p class="small-muted">Biens amortissables : seule l'annuité de l'année est comptée.</p>` : ''}`;
+  if(typeof afficherIPP === 'function') afficherIPP();   // V37 : cases de la déclaration IPP
 }
 
 function genererOptionsAnnees(){
