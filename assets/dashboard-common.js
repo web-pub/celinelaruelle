@@ -36,6 +36,8 @@ async function chargerMembres(){
     zoneDemandes.innerHTML = '<p class="small-muted">Aucune demande en attente.</p>';
   }else{
     let rows = '';
+    /* V66 : efface le mot de passe des anciennes demandes (avant V66, le formulaire le demandait). */
+    demandesSnap.forEach(doc => { if(doc.data().motdepasse !== undefined) doc.ref.update({ motdepasse: firebase.firestore.FieldValue.delete() }).catch(() => {}); });
     demandesSnap.forEach(doc => {
       const d = doc.data();
       rows += `<tr>
@@ -86,9 +88,11 @@ async function validerDemande(demandeId){
     const d = snap.data();
 
     let username = d.username;
-    let motdepasse = d.motdepasse;
+    /* V66 : le mot de passe n'est jamais repris de la demande (lisible par l'admin).
+       L'admin donne un mot de passe par défaut, à changer à la première connexion. */
+    let motdepasse = '';
 
-    if(!username || !motdepasse){
+    if(!username){
       while(true){
         username = prompt("Cette demande vient de la mini fiche \"Devenir membre\" : choisissez un identifiant pour " + d.prenom + " " + d.nom + " (lettres et chiffres uniquement) :");
         if(username === null) return;
@@ -96,12 +100,12 @@ async function validerDemande(demandeId){
         if(username && !/[^a-zA-Z0-9]/.test(username)) break;
         alert("Identifiant invalide : lettres et chiffres uniquement, sans espace.");
       }
-      while(true){
-        motdepasse = prompt("Choisissez un mot de passe pour " + username + " (6 caractères min., lettres et chiffres uniquement) :");
-        if(motdepasse === null) return;
-        if(motdepasse.length >= 6 && !/[^a-zA-Z0-9]/.test(motdepasse)) break;
-        alert("Mot de passe invalide : 6 caractères minimum, sans caractère spécial.");
-      }
+    }
+    while(true){
+      motdepasse = prompt("Mot de passe par défaut pour " + username + " (6 caractères min., lettres et chiffres uniquement). Il devra être changé à la première connexion :");
+      if(motdepasse === null) return;
+      if(motdepasse.length >= 6 && !/[^a-zA-Z0-9]/.test(motdepasse)) break;
+      alert("Mot de passe invalide : 6 caractères minimum, sans caractère spécial.");
     }
 
     const uid = await creerCompteMembre(username, motdepasse, 'membre');
@@ -822,7 +826,7 @@ async function exporterRecettes(){
 }
 
 /* ---------------------- ONGLET BOUTIQUE ---------------------- */
-/* V65 : boutique (admin et super admin).
+/* V66 : boutique (admin et super admin).
    - Stock modifiable : -1 / +1 (vente en direct) ou nombre exact.
      Stock à 0 : le produit passe « En recommande » (les membres peuvent
      toujours commander). Si le produit est relié à un livre (livreId),

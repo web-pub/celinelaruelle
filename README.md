@@ -21,6 +21,14 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V66 — Mots de passe visibles par le Super Admin seul, par aucun autre moyen
+
+- Règle d'Hélène : les mots de passe restent visibles dans le coffre `passwords_vault`, pour le Super Admin seul. Personne d'autre ne doit pouvoir les voir, par aucun moyen.
+- Le formulaire d'inscription ne demande plus de mot de passe (il était lisible par l'admin dans `demandes_inscription`). À la validation, l'admin donne un mot de passe par défaut, à changer à la première connexion ; le nouveau mot de passe ne va que dans le coffre.
+- Les anciennes demandes en attente perdent leur mot de passe à l'ouverture de l'onglet Membres.
+- Sauvegardes et exports : aucun champ `motdepasse`, quelle que soit la collection.
+- `firestore.rules` : une demande d'inscription ne peut plus contenir de champ `motdepasse`.
+
 ## 1. Mise en place Firebase
 
 1. Le projet Firebase **celinelaruellecoach** est déjà créé, et ses clés sont déjà collées dans `assets/firebase-config.js`.

@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V65">
+<link rel="stylesheet" href="assets/style.css?v=V66">
 </head>
 <body>
 <nav class="site-nav">
@@ -37,15 +37,9 @@
         <textarea id="raison" rows="4" placeholder="Décris brièvement la situation (matière, difficulté, âge de l'enfant...)"></textarea>
 
         <div class="divider"></div>
-        <p class="small-muted">Choisissez un identifiant et un mot de passe pour votre futur espace membre (utilisés seulement si votre demande est acceptée).</p>
+        <p class="small-muted">Choisissez un identifiant pour votre futur espace membre. Si votre demande est acceptée, vous recevrez un mot de passe provisoire, à changer à la première connexion.</p>
         <label>Identifiant souhaité <span class="req">*</span></label><input type="text" id="username">
         <p class="field-hint">Uniquement lettres et chiffres, sans caractère spécial.</p>
-        <label>Mot de passe (6 caractères min., sans caractère spécial) <span class="req">*</span></label>
-        <div class="password-wrap">
-          <input type="password" id="motdepasse" autocomplete="new-password">
-          <button type="button" class="toggle-eye" onclick="togglePw('motdepasse', this)" aria-label="Afficher le mot de passe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
-        </div>
-        <p class="field-hint">Uniquement lettres et chiffres, 6 caractères minimum.</p>
         <p class="note-obligatoire"><span class="req">*</span> Champs obligatoires</p>
 
         <button class="btn mt-24" style="width:100%;" id="btnEnvoyer">Envoyer ma demande</button>
@@ -57,8 +51,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V65"></script>
-<script src="assets/auth.js?v=V65"></script>
+<script src="assets/firebase-config.js?v=V66"></script>
+<script src="assets/auth.js?v=V66"></script>
 <script>
 document.getElementById('btnEnvoyer').addEventListener('click', async () => {
   masquerAlerte('alerte');
@@ -68,18 +62,13 @@ document.getElementById('btnEnvoyer').addEventListener('click', async () => {
   const telephone = document.getElementById('telephone').value.trim();
   const raison = document.getElementById('raison').value.trim();
   const username = document.getElementById('username').value.trim();
-  const motdepasse = document.getElementById('motdepasse').value;
 
-  if(!nom || !prenom || !email || !telephone || !username || !motdepasse){
+  if(!nom || !prenom || !email || !telephone || !username){
     afficherAlerte('alerte', "Merci de remplir tous les champs.");
     return;
   }
   if(/[^a-zA-Z0-9]/.test(username)){
     afficherAlerte('alerte', "L'identifiant ne peut contenir que des lettres et des chiffres, sans caractère spécial.");
-    return;
-  }
-  if(motdepasse.length < 6 || /[^a-zA-Z0-9]/.test(motdepasse)){
-    afficherAlerte('alerte', "Le mot de passe doit contenir au moins 6 caractères, sans caractère spécial.");
     return;
   }
 
@@ -88,7 +77,7 @@ document.getElementById('btnEnvoyer').addEventListener('click', async () => {
 
   try{
     await db.collection('demandes_inscription').add({
-      nom, prenom, email, telephone, raison, username, motdepasse,
+      nom, prenom, email, telephone, raison, username,
       statut: 'en_attente',
       dateCreation: firebase.firestore.FieldValue.serverTimestamp()
     });
@@ -102,7 +91,7 @@ document.getElementById('btnEnvoyer').addEventListener('click', async () => {
   }
 });
 </script>
-<script src="assets/effets.js?v=V65" defer></script>
-<script src="assets/compteur.js?v=V65" defer></script>
+<script src="assets/effets.js?v=V66" defer></script>
+<script src="assets/compteur.js?v=V66" defer></script>
 </body>
 </html>

@@ -162,7 +162,8 @@ function valeurExport(v){
 async function lireToutesLesDonnees(collections){
   const res = {};
   for(const c of collections){
-    try{ const s = await db.collection(c).get(); res[c] = s.docs.map(d => ({ _id: d.id, ...d.data() })); }
+    /* V66 : jamais de mot de passe dans une sauvegarde ou un export. */
+    try{ const s = await db.collection(c).get(); res[c] = s.docs.map(d => { const o = { _id: d.id, ...d.data() }; delete o.motdepasse; return o; }); }
     catch(e){ res[c] = { erreur: e.code || e.message }; }
   }
   return res;

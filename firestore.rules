@@ -1,7 +1,7 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V65
+// Version du site : celinelaruelle V66
 // ===================================================================
 rules_version = '2';
 
@@ -170,7 +170,7 @@ service cloud.firestore {
     // ---- demandes_inscription : formulaire public ----
     match /demandes_inscription/{id} {
       // V34 : formulaire public limité (champs connus, tailles maximales) contre le spam
-      allow create: if request.resource.data.keys().hasOnly(['nom','prenom','email','telephone','raison','username','motdepasse','statut','dateCreation'])
+      allow create: if request.resource.data.keys().hasOnly(['nom','prenom','email','telephone','raison','username','statut','dateCreation'])
         && request.resource.data.statut == 'en_attente'
         && request.resource.data.dateCreation == request.time
         && request.resource.data.nom is string && request.resource.data.nom.size() >= 1 && request.resource.data.nom.size() <= 80
@@ -178,8 +178,7 @@ service cloud.firestore {
         && request.resource.data.email is string && request.resource.data.email.size() >= 3 && request.resource.data.email.size() <= 120
         && request.resource.data.get('telephone', '') is string && request.resource.data.get('telephone', '').size() <= 30
         && request.resource.data.get('raison', '') is string && request.resource.data.get('raison', '').size() <= 2000
-        && request.resource.data.get('username', '') is string && request.resource.data.get('username', '').size() <= 40
-        && request.resource.data.get('motdepasse', '') is string && request.resource.data.get('motdepasse', '').size() <= 64;
+        && request.resource.data.get('username', '') is string && request.resource.data.get('username', '').size() <= 40;
       allow read, update, delete: if estAdminOuSuper();
     }
 
