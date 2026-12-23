@@ -1292,6 +1292,7 @@ function activerOnglet(nom){
   if(nom === 'contenu'){ chargerContenuSite(); if(typeof chargerTemoignagesRecus === 'function') chargerTemoignagesRecus(); }
   if(nom === 'motsdepasse' && typeof chargerVault === 'function') chargerVault();
   if(nom === 'donnees' && typeof chargerDonnees === 'function') chargerDonnees();
+  if(nom === 'statistiques' && typeof chargerStats === 'function') chargerStats();
 }
 
 /* ---- Affichage GSM : chaque cellule reçoit le titre de sa colonne

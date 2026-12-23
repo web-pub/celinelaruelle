@@ -1,7 +1,7 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V58
+// Version du site : celinelaruelle V59
 // ===================================================================
 rules_version = '2';
 
@@ -27,6 +27,22 @@ service cloud.firestore {
     function estSoiMeme(uid) {
       return estConnecte() && request.auth.uid == uid;
     }
+
+    // RÈGLE FIXE D'HÉLÈNE (V59) : compteur de pages sans cookie.
+    // Tout visiteur peut seulement ajouter +1 ; seul le super admin lit.
+    match /stats_vues/{id} {
+      allow read, delete: if estSuperAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['n', 'jour', 'cle'])
+                    && request.resource.data.n == 1
+                    && request.resource.data.jour is string
+                    && request.resource.data.jour.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+                    && request.resource.data.cle is string
+                    && request.resource.data.cle.matches('^[ps]-[a-z0-9-]{1,90}$')
+                    && id == request.resource.data.jour + '__' + request.resource.data.cle;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+                    && request.resource.data.n == resource.data.n + 1;
+    }
+
 
     // ---- users : fiche technique (rôle, dernière connexion) ----
     match /users/{uid} {

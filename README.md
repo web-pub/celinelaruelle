@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V58**
+Version : **celinelaruelle V59**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -439,6 +439,14 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 ## V57 — Liens dans les articles
 
 - Dans le texte d'un article, `[texte](https://adresse)` s'affiche comme un lien sur « texte ». Seules les adresses https sont acceptées ; le texte passe par esc().
+
+## V59 — Compteur de pages sans cookie et onglet Statistiques
+
+- Chaque page publique ajoute +1 au compteur du jour (collection `stats_vues`, documents `AAAA-MM-JJ__cle`, champs `n`, `jour`, `cle`). À l'arrivée, +1 aussi pour la provenance (Google, autre moteur, Facebook, Instagram, autre site, accès direct).
+- Aucun cookie, aucun stockage sur l'appareil, ni IP ni identifiant : pas de bandeau de consentement. Code : `assets/compteur.js` (appel REST Firestore).
+- Pages non comptées : admin, membre, super, login. Pas de comptage en local.
+- Règles : un visiteur peut seulement ajouter +1 ; lecture réservée au super admin.
+- Lecture : super admin > onglet Statistiques (7, 30 ou 90 jours). Rapport mensuel le 5 du mois.
 
 ## V58 — Page CEB et CE1D 2027
 
