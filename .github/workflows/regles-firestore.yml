@@ -18,6 +18,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Démarrer l'émulateur Firestore
         run: |
+          cp ../../firestore.rules firestore.rules
           nohup npx firebase emulators:start --only firestore --project demo-celine > emu.log 2>&1 &
           for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8080 && exit 0; sleep 2; done
           echo "::error::Émulateur non démarré : $(tail -c 1500 emu.log | tr '\n' ' ')"; exit 1
