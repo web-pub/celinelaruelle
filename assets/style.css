@@ -1079,3 +1079,9 @@ a.tab-btn { text-decoration: none; }
 }
 @media(min-width:761px) and (max-width:1180px){ .nav-links{gap:12px;} .nav-links a{font-size:.84rem; letter-spacing:0;} .brand{font-size:1.2rem;} }
 .ceb-sommaire{position:static;}
+/* V59 : tableaux dans les articles */
+.article-tableau{overflow-x:auto; margin:14px 0 18px;}
+.article-tableau table{border-collapse:collapse; min-width:60%; font-size:.95rem; background:#fff;}
+.article-tableau th, .article-tableau td{border:1px solid var(--cream-shade); padding:7px 12px; text-align:left;}
+.article-tableau th{background:var(--cream-light); font-weight:500;}
+.article-tableau td.nb{text-align:right; font-variant-numeric:tabular-nums;}

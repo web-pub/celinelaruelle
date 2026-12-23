@@ -62,10 +62,21 @@ function texteAvecLiens(t){
    - Le reste reste en paragraphes. Tout le texte passe par esc() (anti-XSS). */
 function estIntertitre(l){
   l = l.trim();
+  /* V59 : une formule (« P = 2 × 20 ») n'est jamais un intertitre. */
+  if (/[=×÷|]/.test(l)) return false;
   return l.length >= 3 && l.length <= 80 && !/[.!?…:;,»"]$/.test(l) && !/^(\d+[.)]|[-•–])\s/.test(l) && /^[A-ZÀ-ÖØ-Þ«"]/.test(l);
 }
 function blocEnHtml(lignes){
   if (!lignes.length) return '';
+  /* V59 : tableau écrit avec des barres « | Jour | Pommes | » ; la ligne « |---| » sépare l'en-tête. */
+  if (lignes.length >= 2 && lignes.every(l => /^\|.*\|$/.test(l))) {
+    const cases = l => l.slice(1, -1).split('|').map(c => c.trim());
+    const corps = lignes.filter(l => !/^\|[\s:|-]+\|$/.test(l));
+    const entete = cases(corps[0]);
+    const nb = v => /^[\d\s.,]+(\s?[a-zA-Z°%²³]+)?$/.test(v) ? ' class="nb"' : '';
+    return '<div class="article-tableau"><table><thead><tr>' + entete.map(c => '<th>' + texteAvecLiens(c) + '</th>').join('') + '</tr></thead><tbody>' +
+      corps.slice(1).map(l => '<tr>' + cases(l).map(c => '<td' + nb(c) + '>' + texteAvecLiens(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  }
   if (lignes.every(l => /^\s*\d+[.)]\s+/.test(l))) return '<ol>' + lignes.map(l => '<li>' + texteAvecLiens(l.replace(/^\s*\d+[.)]\s+/, '')) + '</li>').join('') + '</ol>';
   if (lignes.every(l => /^\s*[-•–]\s+/.test(l))) return '<ul>' + lignes.map(l => '<li>' + texteAvecLiens(l.replace(/^\s*[-•–]\s+/, '')) + '</li>').join('') + '</ul>';
   return '<p>' + lignes.map(texteAvecLiens).join('<br>') + '</p>';

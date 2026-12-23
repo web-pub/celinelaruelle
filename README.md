@@ -455,3 +455,8 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - PDF générés par `outils/pdf_ceb.py` (polices du site converties en TTF) : `planning-ceb-2027.pdf`, `planning-ce1d-2027.pdf` (page élève + page parents), 4 fiches méthode (`fiche-consignes`, `fiche-conversions`, `fiche-graphiques`, `fiche-carte-mentale`).
 - Accueil : bandeau CEB/CE1D visible automatiquement du 1er mai au 25 juin 2027.
 - Articles de thème « ceb » : le lien de service pointe vers la nouvelle page.
+
+## V59 — Tableaux et formules dans les articles
+
+- Un bloc de lignes « | a | b | » devient un tableau (la ligne « |---| » sépare l'en-tête ; nombres alignés à droite). Tout passe par esc().
+- Une ligne qui contient =, ×, ÷ ou | n'est plus prise pour un intertitre (formules comme « P = 2 × 20 »).
