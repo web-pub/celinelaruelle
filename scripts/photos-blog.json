@@ -1,467 +1,712 @@
 {
- "licence": "Licence Unsplash : utilisation gratuite, y compris commerciale, sans autorisation (https://unsplash.com/license)",
- "photos": [
-  {
-   "article": 1,
-   "fichier": "assets/photo-mauvais-bulletin.jpg",
-   "unsplash": "EPppwcVTZEo",
-   "image": "photo-1454166155302-ef4863c27e70",
-   "page": "https://unsplash.com/photos/EPppwcVTZEo"
-  },
-  {
-   "article": 2,
-   "fichier": "assets/photo-methode-travail.jpg",
-   "unsplash": "Mw9KxYkqsnk",
-   "image": "photo-1544654803-b69140b285a1",
-   "page": "https://unsplash.com/photos/Mw9KxYkqsnk"
-  },
-  {
-   "article": 3,
-   "fichier": "assets/photo-organisation.jpg",
-   "unsplash": "FoKO4DpXamQ",
-   "image": "photo-1435527173128-983b87201f4d",
-   "page": "https://unsplash.com/photos/FoKO4DpXamQ"
-  },
-  {
-   "article": 4,
-   "fichier": "assets/photo-demotivation.jpg",
-   "unsplash": "Kr8Tc8Rugdk",
-   "image": "photo-1517917822086-6988b4ca9b31",
-   "page": "https://unsplash.com/photos/Kr8Tc8Rugdk"
-  },
-  {
-   "article": 5,
-   "fichier": "assets/photo-dyslexie.jpg",
-   "unsplash": "mmWqrsjZ4Lw",
-   "image": "photo-1491309055486-24ae511c15c7",
-   "page": "https://unsplash.com/photos/mmWqrsjZ4Lw"
-  },
-  {
-   "article": 6,
-   "fichier": "assets/photo-tdah.jpg",
-   "unsplash": "OEvLi8LM7cc",
-   "image": "photo-1712762056200-50d8f803ba10",
-   "page": "https://unsplash.com/photos/OEvLi8LM7cc"
-  },
-  {
-   "article": 7,
-   "fichier": "assets/photo-dyscalculie.jpg",
-   "unsplash": "h2aDKwigQeA",
-   "image": "photo-1611125832047-1d7ad1e8e48f",
-   "page": "https://unsplash.com/photos/h2aDKwigQeA"
-  },
-  {
-   "article": 8,
-   "fichier": "assets/photo-vacances-detente.jpg",
-   "unsplash": "6R1QdBuyG6g",
-   "image": "photo-1482474800037-6a26fa1c72ac",
-   "page": "https://unsplash.com/photos/6R1QdBuyG6g"
-  },
-  {
-   "article": 9,
-   "fichier": "assets/photo-amenagements.jpg",
-   "unsplash": "PDRFeeDniCk",
-   "image": "photo-1580582932707-520aed937b7b",
-   "page": "https://unsplash.com/photos/PDRFeeDniCk"
-  },
-  {
-   "article": 10,
-   "fichier": "assets/photo-confiance-ado.jpg",
-   "unsplash": "SWAHvtC8S2E",
-   "image": "photo-1712342109846-a8fcb1c883ba",
-   "page": "https://unsplash.com/photos/SWAHvtC8S2E"
-  },
-  {
-   "article": 11,
-   "fichier": "assets/photo-concentration-ado.jpg",
-   "unsplash": "m6uAFm148hA",
-   "image": "photo-1623599008581-79de6f90594e",
-   "page": "https://unsplash.com/photos/m6uAFm148hA"
-  },
-  {
-   "article": 12,
-   "fichier": "assets/photo-conflits-devoirs.jpg",
-   "unsplash": "E26TmOHAJfY",
-   "image": "photo-1698434156099-5fa64f7fddad",
-   "page": "https://unsplash.com/photos/E26TmOHAJfY"
-  },
-  {
-   "article": 13,
-   "fichier": "assets/photo-coaching-ou-cours.jpg",
-   "unsplash": "n9AaeihA9HI",
-   "image": "photo-1761322572550-967ea8c0bfd9",
-   "page": "https://unsplash.com/photos/n9AaeihA9HI"
-  },
-  {
-   "article": 14,
-   "fichier": "assets/photo-planning-avril.jpg",
-   "unsplash": "bwOAixLG0uc",
-   "image": "photo-1633526543814-9718c8922b7a",
-   "page": "https://unsplash.com/photos/bwOAixLG0uc"
-  },
-  {
-   "article": 15,
-   "fichier": "assets/photo-memorisation.jpg",
-   "unsplash": "qFpnvZ_j9HU",
-   "image": "photo-1568219557405-376e23e4f7cf",
-   "page": "https://unsplash.com/photos/qFpnvZ_j9HU"
-  },
-  {
-   "article": 16,
-   "fichier": "assets/photo-ce1d.jpg",
-   "unsplash": "cbEvoHbJnIE",
-   "image": "photo-1606326608690-4e0281b1e588",
-   "page": "https://unsplash.com/photos/cbEvoHbJnIE"
-  },
-  {
-   "article": 17,
-   "fichier": "assets/photo-printemps.jpg",
-   "unsplash": "5bXUxtRXi8w",
-   "image": "photo-1556066138-cfac27159329",
-   "page": "https://unsplash.com/photos/5bXUxtRXi8w"
-  },
-  {
-   "article": 18,
-   "fichier": "assets/photo-consignes.jpg",
-   "unsplash": "tdLECRb5r6E",
-   "image": "photo-1769794371008-954a71d95ce8",
-   "page": "https://unsplash.com/photos/tdLECRb5r6E"
-  },
-  {
-   "article": 19,
-   "fichier": "assets/photo-stress-ado.jpg",
-   "unsplash": "j3CjZYckM88",
-   "image": "photo-1533757879476-8f4a3cb1ae4b",
-   "page": "https://unsplash.com/photos/j3CjZYckM88"
-  },
-  {
-   "article": 20,
-   "fichier": "assets/photo-procrastination.jpg",
-   "unsplash": "L0xOtAnv94Y",
-   "image": "photo-1563861826100-9cb868fdbe1c",
-   "page": "https://unsplash.com/photos/L0xOtAnv94Y"
-  },
-  {
-   "article": 21,
-   "fichier": "assets/photo-examens-blancs.jpg",
-   "unsplash": "qDgTQOYk6B8",
-   "image": "photo-1606326608606-aa0b62935f2b",
-   "page": "https://unsplash.com/photos/qDgTQOYk6B8"
-  },
-  {
-   "article": 22,
-   "fichier": "assets/photo-dernieres-revisions.jpg",
-   "unsplash": "2JIvboGLeho",
-   "image": "photo-1524995997946-a1c2e315a42f",
-   "page": "https://unsplash.com/photos/2JIvboGLeho"
-  },
-  {
-   "article": 23,
-   "fichier": "assets/photo-soutien-parents.jpg",
-   "unsplash": "cmWUcVSJWOw",
-   "image": "photo-1531551622092-4bca6a0f3bf0",
-   "page": "https://unsplash.com/photos/cmWUcVSJWOw"
-  },
-  {
-   "article": 24,
-   "fichier": "assets/photo-rebondir-ado.jpg",
-   "unsplash": "7_kRuX1hSXM",
-   "image": "photo-1448387473223-5c37445527e7",
-   "page": "https://unsplash.com/photos/7_kRuX1hSXM"
-  },
-  {
-   "article": 25,
-   "fichier": "assets/photo-bilan-rentree.jpg",
-   "unsplash": "7_bz84zOU7g",
-   "image": "photo-1654931800100-2ecf6eee7c64",
-   "page": "https://unsplash.com/photos/7_bz84zOU7g"
-  },
-  {
-   "article": "lecon-connue-controle-rate",
-   "fichier": "assets/photo-lecon-connue-controle-rate.jpg",
-   "unsplash": "rD2dc_2S3i0",
-   "image": "photo-1518133835878-5a93cc3f89e5",
-   "page": "https://unsplash.com/photos/rD2dc_2S3i0"
-  },
-  {
-   "article": "relire-cours-memorisation",
-   "fichier": "assets/photo-relire-cours-memorisation.jpg",
-   "unsplash": "OEvLi8LM7cc",
-   "image": "photo-1712762056200-50d8f803ba10",
-   "page": "https://unsplash.com/photos/OEvLi8LM7cc"
-  },
-  {
-   "article": "difficultes-scolaires-mauvaise-volonte",
-   "fichier": "assets/photo-difficultes-scolaires-mauvaise-volonte.jpg",
-   "unsplash": "C7eQtdkINpc",
-   "image": "photo-1726726192148-af52008ff663",
-   "page": "https://unsplash.com/photos/C7eQtdkINpc"
-  },
-  {
-   "article": "cerveau-memorisation-cours",
-   "fichier": "assets/photo-cerveau-cartes.jpg",
-   "unsplash": "V5cG5K6PusM",
-   "image": "photo-1785780224428-7b690d3d58bd",
-   "page": "https://unsplash.com/photos/V5cG5K6PusM"
-  },
-  {
-   "article": "devoirs-disputes-famille",
-   "fichier": "assets/photo-devoirs-disputes-famille.jpg",
-   "unsplash": "O04ybN0h1C8",
-   "image": "photo-1654022963276-ef761eac346e",
-   "page": "https://unsplash.com/photos/O04ybN0h1C8"
-  },
-  {
-   "article": "commencer-etudier-sans-motivation",
-   "fichier": "assets/photo-commencer-etudier-sans-motivation.jpg",
-   "unsplash": "KDe8YMUbqk8",
-   "image": "photo-1783099779419-c7c4705d9a97",
-   "page": "https://unsplash.com/photos/KDe8YMUbqk8"
-  },
-  {
-   "article": "mauvais-bulletin-confiance-enfant",
-   "fichier": "assets/photo-bulletin-crayon.jpg",
-   "unsplash": "oXV3bzR7jxI",
-   "image": "photo-1534644107580-3a4dbd494a95",
-   "page": "https://unsplash.com/photos/oXV3bzR7jxI"
-  },
-  {
-   "article": "surligneurs-methodes-etude",
-   "fichier": "assets/photo-surligneurs-methodes-etude.jpg",
-   "unsplash": "DL75KgoK1S8",
-   "image": "photo-1771868421764-a3de7fd9c4c1",
-   "page": "https://unsplash.com/photos/DL75KgoK1S8"
-  },
-  {
-   "article": "enfant-oublie-consignes",
-   "fichier": "assets/photo-enfant-oublie-consignes.jpg",
-   "unsplash": "yKnIbJV0RbY",
-   "image": "photo-1754548930574-6a995e5eb5a7",
-   "page": "https://unsplash.com/photos/yKnIbJV0RbY"
-  },
-  {
-   "article": "etudier-efficacement-gestion-temps",
-   "fichier": "assets/photo-etudier-efficacement-gestion-temps.jpg",
-   "unsplash": "vcPtHBqHnKk",
-   "image": "photo-1490724500206-cd5482e02b9e",
-   "page": "https://unsplash.com/photos/vcPtHBqHnKk"
-  },
-  {
-   "article": "phrases-decouragent-enfant",
-   "fichier": "assets/photo-phrases-decouragent-enfant.jpg",
-   "unsplash": "sWRPYgjpygQ",
-   "image": "photo-1694878981888-7a526050b455",
-   "page": "https://unsplash.com/photos/sWRPYgjpygQ"
-  },
-  {
-   "article": "pauses-cerveau-apprentissage",
-   "fichier": "assets/photo-pauses-cerveau-apprentissage.jpg",
-   "unsplash": "wQGeKtxf9iw",
-   "image": "photo-1618328380604-658db3641aa8",
-   "page": "https://unsplash.com/photos/wQGeKtxf9iw"
-  },
-  {
-   "article": "enfant-comprehension-lecture",
-   "fichier": "assets/photo-enfant-comprehension-lecture.jpg",
-   "unsplash": "FgEngMJ0ocY",
-   "image": "photo-1618933974351-e38629016464",
-   "page": "https://unsplash.com/photos/FgEngMJ0ocY"
-  },
-  {
-   "article": "preparer-expose-oral",
-   "fichier": "assets/photo-preparer-expose-oral.jpg",
-   "unsplash": "QrqeusbpFMM",
-   "image": "photo-1527261834078-9b37d35a4a32",
-   "page": "https://unsplash.com/photos/QrqeusbpFMM"
-  },
-  {
-   "article": "preparer-ceb-enfant",
-   "fichier": "assets/photo-preparer-ceb-enfant.jpg",
-   "unsplash": "Jz6ol2vASgw",
-   "image": "photo-1790861878557-ceac982b7c4b",
-   "page": "https://unsplash.com/photos/Jz6ol2vASgw"
-  },
-  {
-   "article": "apprendre-neerlandais-sans-traduire",
-   "fichier": "assets/photo-apprendre-neerlandais-sans-traduire.jpg",
-   "unsplash": "2K2SR19RLg8",
-   "image": "photo-1584003564911-a7a321c84e1c",
-   "page": "https://unsplash.com/photos/2K2SR19RLg8"
-  },
-  {
-   "article": "dyslexie-aider-enfant-etudier",
-   "fichier": "assets/photo-dyslexie-aider-enfant-etudier.jpg",
-   "unsplash": "BShMIbt__LM",
-   "image": "photo-1766338055584-5ffe426a7e57",
-   "page": "https://unsplash.com/photos/BShMIbt__LM"
-  },
-  {
-   "article": "resoudre-problemes-maths",
-   "fichier": "assets/photo-resoudre-problemes-maths.jpg",
-   "unsplash": "yqcWOAHH1Rs",
-   "image": "photo-1676653323490-6bf1dcd695f4",
-   "page": "https://unsplash.com/photos/yqcWOAHH1Rs"
-  },
-  {
-   "article": "intelligence-artificielle-devoirs",
-   "fichier": "assets/photo-intelligence-artificielle-devoirs.jpg",
-   "unsplash": "RSCirJ70NDM",
-   "image": "photo-1541807084-5c52b6b3adef",
-   "page": "https://unsplash.com/photos/RSCirJ70NDM"
-  },
-  {
-   "article": "reussir-redaction-idees",
-   "fichier": "assets/photo-reussir-redaction-idees.jpg",
-   "unsplash": "xG8IQMqMITM",
-   "image": "photo-1471107340929-a87cd0f5b5f3",
-   "page": "https://unsplash.com/photos/xG8IQMqMITM"
-  },
-  {
-   "article": "mon-enfant-tdah-etudier",
-   "fichier": "assets/photo-mon-enfant-tdah-etudier.jpg",
-   "unsplash": "vZawEq0Eexo",
-   "image": "photo-1513544705284-99373737fab6",
-   "page": "https://unsplash.com/photos/vZawEq0Eexo"
-  },
-  {
-   "article": "planning-revision-avant-examens",
-   "fichier": "assets/photo-planning-revision-avant-examens.jpg",
-   "unsplash": "ebvCsRypmxM",
-   "image": "photo-1529651737248-dad5e287768e",
-   "page": "https://unsplash.com/photos/ebvCsRypmxM"
-  },
-  {
-   "article": "etudier-pendant-vacances-scolaires",
-   "fichier": "assets/photo-etudier-pendant-vacances-scolaires.jpg",
-   "unsplash": "Q4lrdUSEJb8",
-   "image": "photo-1611994138603-64e4e8a62451",
-   "page": "https://unsplash.com/photos/Q4lrdUSEJb8"
-  },
-  {
-   "article": "lire-carte-trouver-chemin",
-   "fichier": "assets/photo-lire-carte-trouver-chemin.jpg",
-   "unsplash": "tWqyWrqLntU",
-   "image": "photo-1570137493662-409569bb1c01",
-   "page": "https://unsplash.com/photos/tWqyWrqLntU"
-  },
-  {
-   "article": "aider-ado-stress-examens",
-   "fichier": "assets/photo-aider-ado-stress-examens.jpg",
-   "unsplash": "HsMVmGngmWM",
-   "image": "photo-1769002240965-7cc4b129d81a",
-   "page": "https://unsplash.com/photos/HsMVmGngmWM"
-  },
-  {
-   "article": "lire-graphiques-tableaux-ceb",
-   "fichier": "assets/photo-lire-graphiques-tableaux-ceb.jpg",
-   "unsplash": "6EnTPvPPL6I",
-   "image": "photo-1543286386-713bdd548da4",
-   "page": "https://unsplash.com/photos/6EnTPvPPL6I"
-  },
-  {
-   "article": "preparer-entree-enseignement-secondaire",
-   "fichier": "assets/photo-entree-secondaire-casiers.jpg",
-   "unsplash": "VLaKsTkmVhk",
-   "image": "photo-1504275107627-0c2ba7a43dba",
-   "page": "https://unsplash.com/photos/VLaKsTkmVhk"
-  },
-  {
-   "article": "aires-perimetres-volumes-maths",
-   "fichier": "assets/photo-aires-perimetres-volumes-maths.jpg",
-   "unsplash": "du-ha_RgsN4",
-   "image": "photo-1789369136673-1d585b2cfa62",
-   "page": "https://unsplash.com/photos/rapporteur-et-regle-sur-papier-du-ha_RgsN4"
-  },
-  {
-   "article": "rattraper-cours-incomplets-examens",
-   "fichier": "assets/photo-rattraper-cours-incomplets-examens.jpg",
-   "unsplash": "05HLFQu8bFw",
-   "image": "photo-1544396821-4dd40b938ad3",
-   "page": "https://unsplash.com/photos/05HLFQu8bFw"
-  },
-  {
-   "article": "analyser-experience-scientifique-ecole",
-   "fichier": "assets/photo-analyser-experience-scientifique-ecole.jpg",
-   "unsplash": "Zg0m32COaZU",
-   "image": "photo-1649058799638-e841b3ad7ae1",
-   "page": "https://unsplash.com/photos/Zg0m32COaZU"
-  },
-  {
-   "article": "recompenser-bonnes-notes-enfant",
-   "fichier": "assets/photo-recompenser-bonnes-notes-enfant.jpg",
-   "unsplash": "1_uZC1xLJww",
-   "image": "photo-1668463876833-339717e58c4c",
-   "page": "https://unsplash.com/photos/1_uZC1xLJww"
-  },
-  {
-   "article": "gerer-temps-pendant-examens",
-   "fichier": "assets/photo-gerer-temps-pendant-examens.jpg",
-   "unsplash": "w2JtIQQXoRU",
-   "image": "photo-1541480601022-2308c0f02487",
-   "page": "https://unsplash.com/photos/w2JtIQQXoRU"
-  },
-  {
-   "article": "organiser-famille-pendant-examens",
-   "fichier": "assets/photo-organiser-famille-pendant-examens.jpg",
-   "unsplash": "Q_Moi2xjieU",
-   "image": "photo-1547573854-74d2a71d0826",
-   "page": "https://unsplash.com/photos/Q_Moi2xjieU"
-  },
-  {
-   "article": "proportionnalite-exercices-corriges-ceb",
-   "fichier": "assets/photo-proportionnalite-exercices-corriges-ceb.jpg",
-   "unsplash": "O-wRrxy-evo",
-   "image": "photo-1586808777178-8bf146c39bc7",
-   "page": "https://unsplash.com/photos/O-wRrxy-evo"
-  },
-  {
-   "article": "besoin-accompagnement-scolaire-enfant",
-   "fichier": "assets/photo-accompagnement-cahier.jpg",
-   "unsplash": "g3O5ZtRk2E4",
-   "image": "photo-1483546416237-76fd26bbcdd1",
-   "page": "https://unsplash.com/photos/g3O5ZtRk2E4"
-  },
-  {
-   "article": "justifier-reponses-pendant-examen",
-   "fichier": "assets/photo-justifier-reponses-pendant-examen.jpg",
-   "unsplash": "IZj7vckPGiw",
-   "image": "photo-1591195852468-03a01d1375d6",
-   "page": "https://unsplash.com/photos/IZj7vckPGiw"
-  },
-  {
-   "article": "eviter-comparaisons-freres-soeurs",
-   "fichier": "assets/photo-eviter-comparaisons-freres-soeurs.jpg",
-   "unsplash": "l3N9Q27zULw",
-   "image": "photo-1513542789411-b6a5d4f31634",
-   "page": "https://unsplash.com/photos/l3N9Q27zULw"
-  },
-  {
-   "article": "lire-horaires-calculer-durees-ceb",
-   "fichier": "assets/photo-lire-horaires-calculer-durees-ceb.jpg",
-   "unsplash": "f3nGngsnp3A",
-   "image": "photo-1616198814651-e71f960c3180",
-   "page": "https://unsplash.com/photos/f3nGngsnp3A"
-  },
-  {
-   "article": "analyser-bulletin-fin-annee",
-   "fichier": "assets/photo-bulletin-fin-annee-ecrit.jpg",
-   "unsplash": "GJao3ZTX9gU",
-   "image": "photo-1521791055366-0d553872125f",
-   "page": "https://unsplash.com/photos/GJao3ZTX9gU"
-  },
-  {
-   "article": "choisir-options-secondaire-confiance",
-   "fichier": "assets/photo-choisir-options-secondaire-confiance.jpg",
-   "unsplash": "XFNRyAje06Y",
-   "image": "photo-1787580113187-1a50ab0abac2",
-   "page": "https://unsplash.com/photos/XFNRyAje06Y"
-  },
-  {
-   "article": "tdah-secondaire",
-   "fichier": "assets/photo-tdah-planificateur.jpg",
-   "unsplash": "TkHbz4Yk348",
-   "image": "photo-1647675558742-4eca661f71ce",
-   "page": "https://unsplash.com/photos/TkHbz4Yk348"
-  }
- ]
+  "licence": "Licence Unsplash : utilisation gratuite, y compris commerciale, sans autorisation (https://unsplash.com/license)",
+  "photos": [
+    {
+      "article": 1,
+      "fichier": "assets/photo-mauvais-bulletin.jpg",
+      "unsplash": "EPppwcVTZEo",
+      "image": "photo-1454166155302-ef4863c27e70",
+      "page": "https://unsplash.com/photos/EPppwcVTZEo"
+    },
+    {
+      "article": 2,
+      "fichier": "assets/photo-methode-travail.jpg",
+      "unsplash": "Mw9KxYkqsnk",
+      "image": "photo-1544654803-b69140b285a1",
+      "page": "https://unsplash.com/photos/Mw9KxYkqsnk"
+    },
+    {
+      "article": 3,
+      "fichier": "assets/photo-organisation.jpg",
+      "unsplash": "FoKO4DpXamQ",
+      "image": "photo-1435527173128-983b87201f4d",
+      "page": "https://unsplash.com/photos/FoKO4DpXamQ"
+    },
+    {
+      "article": 4,
+      "fichier": "assets/photo-demotivation.jpg",
+      "unsplash": "Kr8Tc8Rugdk",
+      "image": "photo-1517917822086-6988b4ca9b31",
+      "page": "https://unsplash.com/photos/Kr8Tc8Rugdk"
+    },
+    {
+      "article": 5,
+      "fichier": "assets/photo-dyslexie.jpg",
+      "unsplash": "mmWqrsjZ4Lw",
+      "image": "photo-1491309055486-24ae511c15c7",
+      "page": "https://unsplash.com/photos/mmWqrsjZ4Lw"
+    },
+    {
+      "article": 6,
+      "fichier": "assets/photo-tdah.jpg",
+      "unsplash": "OEvLi8LM7cc",
+      "image": "photo-1712762056200-50d8f803ba10",
+      "page": "https://unsplash.com/photos/OEvLi8LM7cc"
+    },
+    {
+      "article": 7,
+      "fichier": "assets/photo-dyscalculie.jpg",
+      "unsplash": "h2aDKwigQeA",
+      "image": "photo-1611125832047-1d7ad1e8e48f",
+      "page": "https://unsplash.com/photos/h2aDKwigQeA"
+    },
+    {
+      "article": 8,
+      "fichier": "assets/photo-vacances-detente.jpg",
+      "unsplash": "6R1QdBuyG6g",
+      "image": "photo-1482474800037-6a26fa1c72ac",
+      "page": "https://unsplash.com/photos/6R1QdBuyG6g"
+    },
+    {
+      "article": 9,
+      "fichier": "assets/photo-amenagements.jpg",
+      "unsplash": "PDRFeeDniCk",
+      "image": "photo-1580582932707-520aed937b7b",
+      "page": "https://unsplash.com/photos/PDRFeeDniCk"
+    },
+    {
+      "article": 10,
+      "fichier": "assets/photo-confiance-ado.jpg",
+      "unsplash": "SWAHvtC8S2E",
+      "image": "photo-1712342109846-a8fcb1c883ba",
+      "page": "https://unsplash.com/photos/SWAHvtC8S2E"
+    },
+    {
+      "article": 11,
+      "fichier": "assets/photo-concentration-ado.jpg",
+      "unsplash": "m6uAFm148hA",
+      "image": "photo-1623599008581-79de6f90594e",
+      "page": "https://unsplash.com/photos/m6uAFm148hA"
+    },
+    {
+      "article": 12,
+      "fichier": "assets/photo-conflits-devoirs.jpg",
+      "unsplash": "E26TmOHAJfY",
+      "image": "photo-1698434156099-5fa64f7fddad",
+      "page": "https://unsplash.com/photos/E26TmOHAJfY"
+    },
+    {
+      "article": 13,
+      "fichier": "assets/photo-coaching-ou-cours.jpg",
+      "unsplash": "n9AaeihA9HI",
+      "image": "photo-1761322572550-967ea8c0bfd9",
+      "page": "https://unsplash.com/photos/n9AaeihA9HI"
+    },
+    {
+      "article": 14,
+      "fichier": "assets/photo-planning-avril.jpg",
+      "unsplash": "bwOAixLG0uc",
+      "image": "photo-1633526543814-9718c8922b7a",
+      "page": "https://unsplash.com/photos/bwOAixLG0uc"
+    },
+    {
+      "article": 15,
+      "fichier": "assets/photo-memorisation.jpg",
+      "unsplash": "qFpnvZ_j9HU",
+      "image": "photo-1568219557405-376e23e4f7cf",
+      "page": "https://unsplash.com/photos/qFpnvZ_j9HU"
+    },
+    {
+      "article": 16,
+      "fichier": "assets/photo-ce1d.jpg",
+      "unsplash": "cbEvoHbJnIE",
+      "image": "photo-1606326608690-4e0281b1e588",
+      "page": "https://unsplash.com/photos/cbEvoHbJnIE"
+    },
+    {
+      "article": 17,
+      "fichier": "assets/photo-printemps.jpg",
+      "unsplash": "5bXUxtRXi8w",
+      "image": "photo-1556066138-cfac27159329",
+      "page": "https://unsplash.com/photos/5bXUxtRXi8w"
+    },
+    {
+      "article": 18,
+      "fichier": "assets/photo-consignes.jpg",
+      "unsplash": "tdLECRb5r6E",
+      "image": "photo-1769794371008-954a71d95ce8",
+      "page": "https://unsplash.com/photos/tdLECRb5r6E"
+    },
+    {
+      "article": 19,
+      "fichier": "assets/photo-stress-ado.jpg",
+      "unsplash": "j3CjZYckM88",
+      "image": "photo-1533757879476-8f4a3cb1ae4b",
+      "page": "https://unsplash.com/photos/j3CjZYckM88"
+    },
+    {
+      "article": 20,
+      "fichier": "assets/photo-procrastination.jpg",
+      "unsplash": "L0xOtAnv94Y",
+      "image": "photo-1563861826100-9cb868fdbe1c",
+      "page": "https://unsplash.com/photos/L0xOtAnv94Y"
+    },
+    {
+      "article": 21,
+      "fichier": "assets/photo-examens-blancs.jpg",
+      "unsplash": "qDgTQOYk6B8",
+      "image": "photo-1606326608606-aa0b62935f2b",
+      "page": "https://unsplash.com/photos/qDgTQOYk6B8"
+    },
+    {
+      "article": 22,
+      "fichier": "assets/photo-dernieres-revisions.jpg",
+      "unsplash": "2JIvboGLeho",
+      "image": "photo-1524995997946-a1c2e315a42f",
+      "page": "https://unsplash.com/photos/2JIvboGLeho"
+    },
+    {
+      "article": 23,
+      "fichier": "assets/photo-soutien-parents.jpg",
+      "unsplash": "cmWUcVSJWOw",
+      "image": "photo-1531551622092-4bca6a0f3bf0",
+      "page": "https://unsplash.com/photos/cmWUcVSJWOw"
+    },
+    {
+      "article": 24,
+      "fichier": "assets/photo-rebondir-ado.jpg",
+      "unsplash": "7_kRuX1hSXM",
+      "image": "photo-1448387473223-5c37445527e7",
+      "page": "https://unsplash.com/photos/7_kRuX1hSXM"
+    },
+    {
+      "article": 25,
+      "fichier": "assets/photo-bilan-rentree.jpg",
+      "unsplash": "7_bz84zOU7g",
+      "image": "photo-1654931800100-2ecf6eee7c64",
+      "page": "https://unsplash.com/photos/7_bz84zOU7g"
+    },
+    {
+      "article": "lecon-connue-controle-rate",
+      "fichier": "assets/photo-lecon-connue-controle-rate.jpg",
+      "unsplash": "rD2dc_2S3i0",
+      "image": "photo-1518133835878-5a93cc3f89e5",
+      "page": "https://unsplash.com/photos/rD2dc_2S3i0"
+    },
+    {
+      "article": "relire-cours-memorisation",
+      "fichier": "assets/photo-relire-cours-memorisation.jpg",
+      "unsplash": "OEvLi8LM7cc",
+      "image": "photo-1712762056200-50d8f803ba10",
+      "page": "https://unsplash.com/photos/OEvLi8LM7cc"
+    },
+    {
+      "article": "difficultes-scolaires-mauvaise-volonte",
+      "fichier": "assets/photo-difficultes-scolaires-mauvaise-volonte.jpg",
+      "unsplash": "C7eQtdkINpc",
+      "image": "photo-1726726192148-af52008ff663",
+      "page": "https://unsplash.com/photos/C7eQtdkINpc"
+    },
+    {
+      "article": "cerveau-memorisation-cours",
+      "fichier": "assets/photo-cerveau-cartes.jpg",
+      "unsplash": "V5cG5K6PusM",
+      "image": "photo-1785780224428-7b690d3d58bd",
+      "page": "https://unsplash.com/photos/V5cG5K6PusM"
+    },
+    {
+      "article": "devoirs-disputes-famille",
+      "fichier": "assets/photo-devoirs-disputes-famille.jpg",
+      "unsplash": "O04ybN0h1C8",
+      "image": "photo-1654022963276-ef761eac346e",
+      "page": "https://unsplash.com/photos/O04ybN0h1C8"
+    },
+    {
+      "article": "commencer-etudier-sans-motivation",
+      "fichier": "assets/photo-commencer-etudier-sans-motivation.jpg",
+      "unsplash": "KDe8YMUbqk8",
+      "image": "photo-1783099779419-c7c4705d9a97",
+      "page": "https://unsplash.com/photos/KDe8YMUbqk8"
+    },
+    {
+      "article": "mauvais-bulletin-confiance-enfant",
+      "fichier": "assets/photo-bulletin-crayon.jpg",
+      "unsplash": "oXV3bzR7jxI",
+      "image": "photo-1534644107580-3a4dbd494a95",
+      "page": "https://unsplash.com/photos/oXV3bzR7jxI"
+    },
+    {
+      "article": "surligneurs-methodes-etude",
+      "fichier": "assets/photo-surligneurs-methodes-etude.jpg",
+      "unsplash": "DL75KgoK1S8",
+      "image": "photo-1771868421764-a3de7fd9c4c1",
+      "page": "https://unsplash.com/photos/DL75KgoK1S8"
+    },
+    {
+      "article": "enfant-oublie-consignes",
+      "fichier": "assets/photo-enfant-oublie-consignes.jpg",
+      "unsplash": "yKnIbJV0RbY",
+      "image": "photo-1754548930574-6a995e5eb5a7",
+      "page": "https://unsplash.com/photos/yKnIbJV0RbY"
+    },
+    {
+      "article": "etudier-efficacement-gestion-temps",
+      "fichier": "assets/photo-etudier-efficacement-gestion-temps.jpg",
+      "unsplash": "vcPtHBqHnKk",
+      "image": "photo-1490724500206-cd5482e02b9e",
+      "page": "https://unsplash.com/photos/vcPtHBqHnKk"
+    },
+    {
+      "article": "phrases-decouragent-enfant",
+      "fichier": "assets/photo-phrases-decouragent-enfant.jpg",
+      "unsplash": "sWRPYgjpygQ",
+      "image": "photo-1694878981888-7a526050b455",
+      "page": "https://unsplash.com/photos/sWRPYgjpygQ"
+    },
+    {
+      "article": "pauses-cerveau-apprentissage",
+      "fichier": "assets/photo-pauses-cerveau-apprentissage.jpg",
+      "unsplash": "wQGeKtxf9iw",
+      "image": "photo-1618328380604-658db3641aa8",
+      "page": "https://unsplash.com/photos/wQGeKtxf9iw"
+    },
+    {
+      "article": "enfant-comprehension-lecture",
+      "fichier": "assets/photo-enfant-comprehension-lecture.jpg",
+      "unsplash": "FgEngMJ0ocY",
+      "image": "photo-1618933974351-e38629016464",
+      "page": "https://unsplash.com/photos/FgEngMJ0ocY"
+    },
+    {
+      "article": "preparer-expose-oral",
+      "fichier": "assets/photo-preparer-expose-oral.jpg",
+      "unsplash": "QrqeusbpFMM",
+      "image": "photo-1527261834078-9b37d35a4a32",
+      "page": "https://unsplash.com/photos/QrqeusbpFMM"
+    },
+    {
+      "article": "preparer-ceb-enfant",
+      "fichier": "assets/photo-preparer-ceb-enfant.jpg",
+      "unsplash": "Jz6ol2vASgw",
+      "image": "photo-1790861878557-ceac982b7c4b",
+      "page": "https://unsplash.com/photos/Jz6ol2vASgw"
+    },
+    {
+      "article": "apprendre-neerlandais-sans-traduire",
+      "fichier": "assets/photo-apprendre-neerlandais-sans-traduire.jpg",
+      "unsplash": "2K2SR19RLg8",
+      "image": "photo-1584003564911-a7a321c84e1c",
+      "page": "https://unsplash.com/photos/2K2SR19RLg8"
+    },
+    {
+      "article": "dyslexie-aider-enfant-etudier",
+      "fichier": "assets/photo-dyslexie-aider-enfant-etudier.jpg",
+      "unsplash": "BShMIbt__LM",
+      "image": "photo-1766338055584-5ffe426a7e57",
+      "page": "https://unsplash.com/photos/BShMIbt__LM"
+    },
+    {
+      "article": "resoudre-problemes-maths",
+      "fichier": "assets/photo-resoudre-problemes-maths.jpg",
+      "unsplash": "yqcWOAHH1Rs",
+      "image": "photo-1676653323490-6bf1dcd695f4",
+      "page": "https://unsplash.com/photos/yqcWOAHH1Rs"
+    },
+    {
+      "article": "intelligence-artificielle-devoirs",
+      "fichier": "assets/photo-intelligence-artificielle-devoirs.jpg",
+      "unsplash": "RSCirJ70NDM",
+      "image": "photo-1541807084-5c52b6b3adef",
+      "page": "https://unsplash.com/photos/RSCirJ70NDM"
+    },
+    {
+      "article": "reussir-redaction-idees",
+      "fichier": "assets/photo-reussir-redaction-idees.jpg",
+      "unsplash": "xG8IQMqMITM",
+      "image": "photo-1471107340929-a87cd0f5b5f3",
+      "page": "https://unsplash.com/photos/xG8IQMqMITM"
+    },
+    {
+      "article": "mon-enfant-tdah-etudier",
+      "fichier": "assets/photo-mon-enfant-tdah-etudier.jpg",
+      "unsplash": "vZawEq0Eexo",
+      "image": "photo-1513544705284-99373737fab6",
+      "page": "https://unsplash.com/photos/vZawEq0Eexo"
+    },
+    {
+      "article": "planning-revision-avant-examens",
+      "fichier": "assets/photo-planning-revision-avant-examens.jpg",
+      "unsplash": "ebvCsRypmxM",
+      "image": "photo-1529651737248-dad5e287768e",
+      "page": "https://unsplash.com/photos/ebvCsRypmxM"
+    },
+    {
+      "article": "etudier-pendant-vacances-scolaires",
+      "fichier": "assets/photo-etudier-pendant-vacances-scolaires.jpg",
+      "unsplash": "Q4lrdUSEJb8",
+      "image": "photo-1611994138603-64e4e8a62451",
+      "page": "https://unsplash.com/photos/Q4lrdUSEJb8"
+    },
+    {
+      "article": "lire-carte-trouver-chemin",
+      "fichier": "assets/photo-lire-carte-trouver-chemin.jpg",
+      "unsplash": "tWqyWrqLntU",
+      "image": "photo-1570137493662-409569bb1c01",
+      "page": "https://unsplash.com/photos/tWqyWrqLntU"
+    },
+    {
+      "article": "aider-ado-stress-examens",
+      "fichier": "assets/photo-aider-ado-stress-examens.jpg",
+      "unsplash": "HsMVmGngmWM",
+      "image": "photo-1769002240965-7cc4b129d81a",
+      "page": "https://unsplash.com/photos/HsMVmGngmWM"
+    },
+    {
+      "article": "lire-graphiques-tableaux-ceb",
+      "fichier": "assets/photo-lire-graphiques-tableaux-ceb.jpg",
+      "unsplash": "6EnTPvPPL6I",
+      "image": "photo-1543286386-713bdd548da4",
+      "page": "https://unsplash.com/photos/6EnTPvPPL6I"
+    },
+    {
+      "article": "preparer-entree-enseignement-secondaire",
+      "fichier": "assets/photo-entree-secondaire-casiers.jpg",
+      "unsplash": "VLaKsTkmVhk",
+      "image": "photo-1504275107627-0c2ba7a43dba",
+      "page": "https://unsplash.com/photos/VLaKsTkmVhk"
+    },
+    {
+      "article": "aires-perimetres-volumes-maths",
+      "fichier": "assets/photo-aires-perimetres-volumes-maths.jpg",
+      "unsplash": "du-ha_RgsN4",
+      "image": "photo-1789369136673-1d585b2cfa62",
+      "page": "https://unsplash.com/photos/rapporteur-et-regle-sur-papier-du-ha_RgsN4"
+    },
+    {
+      "article": "rattraper-cours-incomplets-examens",
+      "fichier": "assets/photo-rattraper-cours-incomplets-examens.jpg",
+      "unsplash": "05HLFQu8bFw",
+      "image": "photo-1544396821-4dd40b938ad3",
+      "page": "https://unsplash.com/photos/05HLFQu8bFw"
+    },
+    {
+      "article": "analyser-experience-scientifique-ecole",
+      "fichier": "assets/photo-analyser-experience-scientifique-ecole.jpg",
+      "unsplash": "Zg0m32COaZU",
+      "image": "photo-1649058799638-e841b3ad7ae1",
+      "page": "https://unsplash.com/photos/Zg0m32COaZU"
+    },
+    {
+      "article": "recompenser-bonnes-notes-enfant",
+      "fichier": "assets/photo-recompenser-bonnes-notes-enfant.jpg",
+      "unsplash": "1_uZC1xLJww",
+      "image": "photo-1668463876833-339717e58c4c",
+      "page": "https://unsplash.com/photos/1_uZC1xLJww"
+    },
+    {
+      "article": "gerer-temps-pendant-examens",
+      "fichier": "assets/photo-gerer-temps-pendant-examens.jpg",
+      "unsplash": "w2JtIQQXoRU",
+      "image": "photo-1541480601022-2308c0f02487",
+      "page": "https://unsplash.com/photos/w2JtIQQXoRU"
+    },
+    {
+      "article": "organiser-famille-pendant-examens",
+      "fichier": "assets/photo-organiser-famille-pendant-examens.jpg",
+      "unsplash": "Q_Moi2xjieU",
+      "image": "photo-1547573854-74d2a71d0826",
+      "page": "https://unsplash.com/photos/Q_Moi2xjieU"
+    },
+    {
+      "article": "proportionnalite-exercices-corriges-ceb",
+      "fichier": "assets/photo-proportionnalite-exercices-corriges-ceb.jpg",
+      "unsplash": "O-wRrxy-evo",
+      "image": "photo-1586808777178-8bf146c39bc7",
+      "page": "https://unsplash.com/photos/O-wRrxy-evo"
+    },
+    {
+      "article": "besoin-accompagnement-scolaire-enfant",
+      "fichier": "assets/photo-accompagnement-cahier.jpg",
+      "unsplash": "g3O5ZtRk2E4",
+      "image": "photo-1483546416237-76fd26bbcdd1",
+      "page": "https://unsplash.com/photos/g3O5ZtRk2E4"
+    },
+    {
+      "article": "justifier-reponses-pendant-examen",
+      "fichier": "assets/photo-justifier-reponses-pendant-examen.jpg",
+      "unsplash": "IZj7vckPGiw",
+      "image": "photo-1591195852468-03a01d1375d6",
+      "page": "https://unsplash.com/photos/IZj7vckPGiw"
+    },
+    {
+      "article": "eviter-comparaisons-freres-soeurs",
+      "fichier": "assets/photo-eviter-comparaisons-freres-soeurs.jpg",
+      "unsplash": "l3N9Q27zULw",
+      "image": "photo-1513542789411-b6a5d4f31634",
+      "page": "https://unsplash.com/photos/l3N9Q27zULw"
+    },
+    {
+      "article": "lire-horaires-calculer-durees-ceb",
+      "fichier": "assets/photo-lire-horaires-calculer-durees-ceb.jpg",
+      "unsplash": "f3nGngsnp3A",
+      "image": "photo-1616198814651-e71f960c3180",
+      "page": "https://unsplash.com/photos/f3nGngsnp3A"
+    },
+    {
+      "article": "analyser-bulletin-fin-annee",
+      "fichier": "assets/photo-bulletin-fin-annee-ecrit.jpg",
+      "unsplash": "GJao3ZTX9gU",
+      "image": "photo-1521791055366-0d553872125f",
+      "page": "https://unsplash.com/photos/GJao3ZTX9gU"
+    },
+    {
+      "article": "choisir-options-secondaire-confiance",
+      "fichier": "assets/photo-choisir-options-secondaire-confiance.jpg",
+      "unsplash": "XFNRyAje06Y",
+      "image": "photo-1787580113187-1a50ab0abac2",
+      "page": "https://unsplash.com/photos/XFNRyAje06Y"
+    },
+    {
+      "article": "tdah-secondaire",
+      "fichier": "assets/photo-tdah-planificateur.jpg",
+      "unsplash": "TkHbz4Yk348",
+      "image": "photo-1647675558742-4eca661f71ce",
+      "page": "https://unsplash.com/photos/TkHbz4Yk348"
+    },
+    {
+      "article": "prendre-notes-en-classe",
+      "fichier": "assets/photo-prendre-notes-en-classe.jpg",
+      "unsplash": "5bYxXawHOQg",
+      "image": "photo-1517842645767-c639042777db",
+      "page": "https://unsplash.com/photos/5bYxXawHOQg"
+    },
+    {
+      "article": "calculer-prix-rendre-monnaie",
+      "fichier": "assets/photo-calculer-prix-rendre-monnaie.jpg",
+      "unsplash": "Ym2mFGr4GWI",
+      "image": "photo-1550133881-13e70aa00bae",
+      "page": "https://unsplash.com/photos/Ym2mFGr4GWI"
+    },
+    {
+      "article": "retenir-verbes-irreguliers-anglais",
+      "fichier": "assets/photo-retenir-verbes-irreguliers-anglais.jpg",
+      "unsplash": "3Hcz2zvPqBI",
+      "image": "photo-1769794370964-78412732f1cd",
+      "page": "https://unsplash.com/photos/3Hcz2zvPqBI"
+    },
+    {
+      "article": "accorder-verbe-avec-sujet",
+      "fichier": "assets/photo-accorder-verbe-avec-sujet.jpg",
+      "unsplash": "bXI_74lvZyI",
+      "image": "photo-1679648370654-2e5e1b4ebe2f",
+      "page": "https://unsplash.com/photos/bXI_74lvZyI"
+    },
+    {
+      "article": "reussir-travail-groupe-ecole",
+      "fichier": "assets/photo-reussir-travail-groupe-ecole.jpg",
+      "unsplash": "Y6jaujuMxvw",
+      "image": "photo-1653324101493-254c64719ba9",
+      "page": "https://unsplash.com/photos/Y6jaujuMxvw"
+    },
+    {
+      "article": "trier-cours-fin-annee",
+      "fichier": "assets/photo-trier-cours-fin-annee.jpg",
+      "unsplash": "nKM7Z36eGY4",
+      "image": "photo-1780394799229-ee29ad4b0900",
+      "page": "https://unsplash.com/photos/nKM7Z36eGY4"
+    },
+    {
+      "article": "creer-carnet-vacances-enfant",
+      "fichier": "assets/photo-creer-carnet-vacances-enfant.jpg",
+      "unsplash": "qyAka7W5uMY",
+      "image": "photo-1488646953014-85cb44e25828",
+      "page": "https://unsplash.com/photos/qyAka7W5uMY"
+    },
+    {
+      "article": "progresser-anglais-pendant-vacances",
+      "fichier": "assets/photo-progresser-anglais-pendant-vacances.jpg",
+      "unsplash": "v0HbU2CNJFs",
+      "image": "photo-1501808503570-36559610f95e",
+      "page": "https://unsplash.com/photos/v0HbU2CNJFs"
+    },
+    {
+      "article": "comprendre-fete-nationale-belge",
+      "fichier": "assets/photo-comprendre-fete-nationale-belge.jpg",
+      "unsplash": "L9gDaReLw2M",
+      "image": "photo-1778834073611-3089df99de7c",
+      "page": "https://unsplash.com/photos/L9gDaReLw2M"
+    },
+    {
+      "article": "gerer-ecrans-vacances-famille",
+      "fichier": "assets/photo-gerer-ecrans-vacances-famille.jpg",
+      "unsplash": "2GgpYxBmXI0",
+      "image": "photo-1764428950627-50ee374e7a2c",
+      "page": "https://unsplash.com/photos/2GgpYxBmXI0"
+    },
+    {
+      "article": "resoudre-enigmes-logique-enfant",
+      "fichier": "assets/photo-resoudre-enigmes-logique-enfant.jpg",
+      "unsplash": "SqjhKY9877M",
+      "image": "photo-1612611741189-a9b9eb01d515",
+      "page": "https://unsplash.com/photos/SqjhKY9877M"
+    },
+    {
+      "article": "apaiser-inquietudes-rentree-scolaire",
+      "fichier": "assets/photo-apaiser-inquietudes-rentree-scolaire.jpg",
+      "unsplash": "GWzW-NVmSPY",
+      "image": "photo-1765516833058-c322c800fee1",
+      "page": "https://unsplash.com/photos/GWzW-NVmSPY"
+    },
+    {
+      "article": "utiliser-dictionnaire-trouver-mots",
+      "fichier": "assets/photo-utiliser-dictionnaire-trouver-mots.jpg",
+      "unsplash": "ywqa9IZB-dU",
+      "image": "photo-1451226428352-cf66bf8a0317",
+      "page": "https://unsplash.com/photos/ywqa9IZB-dU"
+    },
+    {
+      "article": "choisir-lire-livre-adolescent",
+      "fichier": "assets/photo-choisir-lire-livre-adolescent.jpg",
+      "unsplash": "RCQ3OFg1hQA",
+      "image": "photo-1781629784120-3c0cc98b233f",
+      "page": "https://unsplash.com/photos/RCQ3OFg1hQA"
+    },
+    {
+      "article": "construire-histoire-personnages-intrigue",
+      "fichier": "assets/photo-construire-histoire-personnages-intrigue.jpg",
+      "unsplash": "zwmkMkJ2Qi4",
+      "image": "photo-1554757387-fa0367573d09",
+      "page": "https://unsplash.com/photos/zwmkMkJ2Qi4"
+    },
+    {
+      "article": "retrouver-reperes-debut-annee",
+      "fichier": "assets/photo-retrouver-reperes-debut-annee.jpg",
+      "unsplash": "b28quyxFrI0",
+      "image": "photo-1718306155883-3f0bc8fbf881",
+      "page": "https://unsplash.com/photos/b28quyxFrI0"
+    },
+    {
+      "article": "utiliser-journal-classe-enfant",
+      "fichier": "assets/photo-utiliser-journal-classe-enfant.jpg",
+      "unsplash": "cdDDWLezAJ0",
+      "image": "photo-1632772998001-cc9bf6f7c852",
+      "page": "https://unsplash.com/photos/cdDDWLezAJ0"
+    },
+    {
+      "article": "comprendre-consignes-neerlandais-ecole",
+      "fichier": "assets/photo-comprendre-consignes-neerlandais-ecole.jpg",
+      "unsplash": "3ym6i13Y9LU",
+      "image": "photo-1501618669935-18b6ecb13d6d",
+      "page": "https://unsplash.com/photos/3ym6i13Y9LU"
+    },
+    {
+      "article": "poser-multiplication-verifier-resultat",
+      "fichier": "assets/photo-poser-multiplication-verifier-resultat.jpg",
+      "unsplash": "ViEBSoZH6M4",
+      "image": "photo-1518133910546-b6c2fb7d79e3",
+      "page": "https://unsplash.com/photos/ViEBSoZH6M4"
+    },
+    {
+      "article": "rechercher-informations-fiables-internet",
+      "fichier": "assets/photo-rechercher-informations-fiables-internet.jpg",
+      "unsplash": "j4uuKnN43_M",
+      "image": "photo-1484788984921-03950022c9ef",
+      "page": "https://unsplash.com/photos/j4uuKnN43_M"
+    },
+    {
+      "article": "distinguer-nom-verbe-adjectif",
+      "fichier": "assets/photo-distinguer-nom-verbe-adjectif.jpg",
+      "unsplash": "2LJ4rqK2qfU",
+      "image": "photo-1501349800519-48093d60bde0",
+      "page": "https://unsplash.com/photos/2LJ4rqK2qfU"
+    },
+    {
+      "article": "calculer-pourcentages-exercices-secondaire",
+      "fichier": "assets/photo-calculer-pourcentages-exercices-secondaire.jpg",
+      "unsplash": "Vs6ip7fsld8",
+      "image": "photo-1648201637025-1c77b9be3013",
+      "page": "https://unsplash.com/photos/Vs6ip7fsld8"
+    },
+    {
+      "article": "comprendre-masses-contenances-mesures",
+      "fichier": "assets/photo-comprendre-masses-contenances-mesures.jpg",
+      "unsplash": "XyGfxCVbjCA",
+      "image": "photo-1597820901084-1b9b8ab61f70",
+      "page": "https://unsplash.com/photos/XyGfxCVbjCA"
+    },
+    {
+      "article": "argumenter-debattre-respecter-opinions",
+      "fichier": "assets/photo-argumenter-debattre-respecter-opinions.jpg",
+      "unsplash": "RTFX0TQHXko",
+      "image": "photo-1763098844157-d0fffcc966a1",
+      "page": "https://unsplash.com/photos/RTFX0TQHXko"
+    },
+    {
+      "article": "rediger-invitation-message-clair",
+      "fichier": "assets/photo-rediger-invitation-message-clair.jpg",
+      "unsplash": "93EQAtScZ_A",
+      "image": "photo-1764385827792-0d3682a416de",
+      "page": "https://unsplash.com/photos/93EQAtScZ_A"
+    },
+    {
+      "article": "lire-comparer-cartes-historiques",
+      "fichier": "assets/photo-lire-comparer-cartes-historiques.jpg",
+      "unsplash": "RoDSZoVzBVs",
+      "image": "photo-1723306744533-bed5a4f696dc",
+      "page": "https://unsplash.com/photos/RoDSZoVzBVs"
+    },
+    {
+      "article": "comprendre-cycle-eau-enfant",
+      "fichier": "assets/photo-comprendre-cycle-eau-enfant.jpg",
+      "unsplash": "HCDugQDdtfc",
+      "image": "photo-1509635022432-0220ac12960b",
+      "page": "https://unsplash.com/photos/HCDugQDdtfc"
+    },
+    {
+      "article": "calculer-nombres-negatifs-secondaire",
+      "fichier": "assets/photo-calculer-nombres-negatifs-secondaire.jpg",
+      "unsplash": "JUQiQeStqbs",
+      "image": "photo-1760306520835-3d4f6cf985aa",
+      "page": "https://unsplash.com/photos/JUQiQeStqbs"
+    },
+    {
+      "article": "reconnaitre-construire-figures-symetriques",
+      "fichier": "assets/photo-reconnaitre-construire-figures-symetriques.jpg",
+      "unsplash": "HL503uGSwuY",
+      "image": "photo-1632862851787-d31685eee5c9",
+      "page": "https://unsplash.com/photos/HL503uGSwuY"
+    },
+    {
+      "article": "entrainer-audition-neerlandais-secondaire",
+      "fichier": "assets/photo-entrainer-audition-neerlandais-secondaire.jpg",
+      "unsplash": "njx3tDUFmOE",
+      "image": "photo-1621822187174-dad36d692865",
+      "page": "https://unsplash.com/photos/njx3tDUFmOE"
+    },
+    {
+      "article": "mesurer-angles-utiliser-rapporteur",
+      "fichier": "assets/photo-mesurer-angles-utiliser-rapporteur.jpg",
+      "unsplash": "I0mbixSWUh8",
+      "image": "photo-1777639629775-d4de6fe6a666",
+      "page": "https://unsplash.com/photos/I0mbixSWUh8"
+    },
+    {
+      "article": "relire-corriger-production-ecrite",
+      "fichier": "assets/photo-relire-corriger-production-ecrite.jpg",
+      "unsplash": "gCb97Kja9mY",
+      "image": "photo-1787676415143-9916ec8c6122",
+      "page": "https://unsplash.com/photos/gCb97Kja9mY"
+    },
+    {
+      "article": "lire-calendrier-calculer-dates",
+      "fichier": "assets/photo-lire-calendrier-calculer-dates.jpg",
+      "unsplash": "r1CDF8HXgJY",
+      "image": "photo-1649298173603-9c95aa950879",
+      "page": "https://unsplash.com/photos/r1CDF8HXgJY"
+    },
+    {
+      "article": "enfant-cache-mauvaises-notes",
+      "fichier": "assets/photo-enfant-cache-mauvaises-notes.jpg",
+      "unsplash": "6WjDgDb2RXI",
+      "image": "photo-1624362773837-5ead76d62e5e",
+      "page": "https://unsplash.com/photos/6WjDgDb2RXI"
+    },
+    {
+      "article": "choisir-objectifs-scolaires-nouvelle-annee",
+      "fichier": "assets/photo-choisir-objectifs-scolaires-nouvelle-annee.jpg",
+      "unsplash": "waNAJOI7Jz8",
+      "image": "photo-1543168256-4ae2229821f1",
+      "page": "https://unsplash.com/photos/waNAJOI7Jz8"
+    }
+  ]
 }
