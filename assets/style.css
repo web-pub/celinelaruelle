@@ -1134,7 +1134,7 @@ a.tab-btn { text-decoration: none; }
 .stock-outils input{width:72px; min-height:40px; font-size:16px; margin:0;}
 .stock-outils select{min-height:40px; font-size:16px; margin:0; max-width:100%;}
 
-/* V70 — Signature Hexelya (logo HL), comme sur le site des Cabots. Au-dessus de la barre de contact sur téléphone. */
+/* V71 — Signature Hexelya (logo HL), comme sur le site des Cabots. Au-dessus de la barre de contact sur téléphone. */
 .badge-hl-link{position:fixed;bottom:16px;right:16px;z-index:40;display:block}
 .badge-hl{width:64px;height:auto;opacity:.9;transition:opacity .2s ease,transform .2s ease;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2));display:block}
 @media (hover:hover) and (pointer:fine){.badge-hl-link:hover .badge-hl{opacity:1;transform:scale(1.06)}}
