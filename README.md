@@ -21,6 +21,10 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V73 — Bannière de fin d'année aux couleurs du site
+
+- Nouvelle image choisie par Hélène (tons crème et cuivre) : `fetes-2027-celine.webp` sur ordinateur (bannière de 940 px maximum), `fetes-2027-celine-mobile.webp` sur téléphone et dans la carte de connexion. Anciennes images retirées. Toujours retirée d'elle-même le 03/01/2027 à 23 h.
+
 ## V72 — Bannière de fin d'année
 
 - Bannière « Joyeux Noël et bonne année 2027 » (image fournie par Hélène) sur l'accueil, sous le menu, et en haut de la page de connexion des membres. Image entière sur ordinateur, partie texte sur téléphone et dans la carte de connexion (WebP). Retrait automatique le 03/01/2027 à 23 h, heure belge (assets/fetes-2027.js).

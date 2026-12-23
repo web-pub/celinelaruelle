@@ -149,7 +149,7 @@
   btnPrec.addEventListener('click', function () { if (position > 0) { position--; afficher(); } });
   btnSuiv.addEventListener('click', function () { if (position < maxOuvert) { position++; afficher(); } });
 
-  fetch('assets/defis-ceb-ce1d.json?v=V72').then(function (r) { return r.json(); }).then(function (d) {
+  fetch('assets/defis-ceb-ce1d.json?v=V73').then(function (r) { return r.json(); }).then(function (d) {
     donnees = d; calculer(); afficher();
   }).catch(function () {
     carte.textContent = 'Le défi n\'a pas pu être chargé. Rechargez la page dans un instant.';
