@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V53**
+Version : **celinelaruelle V54**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -421,3 +421,9 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Plus de note de rythme sur la page Blog. Rythme : dimanche 20 h 30 pour les parents (vous), mercredi 20 h 30 pour les jeunes (tu).
 - Sitemap du blog mis à jour le lundi et le jeudi.
 - 5 nouvelles photos Unsplash dans scripts/photos-blog.json.
+
+## V54 — Livre 3D fidèle au livre imprimé
+
+- Le dos du livre 3D montre la vraie 4e de couverture (photo redressée, papier blanchi) : `assets/livre-dos.webp`.
+- Tranche du livre dans le rose de la 4e de couverture (#F2D6E0), « Céline Laruelle » en italique foncé.
+- Le dos photo s'applique au livre « Et si ce n'était pas de la mauvaise volonté ? » (ou à toute couverture avec `data-dos="assets/xxx.webp"`). Les autres livres gardent le logo.

@@ -29,7 +29,12 @@
     var parent = img.parentNode;
     var boite = document.createElement('div');
     boite.className = 'livre3d';
-    boite.innerHTML = '<div class="l3"><div class="l3-couv"></div><div class="l3-dos">' + DOS_LOGO + '</div>' +
+    /* 4e de couverture : la vraie photo pour le livre de Céline, sinon le logo. */
+    var dos = img.dataset.dos || (/mauvaise volont/i.test(img.alt || '') ? 'assets/livre-dos.webp' : '');
+    var dosHtml = dos && /^assets\/[\w.-]+\.webp$/.test(dos)
+      ? '<img class="l3-dos-img" src="' + dos + '" alt="" width="720" height="960" loading="lazy" draggable="false">'
+      : DOS_LOGO;
+    boite.innerHTML = '<div class="l3"><div class="l3-couv"></div><div class="l3-dos' + (dos ? ' l3-dos-photo' : '') + '">' + dosHtml + '</div>' +
       '<div class="l3-tranche"><span>Céline Laruelle</span></div><div class="l3-pages"></div><div class="l3-haut"></div><div class="l3-bas"></div></div>';
     parent.insertBefore(boite, img);
     boite.querySelector('.l3-couv').appendChild(img);

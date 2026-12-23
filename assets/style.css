@@ -1000,3 +1000,9 @@ a.tab-btn { text-decoration: none; }
   .blog-item-titre{font-size:1.02rem; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
   .blog-item-resume{display:none;}
 }
+
+/* V54 : livre 3D fidèle au livre imprimé (4e de couverture photo, tranche rose) */
+.l3-dos.l3-dos-photo{background:#fff; border:none; display:block; overflow:hidden;}
+.l3-dos .l3-dos-img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;}
+.l3-tranche{background:linear-gradient(90deg, #E9C3D1 0%, #F2D6E0 45%, #F5DCE5 60%, #EBC9D5 100%); color:#3A3036;}
+.l3-tranche span{font-style:italic; font-weight:600; letter-spacing:.02em;}
