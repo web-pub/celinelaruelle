@@ -1089,3 +1089,26 @@ a.tab-btn { text-decoration: none; }
 /* V60 — Affichage sans « saut » : zones Firebase masquées (place gardée)
    jusqu'à la bonne version, 1,5 s au plus (assets/affichage-sans-saut.js). */
 .contenu-en-attente [data-sans-saut]:not(.contenu-pret) { visibility: hidden; }
+/* V61 : défi du jour (verdict, rappel), exercices corrigés, articles du blog sur la page CEB */
+.defi-verdict{display:block; font-size:1.05rem;}
+.defi-bonne{font-weight:500;}
+.defi-rappel{margin-top:12px; padding:12px 14px; border-left:4px solid var(--miel); background:var(--cream-light); border-radius:8px;}
+.defi-rappel strong{display:block; margin-bottom:4px;}
+.defi-rappel p{margin:0;}
+.exo-titre{margin:26px 0 12px;}
+.exo-grille{gap:18px;}
+.exo-corrige h3{font-size:1rem; line-height:1.4; margin:4px 0 10px;}
+.exo-niveau{font-size:.8rem; color:var(--accent); font-weight:600; margin:0;}
+.exo-choix{margin:0 0 10px 1.2em; padding:0;}
+.exo-choix li{margin:2px 0;}
+.exo-corrige summary{cursor:pointer; font-weight:600; color:var(--accent); min-height:44px; display:flex; align-items:center;}
+.exo-rappel{background:var(--cream-light); border-left:4px solid var(--miel); padding:8px 10px; border-radius:6px;}
+.exo-rappel strong{margin-right:6px;}
+.blog-ceb-liste{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:16px;}
+.blog-ceb-carte{display:flex; flex-direction:column; gap:10px; text-decoration:none; color:inherit; padding:14px;}
+.blog-ceb-carte img{width:100%; height:auto; aspect-ratio:21 / 11; object-fit:cover; border-radius:8px;}
+.blog-ceb-texte{display:flex; flex-direction:column; gap:6px;}
+.blog-ceb-resume{font-size:.9rem; color:var(--brown-mid, #5a4a42);}
+.blog-ceb-lire{color:var(--accent); font-weight:600; font-size:.9rem;}
+@media(max-width:820px){.blog-ceb-liste{grid-template-columns:1fr;} .blog-ceb-carte{flex-direction:row;} .blog-ceb-carte img{width:120px; flex:none;}}
+.lien-fort{color:var(--accent); font-weight:600;}

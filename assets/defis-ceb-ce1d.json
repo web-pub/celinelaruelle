@@ -1,69 +1,2427 @@
 {
- "version": "V58",
- "note": "Exercices originaux écrits pour le site, à faire relire par Céline. Aucun n'est copié des épreuves officielles.",
+ "version": "V61",
+ "note": "Exercices originaux écrits pour le site, à faire relire par Céline. Aucun n'est copié des épreuves officielles. Un défi par jour, le même pour tout le monde, du 21 mars au jour de l'épreuve.",
  "debut": "2027-03-21",
  "CEB": [
-  {"m": "Mathématiques", "q": "Combien valent les 3/4 de 60 ?", "c": ["15", "45", "80", "20"], "r": 1, "e": "On divise 60 en 4 parts égales : 60 : 4 = 15. On en prend 3 : 3 × 15 = 45."},
-  {"m": "Français", "q": "Dans la phrase « Le chat traverse rapidement la rue », quelle est la nature du mot « rapidement » ?", "c": ["Un adjectif", "Un verbe", "Un adverbe", "Un nom"], "r": 2, "e": "« Rapidement » précise comment le chat traverse. Il complète le verbe et ne s'accorde pas : c'est un adverbe."},
-  {"m": "Sciences", "q": "Quel gaz une plante verte libère-t-elle quand elle est éclairée ?", "c": ["Du dioxyde de carbone", "Du dioxygène", "De l'azote", "De l'hélium"], "r": 1, "e": "À la lumière, la plante verte fabrique sa matière avec l'eau et le dioxyde de carbone. Elle libère du dioxygène."},
-  {"m": "Histoire-géo", "q": "Sur une carte à l'échelle 1/100 000, deux villages sont séparés de 3 cm. Quelle est la distance réelle ?", "c": ["300 m", "3 km", "30 km", "100 km"], "r": 1, "e": "1 cm sur la carte vaut 100 000 cm, soit 1 km. Donc 3 cm valent 3 km."},
-  {"m": "Mathématiques", "q": "2,5 kg, c'est combien de grammes ?", "c": ["25 g", "250 g", "2 500 g", "25 000 g"], "r": 2, "e": "1 kg = 1 000 g. Donc 2,5 kg = 2,5 × 1 000 = 2 500 g."},
-  {"m": "Français", "q": "Quel mot complète correctement la phrase : « Les enfants ___ dans la cour. » ?", "c": ["joue", "joues", "jouent", "jouer"], "r": 2, "e": "Le sujet « les enfants » est au pluriel (ils). Au présent, le verbe jouer devient « jouent »."},
-  {"m": "Mathématiques", "q": "Un jardin rectangulaire mesure 8 m de long et 5 m de large. Quel est son périmètre ?", "c": ["13 m", "26 m", "40 m", "40 m²"], "r": 1, "e": "Le périmètre, c'est le tour : 8 + 5 + 8 + 5 = 26 m. 40 m² serait l'aire, c'est-à-dire la surface."},
-  {"m": "Sciences", "q": "Sous quel état se trouve l'eau pure à -5 °C ?", "c": ["Liquide", "Solide", "Gazeux", "Elle n'existe pas"], "r": 1, "e": "L'eau pure gèle à 0 °C. À -5 °C, elle est donc à l'état solide : c'est de la glace."},
-  {"m": "Histoire-géo", "q": "Quel fleuve traverse la ville de Huy ?", "c": ["L'Escaut", "La Meuse", "La Sambre", "L'Ourthe"], "r": 1, "e": "Huy est située au bord de la Meuse, entre Namur et Liège."},
-  {"m": "Français", "q": "Quel est le futur simple du verbe « aller » à la première personne du singulier ?", "c": ["J'allerai", "J'irai", "J'allais", "J'irais"], "r": 1, "e": "Le verbe aller est irrégulier. Au futur simple : j'irai, tu iras, il ira. « J'irais » est le conditionnel."},
-  {"m": "Mathématiques", "q": "Combien valent 25 % de 80 € ?", "c": ["8 €", "20 €", "25 €", "55 €"], "r": 1, "e": "25 %, c'est un quart. 80 : 4 = 20 €."},
-  {"m": "Sciences", "q": "Quel organe fait circuler le sang dans tout le corps ?", "c": ["Les poumons", "L'estomac", "Le cœur", "Le foie"], "r": 2, "e": "Le cœur est un muscle qui pompe le sang et l'envoie dans tout le corps par les vaisseaux sanguins."},
-  {"m": "Histoire-géo", "q": "Sur une rose des vents, quelle direction est opposée au nord-est ?", "c": ["Le sud-est", "Le nord-ouest", "Le sud-ouest", "L'ouest"], "r": 2, "e": "On inverse les deux parties : nord devient sud, est devient ouest. L'opposé du nord-est est donc le sud-ouest."},
-  {"m": "Français", "q": "Quel est le contraire du mot « généreux » ?", "c": ["Gentil", "Avare", "Riche", "Heureux"], "r": 1, "e": "Une personne généreuse donne volontiers. Une personne avare garde tout pour elle."},
-  {"m": "Mathématiques", "q": "Le film commence à 14 h 45 et dure 1 h 30. À quelle heure se termine-t-il ?", "c": ["15 h 75", "16 h 05", "16 h 15", "16 h 30"], "r": 2, "e": "14 h 45 + 1 h = 15 h 45. Puis 15 h 45 + 30 min = 16 h 15. Une heure compte 60 minutes, pas 100."},
-  {"m": "Français", "q": "Quel mot complète la phrase : « Ils ont oublié ___ cahiers à l'école. » ?", "c": ["leur", "leurs", "l'heure", "leurre"], "r": 1, "e": "Ici, « leurs » est un déterminant possessif devant un nom au pluriel (cahiers) : il prend un s."},
-  {"m": "Sciences", "q": "Lequel de ces matériaux laisse passer le courant électrique ?", "c": ["Le bois", "Le plastique", "Le cuivre", "Le verre"], "r": 2, "e": "Les métaux comme le cuivre sont de bons conducteurs. C'est pour cela qu'on en trouve dans les fils électriques."},
-  {"m": "Mathématiques", "q": "3 cahiers coûtent 4,50 €. Combien coûtent 5 cahiers ?", "c": ["6,50 €", "7,50 €", "9 €", "22,50 €"], "r": 1, "e": "Un cahier coûte 4,50 : 3 = 1,50 €. Cinq cahiers coûtent 5 × 1,50 = 7,50 €."},
-  {"m": "Histoire-géo", "q": "En quelle année la Belgique devient-elle indépendante ?", "c": ["1815", "1830", "1914", "1945"], "r": 1, "e": "La Belgique devient indépendante en 1830, après la révolution qui la sépare du royaume des Pays-Bas."},
-  {"m": "Français", "q": "Dans la phrase « Dans le jardin jouent les enfants », quel est le sujet du verbe ?", "c": ["Dans le jardin", "Le jardin", "Les enfants", "Jouent"], "r": 2, "e": "On cherche qui fait l'action : qui jouent ? Les enfants. Le sujet est placé après le verbe, c'est un sujet inversé."},
-  {"m": "Mathématiques", "q": "Quel est le plus grand nombre ?", "c": ["0,65", "0,7", "0,605", "0,09"], "r": 1, "e": "On compare les dixièmes : 0,7 a 7 dixièmes, les autres en ont 6 ou 0. Le nombre de chiffres après la virgule ne compte pas."},
-  {"m": "Sciences", "q": "Lequel de ces animaux est un mammifère ?", "c": ["Le requin", "Le pingouin", "La chauve-souris", "La tortue"], "r": 2, "e": "La chauve-souris a des poils et allaite ses petits : c'est un mammifère, même si elle vole."},
-  {"m": "Histoire-géo", "q": "L'année 1492 se situe dans quel siècle ?", "c": ["Le XIVe siècle", "Le XVe siècle", "Le XVIe siècle", "Le XIXe siècle"], "r": 1, "e": "Le XVe siècle va de 1401 à 1500. L'année 1492 en fait donc partie."},
-  {"m": "Français", "q": "Léo enfile son maillot et attrape sa serviette et ses lunettes de natation. Où va-t-il probablement ?", "c": ["À la bibliothèque", "À la piscine", "Au cinéma", "À l'école de musique"], "r": 1, "e": "Le texte ne le dit pas, mais les indices (maillot, serviette, lunettes de natation) permettent de déduire qu'il va nager."},
-  {"m": "Mathématiques", "q": "Arrondis 4 768 à la centaine près.", "c": ["4 700", "4 760", "4 800", "5 000"], "r": 2, "e": "On regarde le chiffre des dizaines : 6. Il est supérieur ou égal à 5, on arrondit donc à la centaine supérieure : 4 800."},
-  {"m": "Sciences", "q": "À quel moment de la journée l'ombre d'un piquet est-elle la plus courte ?", "c": ["Le matin", "Vers midi", "En fin d'après-midi", "Elle a toujours la même longueur"], "r": 1, "e": "Vers midi, le soleil est au plus haut dans le ciel. Les rayons arrivent plus droit et l'ombre est la plus courte."},
-  {"m": "Mathématiques", "q": "Un triangle a deux angles de 50° et de 60°. Combien mesure le troisième angle ?", "c": ["70°", "80°", "110°", "250°"], "r": 0, "e": "La somme des angles d'un triangle vaut 180°. 180 - 50 - 60 = 70°."},
-  {"m": "Histoire-géo", "q": "Combien de provinces compte la Belgique ?", "c": ["3", "9", "10", "11"], "r": 2, "e": "La Belgique compte 10 provinces : 5 en Flandre et 5 en Wallonie. Bruxelles n'est pas une province."},
-  {"m": "Français", "q": "Quel est le pluriel de « un cheval » ?", "c": ["des chevals", "des chevaux", "des chevauxs", "des chevales"], "r": 1, "e": "La plupart des noms en -al font leur pluriel en -aux : un cheval, des chevaux."},
-  {"m": "Mathématiques", "q": "Une bouteille contient 2 L d'eau. On en verse 750 mL. Combien reste-t-il ?", "c": ["1,25 L", "1,75 L", "748 mL", "2,75 L"], "r": 0, "e": "2 L = 2 000 mL. 2 000 - 750 = 1 250 mL, soit 1,25 L. Il faut d'abord exprimer les deux quantités dans la même unité."}
+  {
+   "m": "Mathématiques",
+   "q": "Combien valent les 3/4 de 60 ?",
+   "c": [
+    "15",
+    "45",
+    "80",
+    "20"
+   ],
+   "r": 1,
+   "e": "On divise 60 en 4 parts égales : 60 : 4 = 15. On en prend 3 : 3 × 15 = 45.",
+   "t": "Pour prendre une fraction d'un nombre, on divise par le dénominateur puis on multiplie par le numérateur."
+  },
+  {
+   "m": "Français",
+   "q": "Dans la phrase « Le chat traverse rapidement la rue », quelle est la nature du mot « rapidement » ?",
+   "c": [
+    "Un adverbe",
+    "Un verbe",
+    "Un adjectif",
+    "Un nom"
+   ],
+   "r": 0,
+   "e": "« Rapidement » précise comment le chat traverse. Il complète le verbe et ne s'accorde pas : c'est un adverbe.",
+   "t": "L'adverbe est invariable. Il précise un verbe, un adjectif ou un autre adverbe. Beaucoup d'adverbes se terminent par -ment."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quel gaz une plante verte libère-t-elle quand elle est éclairée ?",
+   "c": [
+    "Du dioxyde de carbone",
+    "De l'hélium",
+    "De l'azote",
+    "Du dioxygène"
+   ],
+   "r": 3,
+   "e": "À la lumière, la plante verte fabrique sa matière avec l'eau et le dioxyde de carbone. Elle libère du dioxygène.",
+   "t": "La photosynthèse : avec la lumière, la plante verte utilise l'eau et le dioxyde de carbone pour fabriquer sa matière, et elle rejette du dioxygène."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Sur une carte à l'échelle 1/100 000, deux villages sont séparés de 3 cm. Quelle est la distance réelle ?",
+   "c": [
+    "300 m",
+    "30 km",
+    "3 km",
+    "100 km"
+   ],
+   "r": 2,
+   "e": "1 cm sur la carte vaut 100 000 cm, soit 1 km. Donc 3 cm valent 3 km.",
+   "t": "Échelle 1/100 000 : 1 cm sur la carte = 100 000 cm dans la réalité = 1 km."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "2,5 kg, c'est combien de grammes ?",
+   "c": [
+    "25 g",
+    "2 500 g",
+    "250 g",
+    "25 000 g"
+   ],
+   "r": 1,
+   "e": "1 kg = 1 000 g. Donc 2,5 kg = 2,5 × 1 000 = 2 500 g.",
+   "t": "1 kg = 1 000 g. Pour passer des kilogrammes aux grammes, on multiplie par 1 000."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot complète correctement la phrase : « Les enfants ___ dans la cour. » ?",
+   "c": [
+    "jouent",
+    "joues",
+    "joue",
+    "jouer"
+   ],
+   "r": 0,
+   "e": "Le sujet « les enfants » est au pluriel (ils). Au présent, le verbe jouer devient « jouent ».",
+   "t": "Le verbe s'accorde avec son sujet. Au présent, avec « ils » ou « elles », les verbes en -er se terminent par -ent."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Un jardin rectangulaire mesure 8 m de long et 5 m de large. Quel est son périmètre ?",
+   "c": [
+    "13 m",
+    "40 m²",
+    "40 m",
+    "26 m"
+   ],
+   "r": 3,
+   "e": "Le périmètre, c'est le tour : 8 + 5 + 8 + 5 = 26 m. 40 m² serait l'aire, c'est-à-dire la surface.",
+   "t": "Périmètre = longueur du tour (en m). Aire = surface (en m²). Rectangle : P = 2 × (L + l) et A = L × l."
+  },
+  {
+   "m": "Sciences",
+   "q": "Sous quel état se trouve l'eau pure à -5 °C ?",
+   "c": [
+    "Liquide",
+    "Gazeux",
+    "Solide",
+    "Elle n'existe pas"
+   ],
+   "r": 2,
+   "e": "L'eau pure gèle à 0 °C. À -5 °C, elle est donc à l'état solide : c'est de la glace.",
+   "t": "L'eau pure gèle à 0 °C et bout à 100 °C. En dessous de 0 °C, elle est solide."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Quel fleuve traverse la ville de Huy ?",
+   "c": [
+    "L'Escaut",
+    "La Meuse",
+    "La Sambre",
+    "L'Ourthe"
+   ],
+   "r": 1,
+   "e": "Huy est située au bord de la Meuse, entre Namur et Liège.",
+   "t": "La Meuse traverse Namur, Huy et Liège. L'Escaut traverse Tournai et Anvers. La Sambre rejoint la Meuse à Namur."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le futur simple du verbe « aller » à la première personne du singulier ?",
+   "c": [
+    "J'irai",
+    "J'allerai",
+    "J'allais",
+    "J'irais"
+   ],
+   "r": 0,
+   "e": "Le verbe aller est irrégulier. Au futur simple : j'irai, tu iras, il ira. « J'irais » est le conditionnel.",
+   "t": "Futur simple de aller : j'irai, tu iras, il ira, nous irons, vous irez, ils iront. Le conditionnel se termine par -ais : j'irais."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien valent 25 % de 80 € ?",
+   "c": [
+    "8 €",
+    "55 €",
+    "25 €",
+    "20 €"
+   ],
+   "r": 3,
+   "e": "25 %, c'est un quart. 80 : 4 = 20 €.",
+   "t": "50 % = la moitié, 25 % = le quart, 10 % = le dixième."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quel organe fait circuler le sang dans tout le corps ?",
+   "c": [
+    "Les poumons",
+    "L'estomac",
+    "Le cœur",
+    "Le foie"
+   ],
+   "r": 2,
+   "e": "Le cœur est un muscle qui pompe le sang et l'envoie dans tout le corps par les vaisseaux sanguins.",
+   "t": "Le cœur pompe le sang. Les artères l'emmènent vers les organes, les veines le ramènent au cœur."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Sur une rose des vents, quelle direction est opposée au nord-est ?",
+   "c": [
+    "Le sud-est",
+    "Le sud-ouest",
+    "Le nord-ouest",
+    "L'ouest"
+   ],
+   "r": 1,
+   "e": "On inverse les deux parties : nord devient sud, est devient ouest. L'opposé du nord-est est donc le sud-ouest.",
+   "t": "Rose des vents : nord en haut, sud en bas, est à droite, ouest à gauche. Pour l'opposé, on inverse chaque partie."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le contraire du mot « généreux » ?",
+   "c": [
+    "Avare",
+    "Gentil",
+    "Riche",
+    "Heureux"
+   ],
+   "r": 0,
+   "e": "Une personne généreuse donne volontiers. Une personne avare garde tout pour elle.",
+   "t": "Un antonyme est un mot de sens contraire : généreux / avare, rapide / lent."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Le film commence à 14 h 45 et dure 1 h 30. À quelle heure se termine-t-il ?",
+   "c": [
+    "15 h 75",
+    "16 h 05",
+    "16 h 30",
+    "16 h 15"
+   ],
+   "r": 3,
+   "e": "14 h 45 + 1 h = 15 h 45. Puis 15 h 45 + 30 min = 16 h 15. Une heure compte 60 minutes, pas 100.",
+   "t": "1 heure = 60 minutes. On ajoute d'abord les heures, puis les minutes, et on convertit si on dépasse 60 minutes."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot complète la phrase : « Ils ont oublié ___ cahiers à l'école. » ?",
+   "c": [
+    "leur",
+    "l'heure",
+    "leurs",
+    "leurre"
+   ],
+   "r": 2,
+   "e": "Ici, « leurs » est un déterminant possessif devant un nom au pluriel (cahiers) : il prend un s.",
+   "t": "« Leur » devant un nom singulier, « leurs » devant un nom pluriel. Devant un verbe, « leur » est un pronom et ne prend jamais de s."
+  },
+  {
+   "m": "Sciences",
+   "q": "Lequel de ces matériaux laisse passer le courant électrique ?",
+   "c": [
+    "Le bois",
+    "Le cuivre",
+    "Le plastique",
+    "Le verre"
+   ],
+   "r": 1,
+   "e": "Les métaux comme le cuivre sont de bons conducteurs. C'est pour cela qu'on en trouve dans les fils électriques.",
+   "t": "Les métaux (cuivre, fer, aluminium) conduisent le courant. Le bois, le plastique et le verre sont des isolants."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "3 cahiers coûtent 4,50 €. Combien coûtent 5 cahiers ?",
+   "c": [
+    "7,50 €",
+    "6,50 €",
+    "9 €",
+    "22,50 €"
+   ],
+   "r": 0,
+   "e": "Un cahier coûte 4,50 : 3 = 1,50 €. Cinq cahiers coûtent 5 × 1,50 = 7,50 €.",
+   "t": "Passer par l'unité : on calcule le prix d'un objet, puis on multiplie par le nombre d'objets."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "En quelle année la Belgique devient-elle indépendante ?",
+   "c": [
+    "1815",
+    "1945",
+    "1914",
+    "1830"
+   ],
+   "r": 3,
+   "e": "La Belgique devient indépendante en 1830, après la révolution qui la sépare du royaume des Pays-Bas.",
+   "t": "Dates clés : 1830, indépendance de la Belgique. 1831, Léopold Ier devient le premier roi des Belges."
+  },
+  {
+   "m": "Français",
+   "q": "Dans la phrase « Dans le jardin jouent les enfants », quel est le sujet du verbe ?",
+   "c": [
+    "Dans le jardin",
+    "Le jardin",
+    "Les enfants",
+    "Jouent"
+   ],
+   "r": 2,
+   "e": "On cherche qui fait l'action : qui jouent ? Les enfants. Le sujet est placé après le verbe, c'est un sujet inversé.",
+   "t": "Pour trouver le sujet, on pose la question « qui est-ce qui ? » devant le verbe. Le sujet peut être placé après le verbe."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quel est le plus grand nombre ?",
+   "c": [
+    "0,65",
+    "0,7",
+    "0,605",
+    "0,09"
+   ],
+   "r": 1,
+   "e": "On compare les dixièmes : 0,7 a 7 dixièmes, les autres en ont 6 ou 0. Le nombre de chiffres après la virgule ne compte pas.",
+   "t": "Pour comparer des nombres décimaux, on compare d'abord la partie entière, puis les dixièmes, puis les centièmes."
+  },
+  {
+   "m": "Sciences",
+   "q": "Lequel de ces animaux est un mammifère ?",
+   "c": [
+    "La chauve-souris",
+    "Le pingouin",
+    "Le requin",
+    "La tortue"
+   ],
+   "r": 0,
+   "e": "La chauve-souris a des poils et allaite ses petits : c'est un mammifère, même si elle vole.",
+   "t": "Un mammifère a des poils et les femelles allaitent leurs petits. Une chauve-souris vole, une baleine nage : ce sont pourtant des mammifères."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "L'année 1492 se situe dans quel siècle ?",
+   "c": [
+    "Le XIVe siècle",
+    "Le XIXe siècle",
+    "Le XVIe siècle",
+    "Le XVe siècle"
+   ],
+   "r": 3,
+   "e": "Le XVe siècle va de 1401 à 1500. L'année 1492 en fait donc partie.",
+   "t": "Le XVe siècle va de 1401 à 1500. Astuce : on prend les centaines et on ajoute 1 (1492 → 14 + 1 = XVe)."
+  },
+  {
+   "m": "Français",
+   "q": "Léo enfile son maillot et attrape sa serviette et ses lunettes de natation. Où va-t-il probablement ?",
+   "c": [
+    "À la bibliothèque",
+    "Au cinéma",
+    "À la piscine",
+    "À l'école de musique"
+   ],
+   "r": 2,
+   "e": "Le texte ne le dit pas, mais les indices (maillot, serviette, lunettes de natation) permettent de déduire qu'il va nager.",
+   "t": "Inférer, c'est trouver une information que le texte ne dit pas, grâce aux indices qu'il donne."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Arrondis 4 768 à la centaine près.",
+   "c": [
+    "4 700",
+    "4 800",
+    "4 760",
+    "5 000"
+   ],
+   "r": 1,
+   "e": "On regarde le chiffre des dizaines : 6. Il est supérieur ou égal à 5, on arrondit donc à la centaine supérieure : 4 800.",
+   "t": "Pour arrondir à la centaine, on regarde le chiffre des dizaines : de 0 à 4, on arrondit en dessous ; de 5 à 9, au-dessus."
+  },
+  {
+   "m": "Sciences",
+   "q": "À quel moment de la journée l'ombre d'un piquet est-elle la plus courte ?",
+   "c": [
+    "Vers midi",
+    "Le matin",
+    "En fin d'après-midi",
+    "Elle a toujours la même longueur"
+   ],
+   "r": 0,
+   "e": "Vers midi, le soleil est au plus haut dans le ciel. Les rayons arrivent plus droit et l'ombre est la plus courte.",
+   "t": "Plus le soleil est haut dans le ciel, plus l'ombre est courte. Le matin et le soir, les ombres sont longues."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Un triangle a deux angles de 50° et de 60°. Combien mesure le troisième angle ?",
+   "c": [
+    "250°",
+    "80°",
+    "110°",
+    "70°"
+   ],
+   "r": 3,
+   "e": "La somme des angles d'un triangle vaut 180°. 180 - 50 - 60 = 70°.",
+   "t": "La somme des angles d'un triangle vaut toujours 180°."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Combien de provinces compte la Belgique ?",
+   "c": [
+    "3",
+    "9",
+    "10",
+    "11"
+   ],
+   "r": 2,
+   "e": "La Belgique compte 10 provinces : 5 en Flandre et 5 en Wallonie. Bruxelles n'est pas une province.",
+   "t": "La Belgique compte 10 provinces : 5 en Flandre, 5 en Wallonie (Hainaut, Brabant wallon, Namur, Liège, Luxembourg)."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le pluriel de « un cheval » ?",
+   "c": [
+    "des chevals",
+    "des chevaux",
+    "des chevauxs",
+    "des chevales"
+   ],
+   "r": 1,
+   "e": "La plupart des noms en -al font leur pluriel en -aux : un cheval, des chevaux.",
+   "t": "Les noms en -al font en général leur pluriel en -aux (un journal, des journaux). Exceptions : bals, carnavals, festivals, chacals…"
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Une bouteille contient 2 L d'eau. On en verse 750 mL. Combien reste-t-il ?",
+   "c": [
+    "1,25 L",
+    "1,75 L",
+    "748 mL",
+    "2,75 L"
+   ],
+   "r": 0,
+   "e": "2 L = 2 000 mL. 2 000 - 750 = 1 250 mL, soit 1,25 L. Il faut d'abord exprimer les deux quantités dans la même unité.",
+   "t": "1 L = 1 000 mL. Avant de calculer, on met toutes les quantités dans la même unité."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien font 7 × 8 ?",
+   "c": [
+    "54",
+    "48",
+    "63",
+    "56"
+   ],
+   "r": 3,
+   "e": "7 × 8 = 56. Astuce : 5, 6, 7, 8 → 56 = 7 × 8.",
+   "t": "Les tables de multiplication se travaillent tous les jours, quelques minutes suffisent. 7 × 8 = 56 et 8 × 7 = 56 : on peut changer l'ordre."
+  },
+  {
+   "m": "Français",
+   "q": "Dans « La maison est grande », quelle est la nature du mot « maison » ?",
+   "c": [
+    "Un verbe",
+    "Un adjectif",
+    "Un nom",
+    "Un déterminant"
+   ],
+   "r": 2,
+   "e": "« Maison » désigne une chose et est précédé du déterminant « la » : c'est un nom.",
+   "t": "Le nom désigne une personne, un animal, une chose ou une idée. Il est souvent précédé d'un déterminant (le, la, un, mes…)."
+  },
+  {
+   "m": "Sciences",
+   "q": "De quoi une plante verte a-t-elle besoin pour fabriquer sa nourriture ?",
+   "c": [
+    "D'obscurité",
+    "De lumière",
+    "De sel",
+    "Uniquement de sucre"
+   ],
+   "r": 1,
+   "e": "La plante verte utilise la lumière, l'eau et le dioxyde de carbone de l'air pour fabriquer sa nourriture.",
+   "t": "Une plante verte a besoin de lumière, d'eau, d'air et de sels minéraux pour vivre et grandir."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien de minutes y a-t-il dans 2 h 15 ?",
+   "c": [
+    "135",
+    "215",
+    "120",
+    "150"
+   ],
+   "r": 0,
+   "e": "2 h = 2 × 60 = 120 min. 120 + 15 = 135 min.",
+   "t": "1 h = 60 min. Pour convertir des heures en minutes, on multiplie par 60."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Quelle est la capitale de la Belgique ?",
+   "c": [
+    "Liège",
+    "Anvers",
+    "Namur",
+    "Bruxelles"
+   ],
+   "r": 3,
+   "e": "Bruxelles est la capitale de la Belgique.",
+   "t": "Bruxelles est la capitale du pays. Namur est la capitale de la Wallonie."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est l'imparfait du verbe « finir » avec « nous » ?",
+   "c": [
+    "nous finîmes",
+    "nous finirons",
+    "nous finissions",
+    "nous finirions"
+   ],
+   "r": 2,
+   "e": "Imparfait de finir : je finissais, nous finissions.",
+   "t": "Terminaisons de l'imparfait, pour tous les verbes : -ais, -ais, -ait, -ions, -iez, -aient."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien font 1/2 + 1/4 ?",
+   "c": [
+    "2/6",
+    "3/4",
+    "1/6",
+    "2/4"
+   ],
+   "r": 1,
+   "e": "1/2 = 2/4. Donc 2/4 + 1/4 = 3/4.",
+   "t": "Pour additionner des fractions, il faut le même dénominateur. On additionne ensuite les numérateurs, jamais les dénominateurs."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot est mal orthographié ?",
+   "c": [
+    "bibliotèque",
+    "hôpital",
+    "château",
+    "forêt"
+   ],
+   "r": 0,
+   "e": "On écrit « bibliothèque », avec « th ».",
+   "t": "Les mots d'origine grecque s'écrivent souvent avec th, ph ou y : bibliothèque, pharmacie, cycle."
+  },
+  {
+   "m": "Sciences",
+   "q": "Combien de pattes a un insecte ?",
+   "c": [
+    "4",
+    "10",
+    "8",
+    "6"
+   ],
+   "r": 3,
+   "e": "Un insecte a 6 pattes. L'araignée en a 8 : ce n'est pas un insecte.",
+   "t": "Insecte : 6 pattes, 3 parties du corps (tête, thorax, abdomen), souvent 2 antennes."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien font 3,6 + 1,45 ?",
+   "c": [
+    "4,105",
+    "4,51",
+    "5,05",
+    "5,5"
+   ],
+   "r": 2,
+   "e": "On écrit 3,60 + 1,45 en alignant les virgules : 5,05.",
+   "t": "Pour additionner des nombres décimaux, on aligne les virgules. On peut ajouter des zéros à droite : 3,6 = 3,60."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Quelle ville est la capitale de la Wallonie ?",
+   "c": [
+    "Liège",
+    "Namur",
+    "Mons",
+    "Charleroi"
+   ],
+   "r": 1,
+   "e": "Le gouvernement et le Parlement de Wallonie sont installés à Namur.",
+   "t": "La Belgique compte trois régions : la Région wallonne (capitale Namur), la Région flamande et la Région de Bruxelles-Capitale."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot est un synonyme de « rapide » ?",
+   "c": [
+    "vif",
+    "lent",
+    "calme",
+    "lourd"
+   ],
+   "r": 0,
+   "e": "« Vif » a un sens proche de « rapide ». « Lent » est son contraire.",
+   "t": "Un synonyme a un sens proche. Un antonyme a un sens contraire."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Lequel de ces nombres est un multiple de 9 ?",
+   "c": [
+    "94",
+    "64",
+    "84",
+    "54"
+   ],
+   "r": 3,
+   "e": "5 + 4 = 9, et 9 est divisible par 9. Donc 54 = 6 × 9.",
+   "t": "Un nombre est divisible par 9 si la somme de ses chiffres est divisible par 9. Même règle avec 3."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot complète la phrase : « Il ___ parti hier. » ?",
+   "c": [
+    "a",
+    "à",
+    "est",
+    "et"
+   ],
+   "r": 2,
+   "e": "Le verbe partir se conjugue avec l'auxiliaire être au passé composé : il est parti.",
+   "t": "Les verbes de mouvement comme aller, venir, partir, arriver se conjuguent avec être au passé composé."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quel est le satellite naturel de la Terre ?",
+   "c": [
+    "Le Soleil",
+    "La Lune",
+    "Mars",
+    "Vénus"
+   ],
+   "r": 1,
+   "e": "La Lune tourne autour de la Terre : c'est son satellite naturel.",
+   "t": "Le Soleil est une étoile. La Terre est une planète qui tourne autour du Soleil. La Lune tourne autour de la Terre."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quelle est l'aire d'un carré de 7 cm de côté ?",
+   "c": [
+    "49 cm²",
+    "14 cm²",
+    "28 cm²",
+    "49 cm"
+   ],
+   "r": 0,
+   "e": "Aire du carré = côté × côté = 7 × 7 = 49 cm². 28 cm serait le périmètre.",
+   "t": "Carré : aire = c × c (en cm²), périmètre = 4 × c (en cm). L'aire s'écrit toujours avec une unité au carré."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Combien d'années compte un siècle ?",
+   "c": [
+    "10",
+    "50",
+    "1 000",
+    "100"
+   ],
+   "r": 3,
+   "e": "Un siècle dure 100 ans.",
+   "t": "Décennie : 10 ans. Siècle : 100 ans. Millénaire : 1 000 ans."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot complète la phrase : « Elle mange une pomme ___ une poire. » ?",
+   "c": [
+    "oû",
+    "où",
+    "ou",
+    "houx"
+   ],
+   "r": 2,
+   "e": "On peut dire « une pomme ou bien une poire » : c'est « ou » sans accent.",
+   "t": "« Ou » sans accent = ou bien (un choix). « Où » avec accent = un lieu ou un moment."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "1 km, c'est combien de mètres ?",
+   "c": [
+    "10 m",
+    "1 000 m",
+    "100 m",
+    "10 000 m"
+   ],
+   "r": 1,
+   "e": "Le préfixe kilo veut dire mille : 1 km = 1 000 m.",
+   "t": "km, hm, dam, m, dm, cm, mm : on multiplie par 10 à chaque rang vers la droite."
+  },
+  {
+   "m": "Français",
+   "q": "Dans « Les petites filles chantent », quel mot est un adjectif ?",
+   "c": [
+    "petites",
+    "Les",
+    "filles",
+    "chantent"
+   ],
+   "r": 0,
+   "e": "« Petites » donne une précision sur le nom « filles » : c'est un adjectif.",
+   "t": "L'adjectif qualificatif précise le nom. Il s'accorde en genre et en nombre avec lui."
+  },
+  {
+   "m": "Sciences",
+   "q": "Lequel de ces animaux pond des œufs ?",
+   "c": [
+    "Le dauphin",
+    "Le chien",
+    "La vache",
+    "La poule"
+   ],
+   "r": 3,
+   "e": "La poule est ovipare : elle pond des œufs. Les trois autres sont des mammifères.",
+   "t": "Ovipare : l'animal pond des œufs. Vivipare : le petit se développe dans le ventre de sa mère."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien font 250 × 4 ?",
+   "c": [
+    "10 000",
+    "100",
+    "1 000",
+    "2 504"
+   ],
+   "r": 2,
+   "e": "250 × 2 = 500, puis 500 × 2 = 1 000.",
+   "t": "Multiplier par 4, c'est doubler deux fois. Multiplier par 8, c'est doubler trois fois."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Quel pays n'est pas voisin de la Belgique ?",
+   "c": [
+    "La France",
+    "L'Espagne",
+    "L'Allemagne",
+    "Le Luxembourg"
+   ],
+   "r": 1,
+   "e": "L'Espagne est plus loin, au sud de la France.",
+   "t": "La Belgique a 4 pays voisins : les Pays-Bas, l'Allemagne, le Luxembourg et la France. Elle est bordée par la mer du Nord."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le passé composé du verbe « prendre » avec « je » ?",
+   "c": [
+    "j'ai pris",
+    "j'ai prendu",
+    "je suis pris",
+    "j'avais pris"
+   ],
+   "r": 0,
+   "e": "Le participe passé de prendre est « pris » : j'ai pris.",
+   "t": "Passé composé = auxiliaire avoir ou être au présent + participe passé. Prendre → pris, mettre → mis, faire → fait."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quelle est la moitié de 3,4 ?",
+   "c": [
+    "1,2",
+    "1,07",
+    "6,8",
+    "1,7"
+   ],
+   "r": 3,
+   "e": "3,4 : 2 = 1,7. Vérification : 1,7 + 1,7 = 3,4.",
+   "t": "La moitié, c'est diviser par 2. Le double, c'est multiplier par 2. On vérifie en faisant l'opération inverse."
+  },
+  {
+   "m": "Français",
+   "q": "Comment accorder « blanc » dans « des fleurs ___ » ?",
+   "c": [
+    "blanc",
+    "blancs",
+    "blanches",
+    "blanche"
+   ],
+   "r": 2,
+   "e": "« Fleurs » est féminin pluriel : blanche + s = blanches.",
+   "t": "L'adjectif prend le genre et le nombre du nom. Féminin : souvent + e. Pluriel : souvent + s."
+  },
+  {
+   "m": "Sciences",
+   "q": "Comment s'appelle le passage de la glace à l'eau liquide ?",
+   "c": [
+    "La solidification",
+    "La fusion",
+    "L'évaporation",
+    "La condensation"
+   ],
+   "r": 1,
+   "e": "Solide → liquide : c'est la fusion.",
+   "t": "Fusion : solide → liquide. Solidification : liquide → solide. Évaporation : liquide → gaz. Condensation : gaz → liquide."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quelle fraction est égale à 0,5 ?",
+   "c": [
+    "2/4",
+    "5/100",
+    "1/5",
+    "5/2"
+   ],
+   "r": 0,
+   "e": "0,5 = la moitié. 2/4 = 1/2 = 0,5.",
+   "t": "Fractions à connaître : 1/2 = 0,5 ; 1/4 = 0,25 ; 3/4 = 0,75 ; 1/10 = 0,1."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Sur la plupart des cartes, où se trouve le nord ?",
+   "c": [
+    "En bas",
+    "À droite",
+    "À gauche",
+    "En haut"
+   ],
+   "r": 3,
+   "e": "Le nord est presque toujours en haut de la carte.",
+   "t": "Une carte complète a un titre, une légende, une échelle et une orientation (le nord)."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le sujet dans « Chaque matin, mon grand frère prépare le café » ?",
+   "c": [
+    "Chaque matin",
+    "le café",
+    "mon grand frère",
+    "prépare"
+   ],
+   "r": 2,
+   "e": "Qui est-ce qui prépare ? Mon grand frère.",
+   "t": "Le sujet répond à la question « qui est-ce qui ? » posée devant le verbe. « Chaque matin » dit quand."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Un rectangle a une aire de 24 cm² et une longueur de 6 cm. Quelle est sa largeur ?",
+   "c": [
+    "18 cm",
+    "4 cm",
+    "3 cm",
+    "144 cm"
+   ],
+   "r": 1,
+   "e": "Aire = L × l, donc l = 24 : 6 = 4 cm. Vérification : 6 × 4 = 24.",
+   "t": "Si on connaît l'aire et un côté du rectangle, on trouve l'autre côté par une division : l = A : L."
+  },
+  {
+   "m": "Français",
+   "q": "Dans le dictionnaire, quel mot vient en premier ?",
+   "c": [
+    "car",
+    "carte",
+    "cartable",
+    "cartouche"
+   ],
+   "r": 0,
+   "e": "« Car » est le plus court et les autres commencent par « car » : il vient en premier.",
+   "t": "Ordre alphabétique : on compare lettre par lettre. Quand un mot est le début d'un autre, le plus court vient en premier."
+  },
+  {
+   "m": "Sciences",
+   "q": "Combien de temps la Terre met-elle pour faire le tour du Soleil ?",
+   "c": [
+    "Un jour",
+    "Une semaine",
+    "Un mois",
+    "Une année"
+   ],
+   "r": 3,
+   "e": "La Terre fait le tour du Soleil en une année, environ 365 jours.",
+   "t": "En 24 heures, la Terre tourne sur elle-même (jour et nuit). En un an, elle tourne autour du Soleil (les saisons)."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien d'arêtes a un cube ?",
+   "c": [
+    "6",
+    "8",
+    "12",
+    "24"
+   ],
+   "r": 2,
+   "e": "Un cube a 4 arêtes en haut, 4 en bas et 4 verticales : 12 arêtes.",
+   "t": "Cube : 6 faces carrées, 12 arêtes, 8 sommets."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Quelle mer borde la côte belge ?",
+   "c": [
+    "La Méditerranée",
+    "La mer du Nord",
+    "La mer Baltique",
+    "L'océan Indien"
+   ],
+   "r": 1,
+   "e": "La côte belge, d'environ 65 km, est bordée par la mer du Nord.",
+   "t": "La côte belge va de La Panne à Knokke-Heist, au bord de la mer du Nord."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot complète la phrase : « Ils ___ contents. » ?",
+   "c": [
+    "sont",
+    "son",
+    "sons",
+    "s'ont"
+   ],
+   "r": 0,
+   "e": "On peut dire « ils étaient contents » : c'est le verbe être, « sont ».",
+   "t": "« Sont » = verbe être (on peut le remplacer par « étaient »). « Son » = déterminant (on peut dire « mon »)."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "1 500 mL, c'est combien de litres ?",
+   "c": [
+    "15 L",
+    "150 L",
+    "0,15 L",
+    "1,5 L"
+   ],
+   "r": 3,
+   "e": "1 L = 1 000 mL. 1 500 mL = 1,5 L.",
+   "t": "Pour passer des mL aux L, on divise par 1 000."
+  },
+  {
+   "m": "Français",
+   "q": "Quel signe termine une phrase interrogative ?",
+   "c": [
+    "Le point",
+    "Le point d'exclamation",
+    "Le point d'interrogation",
+    "Les deux-points"
+   ],
+   "r": 2,
+   "e": "Une phrase interrogative pose une question : elle se termine par un point d'interrogation.",
+   "t": "Types de phrases : déclarative (.), interrogative (?), exclamative (!), impérative (. ou !)."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quels organes nous permettent de respirer ?",
+   "c": [
+    "Les reins",
+    "Les poumons",
+    "L'estomac",
+    "Le cerveau"
+   ],
+   "r": 1,
+   "e": "L'air entre par le nez ou la bouche et va dans les poumons.",
+   "t": "Respiration : nez → trachée → poumons. Digestion : bouche → œsophage → estomac → intestins."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien valent 10 % de 350 € ?",
+   "c": [
+    "35 €",
+    "3,50 €",
+    "350 €",
+    "10 €"
+   ],
+   "r": 0,
+   "e": "10 %, c'est le dixième : 350 : 10 = 35 €.",
+   "t": "10 % = diviser par 10. 20 % = deux fois 10 %. 5 % = la moitié de 10 %."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Dans quelle province se trouve la ville de Huy ?",
+   "c": [
+    "Namur",
+    "Hainaut",
+    "Luxembourg",
+    "Liège"
+   ],
+   "r": 3,
+   "e": "Huy est située dans la province de Liège, au bord de la Meuse.",
+   "t": "Provinces wallonnes et chefs-lieux : Hainaut (Mons), Brabant wallon (Wavre), Namur (Namur), Liège (Liège), Luxembourg (Arlon)."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot n'est pas de la famille de « terre » ?",
+   "c": [
+    "terrain",
+    "enterrer",
+    "terrible",
+    "atterrir"
+   ],
+   "r": 2,
+   "e": "« Terrible » vient d'un mot qui veut dire « terreur ». Les autres contiennent l'idée de terre.",
+   "t": "Une famille de mots regroupe des mots construits à partir du même radical et qui ont un sens lié."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien font 456 : 3 ?",
+   "c": [
+    "125",
+    "152",
+    "162",
+    "142"
+   ],
+   "r": 1,
+   "e": "3 × 150 = 450 et 3 × 2 = 6. Donc 456 : 3 = 152.",
+   "t": "On vérifie une division par une multiplication : 152 × 3 = 456."
+  },
+  {
+   "m": "Français",
+   "q": "Que signifie le préfixe « re- » dans « refaire » ?",
+   "c": [
+    "De nouveau",
+    "Le contraire",
+    "Avant",
+    "Pas du tout"
+   ],
+   "r": 0,
+   "e": "Refaire, c'est faire de nouveau. De même : relire, revenir.",
+   "t": "Préfixes utiles : re- (de nouveau), dé- ou in- (contraire), pré- (avant), sous- (en dessous)."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quel matériau est attiré par un aimant ?",
+   "c": [
+    "Le papier",
+    "Le bois",
+    "Le verre",
+    "Le fer"
+   ],
+   "r": 3,
+   "e": "L'aimant attire le fer et certains autres métaux.",
+   "t": "Un aimant attire le fer, le nickel et le cobalt. Tous les métaux ne sont pas attirés : l'aluminium et le cuivre ne le sont pas."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien mesure un angle droit ?",
+   "c": [
+    "45°",
+    "180°",
+    "90°",
+    "360°"
+   ],
+   "r": 2,
+   "e": "Un angle droit mesure 90°, comme le coin d'une feuille.",
+   "t": "Angle aigu : moins de 90°. Angle droit : 90°. Angle obtus : entre 90° et 180°. Angle plat : 180°."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "À quel siècle appartient l'année 2027 ?",
+   "c": [
+    "Au XXe siècle",
+    "Au XXIe siècle",
+    "Au XIXe siècle",
+    "Au XXIIe siècle"
+   ],
+   "r": 1,
+   "e": "Le XXIe siècle va de 2001 à 2100. 2027 en fait partie.",
+   "t": "Pour trouver le siècle : centaines + 1. 2027 → 20 + 1 = XXIe siècle. Attention, l'année 2000 est encore au XXe siècle."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot complète la phrase : « Paul range ___ propres jouets dans sa chambre. » ?",
+   "c": [
+    "ses",
+    "ces",
+    "c'est",
+    "s'est"
+   ],
+   "r": 0,
+   "e": "Ce sont les jouets de Paul : les siens. On écrit « ses ».",
+   "t": "« Ses » = les siens (possession). « Ces » = ceux-là (on les montre). « C'est » = cela est."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quel nombre vient juste après 9 999 ?",
+   "c": [
+    "99 999",
+    "9 990",
+    "100 000",
+    "10 000"
+   ],
+   "r": 3,
+   "e": "9 999 + 1 = 10 000 : on passe aux dizaines de mille.",
+   "t": "Dans un nombre, chaque rang vaut 10 fois le rang à sa droite : unités, dizaines, centaines, milliers, dizaines de mille."
+  },
+  {
+   "m": "Français",
+   "q": "« Le ciel s'assombrit, le vent se lève et les premières gouttes tombent. » Que va-t-il probablement se passer ?",
+   "c": [
+    "Il va faire très chaud",
+    "Le soleil va se lever",
+    "Il va pleuvoir",
+    "Il va neiger"
+   ],
+   "r": 2,
+   "e": "Ciel sombre, vent et gouttes : ces indices annoncent la pluie.",
+   "t": "Pour comprendre un texte, on relève les indices et on fait des liens entre eux. Le texte ne dit pas tout."
+  },
+  {
+   "m": "Sciences",
+   "q": "Pourquoi y a-t-il le jour et la nuit ?",
+   "c": [
+    "Le Soleil s'éteint la nuit",
+    "La Terre tourne sur elle-même",
+    "La Lune cache le Soleil",
+    "La Terre s'éloigne du Soleil"
+   ],
+   "r": 1,
+   "e": "La Terre tourne sur elle-même en 24 heures. La face tournée vers le Soleil a le jour.",
+   "t": "Rotation de la Terre sur elle-même (24 h) = jour et nuit. Révolution autour du Soleil (1 an) = les saisons."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Un train part à 9 h 50 et arrive à 11 h 05. Combien de temps dure le trajet ?",
+   "c": [
+    "1 h 15",
+    "1 h 55",
+    "2 h 15",
+    "1 h 05"
+   ],
+   "r": 0,
+   "e": "De 9 h 50 à 10 h : 10 min. De 10 h à 11 h 05 : 1 h 05. Total : 1 h 15.",
+   "t": "Pour calculer une durée, on avance par étapes jusqu'à l'heure ronde, puis jusqu'à l'heure d'arrivée."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "À quoi sert la légende d'une carte ?",
+   "c": [
+    "À raconter l'histoire du pays",
+    "À indiquer la date d'impression",
+    "À donner le nom de l'auteur",
+    "À expliquer les symboles et les couleurs"
+   ],
+   "r": 3,
+   "e": "La légende explique ce que veulent dire les symboles et les couleurs de la carte.",
+   "t": "Légende : sens des symboles. Échelle : rapport entre les distances. Orientation : où est le nord."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "0,25 est égal à :",
+   "c": [
+    "2/5",
+    "1/25",
+    "1/4",
+    "25/10"
+   ],
+   "r": 2,
+   "e": "0,25 = 25/100 = 1/4.",
+   "t": "Un nombre décimal s'écrit aussi en fraction décimale : 0,25 = 25 centièmes = 25/100."
+  },
+  {
+   "m": "Sciences",
+   "q": "Lequel de ces animaux est herbivore ?",
+   "c": [
+    "Le lion",
+    "Le lapin",
+    "Le loup",
+    "Le requin"
+   ],
+   "r": 1,
+   "e": "Le lapin mange des plantes : c'est un herbivore.",
+   "t": "Herbivore : mange des végétaux. Carnivore : mange d'autres animaux. Omnivore : mange des deux."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "On partage 12 bonbons entre 4 enfants. Chacun en mange 1. Combien de bonbons reste-t-il à chaque enfant ?",
+   "c": [
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "r": 0,
+   "e": "12 : 4 = 3 bonbons chacun. 3 - 1 = 2 bonbons.",
+   "t": "Dans un problème à plusieurs étapes, on fait une opération à la fois et on écrit chaque résultat."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Quelle invention de Gutenberg, vers 1450, a permis de diffuser les livres ?",
+   "c": [
+    "La machine à vapeur",
+    "L'ampoule électrique",
+    "Le téléphone",
+    "L'imprimerie à caractères mobiles"
+   ],
+   "r": 3,
+   "e": "Gutenberg met au point l'imprimerie à caractères mobiles : on peut produire des livres en grand nombre.",
+   "t": "Avant l'imprimerie, les livres étaient copiés à la main. L'imprimerie marque le passage vers les Temps modernes."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien de faces a un prisme à base triangulaire ?",
+   "c": [
+    "3",
+    "6",
+    "5",
+    "9"
+   ],
+   "r": 2,
+   "e": "2 faces triangulaires (les bases) + 3 faces rectangulaires = 5 faces.",
+   "t": "Un prisme a 2 bases identiques. Il a autant de faces latérales que la base a de côtés."
+  },
+  {
+   "m": "Sciences",
+   "q": "Au soleil, que devient l'eau d'une flaque ?",
+   "c": [
+    "Elle gèle",
+    "Elle s'évapore",
+    "Elle se transforme en sel",
+    "Elle devient du sable"
+   ],
+   "r": 1,
+   "e": "La chaleur du soleil transforme l'eau liquide en vapeur d'eau : elle s'évapore.",
+   "t": "L'évaporation fait passer l'eau de l'état liquide à l'état gazeux. Elle est plus rapide quand il fait chaud et qu'il y a du vent."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Combien de langues officielles la Belgique compte-t-elle ?",
+   "c": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "r": 0,
+   "e": "Le français, le néerlandais et l'allemand sont les trois langues officielles.",
+   "t": "Communautés de Belgique : française, flamande et germanophone. Chacune s'occupe notamment de l'enseignement."
+  },
+  {
+   "m": "Sciences",
+   "q": "Comment s'appellent les dents de devant qui coupent les aliments ?",
+   "c": [
+    "Les molaires",
+    "Les prémolaires",
+    "Les canines",
+    "Les incisives"
+   ],
+   "r": 3,
+   "e": "Les incisives, à l'avant, coupent les aliments.",
+   "t": "Incisives : couper. Canines : déchirer. Prémolaires et molaires : broyer."
+  },
+  {
+   "m": "Histoire-géo",
+   "q": "Sur une ligne du temps, où se situe l'année 50 avant Jésus-Christ ?",
+   "c": [
+    "Au XIXe siècle",
+    "Entre l'an 1 et l'an 100",
+    "Avant l'an 1",
+    "Après l'an 1000"
+   ],
+   "r": 2,
+   "e": "« Avant Jésus-Christ » signifie avant l'an 1. Elle se place à gauche de l'an 1.",
+   "t": "Sur une ligne du temps, les dates avant Jésus-Christ se lisent à l'envers : 100 av. J.-C. est plus ancien que 50 av. J.-C."
+  },
+  {
+   "m": "Sciences",
+   "q": "Laquelle de ces sources d'énergie est renouvelable ?",
+   "c": [
+    "Le charbon",
+    "Le vent",
+    "Le pétrole",
+    "Le gaz naturel"
+   ],
+   "r": 1,
+   "e": "Le vent ne s'épuise pas : c'est une énergie renouvelable.",
+   "t": "Renouvelables : vent, soleil, eau, bois. Non renouvelables : charbon, pétrole, gaz naturel (ils s'épuisent)."
+  }
  ],
  "CE1D": [
-  {"m": "Mathématiques", "q": "Combien vaut (-3) × (-4) ?", "c": ["-12", "-7", "7", "12"], "r": 3, "e": "Le produit de deux nombres négatifs est positif : (-3) × (-4) = 12."},
-  {"m": "Français", "q": "Dans « Il faut qu'il vienne demain », à quel mode est conjugué le verbe « venir » ?", "c": ["L'indicatif", "Le subjonctif", "Le conditionnel", "L'impératif"], "r": 1, "e": "Après « il faut que », on emploie le subjonctif : qu'il vienne."},
-  {"m": "Sciences", "q": "Quelle est, environ, la masse volumique de l'eau liquide ?", "c": ["0,1 g/cm³", "1 g/cm³", "10 g/cm³", "100 g/cm³"], "r": 1, "e": "Un centimètre cube d'eau a une masse d'environ 1 g. Un litre d'eau pèse donc environ 1 kg."},
-  {"m": "Langues modernes", "q": "Néerlandais : que signifie « Ik heet Tom » ?", "c": ["J'ai chaud, Tom", "Je m'appelle Tom", "J'aime Tom", "Je suis chez Tom"], "r": 1, "e": "Le verbe « heten » signifie s'appeler. « Ik heet Tom » veut dire « Je m'appelle Tom »."},
-  {"m": "Mathématiques", "q": "Résous l'équation 2x - 7 = 11.", "c": ["x = 2", "x = 4", "x = 9", "x = 18"], "r": 2, "e": "On ajoute 7 des deux côtés : 2x = 18. On divise par 2 : x = 9. Vérification : 2 × 9 - 7 = 11."},
-  {"m": "Français", "q": "Dans « Il offre un livre à sa sœur », quelle est la fonction de « à sa sœur » ?", "c": ["Sujet", "Complément direct du verbe", "Complément indirect du verbe", "Attribut du sujet"], "r": 2, "e": "Il offre un livre à qui ? À sa sœur. Le complément est relié au verbe par la préposition « à » : c'est un complément indirect."},
-  {"m": "Sciences", "q": "Dans une cellule, quelle partie contient l'information génétique ?", "c": ["La membrane", "Le cytoplasme", "Le noyau", "La paroi"], "r": 2, "e": "Le noyau contient l'ADN, qui porte l'information génétique de la cellule."},
-  {"m": "Mathématiques", "q": "Combien vaut 2³ × 2² ?", "c": ["2⁶ = 64", "2⁵ = 32", "4⁵", "10"], "r": 1, "e": "Pour multiplier deux puissances de même base, on additionne les exposants : 2³ × 2² = 2⁵ = 32."},
-  {"m": "Langues modernes", "q": "Néerlandais : quel jour de la semaine est « maandag » ?", "c": ["Lundi", "Mardi", "Mercredi", "Dimanche"], "r": 0, "e": "Maandag est lundi. Ensuite viennent dinsdag (mardi), woensdag (mercredi) et donderdag (jeudi)."},
-  {"m": "Sciences", "q": "Comment appelle-t-on le passage de l'état liquide à l'état gazeux ?", "c": ["La fusion", "La solidification", "La vaporisation", "La condensation"], "r": 2, "e": "Liquide vers gaz : vaporisation. Solide vers liquide : fusion. Gaz vers liquide : condensation (ou liquéfaction)."},
-  {"m": "Mathématiques", "q": "Simplifie la fraction 18/24.", "c": ["9/16", "3/4", "6/8", "2/3"], "r": 1, "e": "On divise le numérateur et le dénominateur par 6 : 18 : 6 = 3 et 24 : 6 = 4. 6/8 est juste aussi, mais pas encore irréductible."},
-  {"m": "Français", "q": "« Cet homme est un lion. » Quelle figure de style reconnais-tu ?", "c": ["Une comparaison", "Une métaphore", "Une énumération", "Une hyperbole"], "r": 1, "e": "On rapproche l'homme et le lion sans mot de comparaison (comme, tel que…) : c'est une métaphore."},
-  {"m": "Langues modernes", "q": "Anglais : complète « She ___ to school every day. »", "c": ["go", "goes", "going", "went"], "r": 1, "e": "Au présent simple, on ajoute -s ou -es à la 3e personne du singulier (he, she, it) : she goes."},
-  {"m": "Sciences", "q": "Un objet a une masse de 200 g et un volume de 50 cm³. Quelle est sa masse volumique ?", "c": ["0,25 g/cm³", "4 g/cm³", "150 g/cm³", "10 000 g/cm³"], "r": 1, "e": "Masse volumique = masse : volume = 200 : 50 = 4 g/cm³. Comme 4 est plus grand que 1, l'objet coule dans l'eau."},
-  {"m": "Mathématiques", "q": "Un pull coûte 60 €. Il est soldé à -15 %. Quel est son nouveau prix ?", "c": ["45 €", "51 €", "54 €", "57 €"], "r": 1, "e": "15 % de 60 € = 0,15 × 60 = 9 €. Nouveau prix : 60 - 9 = 51 €."},
-  {"m": "Français", "q": "Complète : « Elles se sont ___ les mains. » (verbe laver)", "c": ["lavé", "lavée", "lavées", "laver"], "r": 0, "e": "Elles ont lavé quoi ? Les mains. Le complément direct est placé après le verbe : le participe ne s'accorde pas. Elles se sont lavé les mains."},
-  {"m": "Sciences", "q": "Dans la chaîne alimentaire « herbe → lapin → renard », quel est le rôle du lapin ?", "c": ["Producteur", "Consommateur de 1er ordre", "Consommateur de 2e ordre", "Décomposeur"], "r": 1, "e": "L'herbe est le producteur. Le lapin la mange : c'est un consommateur de 1er ordre (herbivore). Le renard est de 2e ordre."},
-  {"m": "Langues modernes", "q": "Anglais : quel est le prétérit (passé simple) du verbe « to go » ?", "c": ["goed", "gone", "went", "going"], "r": 2, "e": "To go est irrégulier : go, went, gone. « Gone » est le participe passé."},
-  {"m": "Mathématiques", "q": "Quelle est la moyenne des notes 12, 15, 9 et 14 ?", "c": ["12", "12,5", "13", "50"], "r": 1, "e": "On additionne : 12 + 15 + 9 + 14 = 50. On divise par le nombre de notes : 50 : 4 = 12,5."},
-  {"m": "Français", "q": "Quel mot exprime une opposition ?", "c": ["Donc", "Ensuite", "Pourtant", "Car"], "r": 2, "e": "« Pourtant » marque une opposition. « Donc » marque la conséquence, « car » la cause et « ensuite » la suite dans le temps."},
-  {"m": "Sciences", "q": "Quelle est l'unité de mesure d'une force ?", "c": ["Le kilogramme", "Le newton", "Le joule", "Le watt"], "r": 1, "e": "Une force se mesure en newtons (N), par exemple avec un dynamomètre. Le kilogramme mesure une masse."},
-  {"m": "Mathématiques", "q": "Combien vaut -5 + 8 - (-2) ?", "c": ["1", "5", "-1", "15"], "r": 1, "e": "Soustraire -2, c'est ajouter 2. -5 + 8 = 3, puis 3 + 2 = 5."},
-  {"m": "Langues modernes", "q": "Néerlandais : que signifie « Hoe oud ben je? » ?", "c": ["Comment vas-tu ?", "Où habites-tu ?", "Quel âge as-tu ?", "Comment t'appelles-tu ?"], "r": 2, "e": "« Oud » veut dire vieux, âgé. « Hoe oud ben je? » signifie « Quel âge as-tu ? ». Réponse possible : « Ik ben dertien jaar. »"},
-  {"m": "Mathématiques", "q": "Quelle est la somme des angles d'un quadrilatère ?", "c": ["180°", "270°", "360°", "540°"], "r": 2, "e": "Un quadrilatère se découpe en deux triangles par une diagonale : 2 × 180° = 360°."},
-  {"m": "Français", "q": "Quel est le passé simple de « venir » à la 3e personne du singulier ?", "c": ["Il venait", "Il vint", "Il venu", "Il viendra"], "r": 1, "e": "Venir au passé simple : je vins, tu vins, il vint. « Il venait » est l'imparfait."},
-  {"m": "Sciences", "q": "Par rapport à l'air que nous inspirons, l'air que nous expirons contient davantage de :", "c": ["Dioxygène", "Dioxyde de carbone", "Hélium", "Azote uniquement"], "r": 1, "e": "Nos cellules utilisent le dioxygène et rejettent du dioxyde de carbone. L'air expiré en contient donc davantage."},
-  {"m": "Mathématiques", "q": "Quel est le volume d'un cube de 3 cm d'arête ?", "c": ["9 cm³", "12 cm³", "18 cm³", "27 cm³"], "r": 3, "e": "Volume du cube = arête × arête × arête = 3 × 3 × 3 = 27 cm³."},
-  {"m": "Langues modernes", "q": "Anglais : comment traduire « There are three apples on the table » ?", "c": ["Il y a trois pommes sur la table", "Ils sont trois pommes sur la table", "Voici trois tables avec des pommes", "Les trois pommes sont là-bas"], "r": 0, "e": "« There is » (singulier) et « there are » (pluriel) se traduisent par « il y a »."},
-  {"m": "Français", "q": "« Mélangez la farine et le sucre, puis ajoutez les œufs. » De quel type de texte s'agit-il ?", "c": ["Un texte narratif", "Un texte injonctif (de consignes)", "Un texte argumentatif", "Un texte poétique"], "r": 1, "e": "Les verbes à l'impératif donnent des consignes à suivre, comme dans une recette : c'est un texte injonctif."},
-  {"m": "Mathématiques", "q": "Quelle est l'aire approximative d'un disque de 5 cm de rayon ? (π ≈ 3,14)", "c": ["15,7 cm²", "31,4 cm²", "78,5 cm²", "157 cm²"], "r": 2, "e": "Aire du disque = π × r × r = 3,14 × 5 × 5 = 78,5 cm². 31,4 cm est le périmètre (2 × π × r)."}
+  {
+   "m": "Mathématiques",
+   "q": "Combien vaut (-3) × (-4) ?",
+   "c": [
+    "-12",
+    "12",
+    "7",
+    "-7"
+   ],
+   "r": 1,
+   "e": "Le produit de deux nombres négatifs est positif : (-3) × (-4) = 12.",
+   "t": "Règle des signes : + × + = +, - × - = +, + × - = -, - × + = -."
+  },
+  {
+   "m": "Français",
+   "q": "Dans « Il faut qu'il vienne demain », à quel mode est conjugué le verbe « venir » ?",
+   "c": [
+    "Le subjonctif",
+    "L'indicatif",
+    "Le conditionnel",
+    "L'impératif"
+   ],
+   "r": 0,
+   "e": "Après « il faut que », on emploie le subjonctif : qu'il vienne.",
+   "t": "Le subjonctif s'emploie après « il faut que », « je veux que », « bien que »… Il exprime un souhait, une obligation, un doute."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quelle est, environ, la masse volumique de l'eau liquide ?",
+   "c": [
+    "0,1 g/cm³",
+    "100 g/cm³",
+    "10 g/cm³",
+    "1 g/cm³"
+   ],
+   "r": 3,
+   "e": "Un centimètre cube d'eau a une masse d'environ 1 g. Un litre d'eau pèse donc environ 1 kg.",
+   "t": "Masse volumique = masse : volume. Celle de l'eau vaut environ 1 g/cm³ (1 kg par litre)."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Néerlandais : que signifie « Ik heet Tom » ?",
+   "c": [
+    "J'ai chaud, Tom",
+    "J'aime Tom",
+    "Je m'appelle Tom",
+    "Je suis chez Tom"
+   ],
+   "r": 2,
+   "e": "Le verbe « heten » signifie s'appeler. « Ik heet Tom » veut dire « Je m'appelle Tom ».",
+   "t": "Néerlandais : ik heet… = je m'appelle… ; hoe heet je? = comment t'appelles-tu ?"
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Résous l'équation 2x - 7 = 11.",
+   "c": [
+    "x = 2",
+    "x = 9",
+    "x = 4",
+    "x = 18"
+   ],
+   "r": 1,
+   "e": "On ajoute 7 des deux côtés : 2x = 18. On divise par 2 : x = 9. Vérification : 2 × 9 - 7 = 11.",
+   "t": "Pour résoudre une équation, on fait la même opération des deux côtés du signe =, puis on vérifie en remplaçant x."
+  },
+  {
+   "m": "Français",
+   "q": "Dans « Il offre un livre à sa sœur », quelle est la fonction de « à sa sœur » ?",
+   "c": [
+    "Complément indirect du verbe",
+    "Complément direct du verbe",
+    "Sujet",
+    "Attribut du sujet"
+   ],
+   "r": 0,
+   "e": "Il offre un livre à qui ? À sa sœur. Le complément est relié au verbe par la préposition « à » : c'est un complément indirect.",
+   "t": "Le complément direct répond à « quoi ? » ou « qui ? » sans préposition. Le complément indirect est introduit par une préposition (à, de…)."
+  },
+  {
+   "m": "Sciences",
+   "q": "Dans une cellule, quelle partie contient l'information génétique ?",
+   "c": [
+    "La membrane",
+    "Le cytoplasme",
+    "La paroi",
+    "Le noyau"
+   ],
+   "r": 3,
+   "e": "Le noyau contient l'ADN, qui porte l'information génétique de la cellule.",
+   "t": "La cellule : membrane (enveloppe), cytoplasme (contenu), noyau (information génétique). Les cellules végétales ont en plus une paroi."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien vaut 2³ × 2² ?",
+   "c": [
+    "2⁶ = 64",
+    "4⁵",
+    "2⁵ = 32",
+    "10"
+   ],
+   "r": 2,
+   "e": "Pour multiplier deux puissances de même base, on additionne les exposants : 2³ × 2² = 2⁵ = 32.",
+   "t": "Puissances de même base : aⁿ × aᵐ = aⁿ⁺ᵐ et aⁿ : aᵐ = aⁿ⁻ᵐ."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Néerlandais : quel jour de la semaine est « maandag » ?",
+   "c": [
+    "Mardi",
+    "Lundi",
+    "Mercredi",
+    "Dimanche"
+   ],
+   "r": 1,
+   "e": "Maandag est lundi. Ensuite viennent dinsdag (mardi), woensdag (mercredi) et donderdag (jeudi).",
+   "t": "Jours en néerlandais : maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag."
+  },
+  {
+   "m": "Sciences",
+   "q": "Comment appelle-t-on le passage de l'état liquide à l'état gazeux ?",
+   "c": [
+    "La vaporisation",
+    "La solidification",
+    "La fusion",
+    "La condensation"
+   ],
+   "r": 0,
+   "e": "Liquide vers gaz : vaporisation. Solide vers liquide : fusion. Gaz vers liquide : condensation (ou liquéfaction).",
+   "t": "Changements d'état : fusion (solide → liquide), solidification (liquide → solide), vaporisation (liquide → gaz), condensation (gaz → liquide)."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Simplifie la fraction 18/24.",
+   "c": [
+    "9/16",
+    "2/3",
+    "6/8",
+    "3/4"
+   ],
+   "r": 3,
+   "e": "On divise le numérateur et le dénominateur par 6 : 18 : 6 = 3 et 24 : 6 = 4. 6/8 est juste aussi, mais pas encore irréductible.",
+   "t": "Une fraction est irréductible quand le numérateur et le dénominateur n'ont plus de diviseur commun autre que 1. On divise par le PGCD."
+  },
+  {
+   "m": "Français",
+   "q": "« Cet homme est un lion. » Quelle figure de style reconnais-tu ?",
+   "c": [
+    "Une comparaison",
+    "Une énumération",
+    "Une métaphore",
+    "Une hyperbole"
+   ],
+   "r": 2,
+   "e": "On rapproche l'homme et le lion sans mot de comparaison (comme, tel que…) : c'est une métaphore.",
+   "t": "Comparaison : avec un outil (comme, tel, pareil à). Métaphore : rapprochement direct, sans outil de comparaison."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Anglais : complète « She ___ to school every day. »",
+   "c": [
+    "go",
+    "goes",
+    "going",
+    "went"
+   ],
+   "r": 1,
+   "e": "Au présent simple, on ajoute -s ou -es à la 3e personne du singulier (he, she, it) : she goes.",
+   "t": "Présent simple anglais : on ajoute -s (ou -es) au verbe avec he, she, it. I go, she goes."
+  },
+  {
+   "m": "Sciences",
+   "q": "Un objet a une masse de 200 g et un volume de 50 cm³. Quelle est sa masse volumique ?",
+   "c": [
+    "4 g/cm³",
+    "0,25 g/cm³",
+    "150 g/cm³",
+    "10 000 g/cm³"
+   ],
+   "r": 0,
+   "e": "Masse volumique = masse : volume = 200 : 50 = 4 g/cm³. Comme 4 est plus grand que 1, l'objet coule dans l'eau.",
+   "t": "Masse volumique = masse : volume. Si elle est plus grande que 1 g/cm³, l'objet coule dans l'eau."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Un pull coûte 60 €. Il est soldé à -15 %. Quel est son nouveau prix ?",
+   "c": [
+    "45 €",
+    "57 €",
+    "54 €",
+    "51 €"
+   ],
+   "r": 3,
+   "e": "15 % de 60 € = 0,15 × 60 = 9 €. Nouveau prix : 60 - 9 = 51 €.",
+   "t": "Calculer une réduction : prix × pourcentage = réduction, puis prix - réduction. Ou directement : 60 × 0,85."
+  },
+  {
+   "m": "Français",
+   "q": "Complète : « Elles se sont ___ les mains. » (verbe laver)",
+   "c": [
+    "lavées",
+    "lavée",
+    "lavé",
+    "laver"
+   ],
+   "r": 2,
+   "e": "Elles ont lavé quoi ? Les mains. Le complément direct est placé après le verbe : le participe ne s'accorde pas. Elles se sont lavé les mains.",
+   "t": "Participe passé d'un verbe pronominal : il s'accorde avec le complément direct s'il est placé avant. Ici, « les mains » est après : pas d'accord."
+  },
+  {
+   "m": "Sciences",
+   "q": "Dans la chaîne alimentaire « herbe → lapin → renard », quel est le rôle du lapin ?",
+   "c": [
+    "Producteur",
+    "Consommateur de 1er ordre",
+    "Consommateur de 2e ordre",
+    "Décomposeur"
+   ],
+   "r": 1,
+   "e": "L'herbe est le producteur. Le lapin la mange : c'est un consommateur de 1er ordre (herbivore). Le renard est de 2e ordre.",
+   "t": "Chaîne alimentaire : producteur (végétal) → consommateur de 1er ordre (herbivore) → consommateur de 2e ordre (carnivore)."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Anglais : quel est le prétérit (passé simple) du verbe « to go » ?",
+   "c": [
+    "went",
+    "gone",
+    "goed",
+    "going"
+   ],
+   "r": 0,
+   "e": "To go est irrégulier : go, went, gone. « Gone » est le participe passé.",
+   "t": "Verbes irréguliers anglais : go / went / gone, see / saw / seen, take / took / taken."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quelle est la moyenne des notes 12, 15, 9 et 14 ?",
+   "c": [
+    "12",
+    "50",
+    "13",
+    "12,5"
+   ],
+   "r": 3,
+   "e": "On additionne : 12 + 15 + 9 + 14 = 50. On divise par le nombre de notes : 50 : 4 = 12,5.",
+   "t": "Moyenne = somme des valeurs : nombre de valeurs."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot exprime une opposition ?",
+   "c": [
+    "Donc",
+    "Ensuite",
+    "Pourtant",
+    "Car"
+   ],
+   "r": 2,
+   "e": "« Pourtant » marque une opposition. « Donc » marque la conséquence, « car » la cause et « ensuite » la suite dans le temps.",
+   "t": "Connecteurs : opposition (mais, pourtant, cependant), cause (car, parce que), conséquence (donc, ainsi), temps (ensuite, puis)."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quelle est l'unité de mesure d'une force ?",
+   "c": [
+    "Le kilogramme",
+    "Le newton",
+    "Le joule",
+    "Le watt"
+   ],
+   "r": 1,
+   "e": "Une force se mesure en newtons (N), par exemple avec un dynamomètre. Le kilogramme mesure une masse.",
+   "t": "La force se mesure en newtons (N) avec un dynamomètre. La masse se mesure en kilogrammes avec une balance."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien vaut -5 + 8 - (-2) ?",
+   "c": [
+    "5",
+    "1",
+    "-1",
+    "15"
+   ],
+   "r": 0,
+   "e": "Soustraire -2, c'est ajouter 2. -5 + 8 = 3, puis 3 + 2 = 5.",
+   "t": "Soustraire un nombre, c'est ajouter son opposé : a - (-b) = a + b."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Néerlandais : que signifie « Hoe oud ben je? » ?",
+   "c": [
+    "Comment vas-tu ?",
+    "Où habites-tu ?",
+    "Comment t'appelles-tu ?",
+    "Quel âge as-tu ?"
+   ],
+   "r": 3,
+   "e": "« Oud » veut dire vieux, âgé. « Hoe oud ben je? » signifie « Quel âge as-tu ? ». Réponse possible : « Ik ben dertien jaar. »",
+   "t": "Néerlandais : hoe oud ben je? = quel âge as-tu ? Ik ben … jaar = j'ai … ans."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quelle est la somme des angles d'un quadrilatère ?",
+   "c": [
+    "180°",
+    "270°",
+    "360°",
+    "540°"
+   ],
+   "r": 2,
+   "e": "Un quadrilatère se découpe en deux triangles par une diagonale : 2 × 180° = 360°.",
+   "t": "Somme des angles : triangle 180°, quadrilatère 360°."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le passé simple de « venir » à la 3e personne du singulier ?",
+   "c": [
+    "Il venait",
+    "Il vint",
+    "Il venu",
+    "Il viendra"
+   ],
+   "r": 1,
+   "e": "Venir au passé simple : je vins, tu vins, il vint. « Il venait » est l'imparfait.",
+   "t": "Passé simple de venir : je vins, tu vins, il vint, nous vînmes, vous vîntes, ils vinrent."
+  },
+  {
+   "m": "Sciences",
+   "q": "Par rapport à l'air que nous inspirons, l'air que nous expirons contient davantage de :",
+   "c": [
+    "Dioxyde de carbone",
+    "Dioxygène",
+    "Hélium",
+    "Azote uniquement"
+   ],
+   "r": 0,
+   "e": "Nos cellules utilisent le dioxygène et rejettent du dioxyde de carbone. L'air expiré en contient donc davantage.",
+   "t": "Respiration : nous inspirons du dioxygène et nous rejetons du dioxyde de carbone, produit par nos cellules."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quel est le volume d'un cube de 3 cm d'arête ?",
+   "c": [
+    "9 cm³",
+    "12 cm³",
+    "18 cm³",
+    "27 cm³"
+   ],
+   "r": 3,
+   "e": "Volume du cube = arête × arête × arête = 3 × 3 × 3 = 27 cm³.",
+   "t": "Volume du cube = c × c × c = c³. Volume du pavé = L × l × h."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Anglais : comment traduire « There are three apples on the table » ?",
+   "c": [
+    "Voici trois tables avec des pommes",
+    "Ils sont trois pommes sur la table",
+    "Il y a trois pommes sur la table",
+    "Les trois pommes sont là-bas"
+   ],
+   "r": 2,
+   "e": "« There is » (singulier) et « there are » (pluriel) se traduisent par « il y a ».",
+   "t": "There is + singulier, there are + pluriel : les deux se traduisent par « il y a »."
+  },
+  {
+   "m": "Français",
+   "q": "« Mélangez la farine et le sucre, puis ajoutez les œufs. » De quel type de texte s'agit-il ?",
+   "c": [
+    "Un texte narratif",
+    "Un texte injonctif (de consignes)",
+    "Un texte argumentatif",
+    "Un texte poétique"
+   ],
+   "r": 1,
+   "e": "Les verbes à l'impératif donnent des consignes à suivre, comme dans une recette : c'est un texte injonctif.",
+   "t": "Texte injonctif : il dit quoi faire (recette, mode d'emploi, règle de jeu). Verbes souvent à l'impératif ou à l'infinitif."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quelle est l'aire approximative d'un disque de 5 cm de rayon ? (π ≈ 3,14)",
+   "c": [
+    "78,5 cm²",
+    "31,4 cm²",
+    "15,7 cm²",
+    "157 cm²"
+   ],
+   "r": 0,
+   "e": "Aire du disque = π × r × r = 3,14 × 5 × 5 = 78,5 cm². 31,4 cm est le périmètre (2 × π × r).",
+   "t": "Disque : aire = π × r × r. Cercle : périmètre = 2 × π × r."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Résous l'équation 3x + 5 = 20.",
+   "c": [
+    "x = 8",
+    "x = 15",
+    "x = 25/3",
+    "x = 5"
+   ],
+   "r": 3,
+   "e": "3x = 20 - 5 = 15, donc x = 15 : 3 = 5. Vérification : 3 × 5 + 5 = 20.",
+   "t": "On isole x étape par étape : on retire d'abord le terme constant, puis on divise par le coefficient de x."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le subjonctif présent du verbe « faire » avec « je » ?",
+   "c": [
+    "que je fais",
+    "que je ferai",
+    "que je fasse",
+    "que je ferais"
+   ],
+   "r": 2,
+   "e": "Subjonctif présent de faire : que je fasse, que tu fasses, qu'il fasse.",
+   "t": "Pour reconnaître le subjonctif, on ajoute « il faut que » devant : il faut que je fasse."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quelle est l'unité de masse du Système international ?",
+   "c": [
+    "Le newton",
+    "Le kilogramme",
+    "Le litre",
+    "Le mètre"
+   ],
+   "r": 1,
+   "e": "La masse se mesure en kilogrammes. Le newton mesure une force.",
+   "t": "Unités de base : mètre (longueur), kilogramme (masse), seconde (temps). Le litre mesure un volume."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien vaut (-2)³ ?",
+   "c": [
+    "-8",
+    "-6",
+    "8",
+    "6"
+   ],
+   "r": 0,
+   "e": "(-2)³ = (-2) × (-2) × (-2) = 4 × (-2) = -8.",
+   "t": "Une puissance d'un nombre négatif est positive si l'exposant est pair, négative s'il est impair."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Néerlandais : que signifie « Ik woon in Huy » ?",
+   "c": [
+    "J'aime Huy",
+    "Je travaille à Huy",
+    "Je vais à Huy",
+    "J'habite à Huy"
+   ],
+   "r": 3,
+   "e": "« Wonen » signifie habiter : « Ik woon in Huy » veut dire « J'habite à Huy ».",
+   "t": "Se présenter en néerlandais : Ik heet… (je m'appelle), Ik ben … jaar (j'ai … ans), Ik woon in… (j'habite à…)."
+  },
+  {
+   "m": "Français",
+   "q": "Complète : « Les lettres que j'ai ___ sont parties. » (verbe écrire)",
+   "c": [
+    "écrit",
+    "écrits",
+    "écrites",
+    "écrite"
+   ],
+   "r": 2,
+   "e": "Avec avoir, le participe s'accorde avec le complément direct placé avant : « que », mis pour « les lettres » (féminin pluriel).",
+   "t": "Participe passé avec avoir : pas d'accord avec le sujet. Accord avec le complément direct seulement s'il est placé avant le verbe."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien font 3/4 + 1/6 ?",
+   "c": [
+    "4/10",
+    "11/12",
+    "4/24",
+    "1/2"
+   ],
+   "r": 1,
+   "e": "Dénominateur commun 12 : 3/4 = 9/12 et 1/6 = 2/12. 9/12 + 2/12 = 11/12.",
+   "t": "Pour additionner des fractions, on les met au même dénominateur (le plus petit multiple commun), puis on additionne les numérateurs."
+  },
+  {
+   "m": "Français",
+   "q": "Quelle est la nature du mot « dont » dans « Le livre dont je parle » ?",
+   "c": [
+    "Un pronom relatif",
+    "Une conjonction de coordination",
+    "Un adverbe",
+    "Un déterminant"
+   ],
+   "r": 0,
+   "e": "« Dont » remplace « le livre » et introduit une proposition relative : c'est un pronom relatif.",
+   "t": "Pronoms relatifs : qui, que, quoi, dont, où, lequel… Ils remplacent un nom (l'antécédent) et introduisent une proposition relative."
+  },
+  {
+   "m": "Sciences",
+   "q": "Dans quel organe la plupart des nutriments passent-ils dans le sang ?",
+   "c": [
+    "L'estomac",
+    "L'œsophage",
+    "Le gros intestin",
+    "L'intestin grêle"
+   ],
+   "r": 3,
+   "e": "Les nutriments traversent la paroi de l'intestin grêle pour passer dans le sang.",
+   "t": "Tube digestif : bouche, œsophage, estomac, intestin grêle (absorption des nutriments), gros intestin (absorption de l'eau)."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quel est le développement de 3(x + 4) ?",
+   "c": [
+    "3x + 4",
+    "x + 12",
+    "3x + 12",
+    "3x + 7"
+   ],
+   "r": 2,
+   "e": "On multiplie chaque terme par 3 : 3 × x + 3 × 4 = 3x + 12.",
+   "t": "Distributivité : a(b + c) = ab + ac. Le nombre devant la parenthèse multiplie tous les termes."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Anglais : complète « I ___ a brother. »",
+   "c": [
+    "has",
+    "have",
+    "am",
+    "is"
+   ],
+   "r": 1,
+   "e": "Avec « I », on dit « I have ». « Has » s'emploie avec he, she, it.",
+   "t": "To have : I have, you have, he/she/it has, we have, they have."
+  },
+  {
+   "m": "Français",
+   "q": "« Je t'ai dit mille fois de ranger ta chambre. » Quelle figure de style reconnais-tu ?",
+   "c": [
+    "Une hyperbole",
+    "Une comparaison",
+    "Une personnification",
+    "Une métaphore"
+   ],
+   "r": 0,
+   "e": "« Mille fois » exagère volontairement : c'est une hyperbole.",
+   "t": "Hyperbole : exagération. Personnification : une chose agit comme une personne. Litote : dire moins pour suggérer plus."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien valent 15 % de 200 ?",
+   "c": [
+    "15",
+    "3",
+    "45",
+    "30"
+   ],
+   "r": 3,
+   "e": "15 % de 200 = 0,15 × 200 = 30.",
+   "t": "Prendre p % d'un nombre, c'est le multiplier par p/100."
+  },
+  {
+   "m": "Français",
+   "q": "« Elle court comme une gazelle. » Quelle figure de style reconnais-tu ?",
+   "c": [
+    "Une hyperbole",
+    "Une métaphore",
+    "Une comparaison",
+    "Une litote"
+   ],
+   "r": 2,
+   "e": "Le mot « comme » relie la personne et la gazelle : c'est une comparaison.",
+   "t": "Comparaison : comparé + outil de comparaison (comme, tel, ressembler à) + comparant."
+  },
+  {
+   "m": "Sciences",
+   "q": "Lequel de ces mélanges est hétérogène ?",
+   "c": [
+    "L'eau salée",
+    "L'eau et l'huile",
+    "Le sirop dilué",
+    "L'air filtré"
+   ],
+   "r": 1,
+   "e": "On voit deux couches distinctes, l'eau et l'huile : le mélange est hétérogène.",
+   "t": "Mélange homogène : on ne distingue pas les constituants à l'œil nu. Mélange hétérogène : on les distingue."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien vaut la racine carrée de 49 ?",
+   "c": [
+    "7",
+    "9",
+    "24,5",
+    "14"
+   ],
+   "r": 0,
+   "e": "7 × 7 = 49, donc √49 = 7.",
+   "t": "La racine carrée de a est le nombre positif qui, multiplié par lui-même, donne a. Carrés utiles : 36, 49, 64, 81, 100, 121, 144."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Néerlandais : quel nombre est « twaalf » ?",
+   "c": [
+    "10",
+    "11",
+    "20",
+    "12"
+   ],
+   "r": 3,
+   "e": "Tien = 10, elf = 11, twaalf = 12, twintig = 20.",
+   "t": "Nombres en néerlandais : een, twee, drie, vier, vijf, zes, zeven, acht, negen, tien, elf, twaalf."
+  },
+  {
+   "m": "Français",
+   "q": "Il dit : « Je viendrai demain. » Comment rapporter cette phrase au discours indirect ?",
+   "c": [
+    "Il dit qu'il viendra le lendemain",
+    "Il dit que je viendrai demain",
+    "Il dit qu'il viendra demain",
+    "Il dit qu'il venait hier"
+   ],
+   "r": 2,
+   "e": "Le verbe introducteur « dit » est au présent : le temps et « demain » ne changent pas. Seul le pronom devient « il ».",
+   "t": "Au discours indirect, on change les pronoms. Si le verbe introducteur est au passé, on change aussi les temps et les repères (demain → le lendemain)."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien vaut 4 + 3 × 2 ?",
+   "c": [
+    "14",
+    "10",
+    "24",
+    "9"
+   ],
+   "r": 1,
+   "e": "On fait d'abord la multiplication : 3 × 2 = 6. Puis 4 + 6 = 10.",
+   "t": "Priorités : parenthèses, puis puissances, puis multiplications et divisions, puis additions et soustractions."
+  },
+  {
+   "m": "Français",
+   "q": "Dans « Elle semble heureuse », quelle est la fonction de « heureuse » ?",
+   "c": [
+    "Attribut du sujet",
+    "Complément direct du verbe",
+    "Épithète",
+    "Complément du nom"
+   ],
+   "r": 0,
+   "e": "« Semble » est un verbe attributif : « heureuse » dit comment est le sujet « elle ».",
+   "t": "Verbes attributifs : être, paraître, sembler, devenir, rester, demeurer… L'attribut s'accorde avec le sujet."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quelle technique permet de séparer du sable et de l'eau ?",
+   "c": [
+    "La fusion",
+    "L'aimantation",
+    "La dissolution",
+    "La filtration"
+   ],
+   "r": 3,
+   "e": "Le filtre retient le sable et laisse passer l'eau.",
+   "t": "Techniques de séparation : décantation, filtration, évaporation, distillation, tri magnétique."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quelle est l'aire d'un triangle de 10 cm de base et 6 cm de hauteur ?",
+   "c": [
+    "60 cm²",
+    "16 cm²",
+    "30 cm²",
+    "36 cm²"
+   ],
+   "r": 2,
+   "e": "Aire = base × hauteur : 2 = 10 × 6 : 2 = 30 cm².",
+   "t": "Aire du triangle = (b × h) : 2. La hauteur est perpendiculaire à la base."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Anglais : quel est le pluriel de « child » ?",
+   "c": [
+    "childs",
+    "children",
+    "childrens",
+    "childes"
+   ],
+   "r": 1,
+   "e": "« Child » a un pluriel irrégulier : « children ».",
+   "t": "Pluriels irréguliers anglais : child → children, man → men, woman → women, foot → feet, tooth → teeth."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le conditionnel présent du verbe « pouvoir » avec « nous » ?",
+   "c": [
+    "nous pourrions",
+    "nous pouvions",
+    "nous pourrons",
+    "nous puissions"
+   ],
+   "r": 0,
+   "e": "Conditionnel : radical du futur (pourr-) + terminaisons de l'imparfait (-ions).",
+   "t": "Conditionnel présent = radical du futur + -ais, -ais, -ait, -ions, -iez, -aient."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Un triangle rectangle a deux côtés de l'angle droit de 3 cm et 4 cm. Combien mesure l'hypoténuse ?",
+   "c": [
+    "25 cm",
+    "7 cm",
+    "12 cm",
+    "5 cm"
+   ],
+   "r": 3,
+   "e": "3² + 4² = 9 + 16 = 25, et √25 = 5. L'hypoténuse mesure 5 cm.",
+   "t": "Théorème de Pythagore : dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot exprime la cause ?",
+   "c": [
+    "mais",
+    "donc",
+    "car",
+    "or"
+   ],
+   "r": 2,
+   "e": "« Car » introduit la raison : je reste à la maison car il pleut.",
+   "t": "Cause : car, parce que, puisque. Conséquence : donc, c'est pourquoi. Opposition : mais, pourtant."
+  },
+  {
+   "m": "Sciences",
+   "q": "Dans quelle partie de la plante se fait surtout la photosynthèse ?",
+   "c": [
+    "Les racines",
+    "Les feuilles",
+    "Les fleurs",
+    "Les graines"
+   ],
+   "r": 1,
+   "e": "Les feuilles contiennent la chlorophylle et captent la lumière.",
+   "t": "Photosynthèse : eau + dioxyde de carbone + lumière → glucose + dioxygène. Elle a lieu dans les parties vertes."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien valent les 2/3 de 45 ?",
+   "c": [
+    "30",
+    "15",
+    "22,5",
+    "67,5"
+   ],
+   "r": 0,
+   "e": "45 : 3 = 15, puis 15 × 2 = 30.",
+   "t": "Fraction d'un nombre : on divise par le dénominateur, puis on multiplie par le numérateur."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Néerlandais : que signifie « Wat is je hobby? » ?",
+   "c": [
+    "Qui est ton ami ?",
+    "Où est ton école ?",
+    "Quelle heure est-il ?",
+    "Quel est ton loisir ?"
+   ],
+   "r": 3,
+   "e": "« Wat » veut dire quoi, quel. « Wat is je hobby? » demande ton loisir.",
+   "t": "Mots interrogatifs néerlandais : wat (quoi), wie (qui), waar (où), wanneer (quand), hoe (comment), hoeveel (combien)."
+  },
+  {
+   "m": "Français",
+   "q": "Quel mot complète la phrase : « Il ___ fallu partir. » ?",
+   "c": [
+    "à",
+    "as",
+    "a",
+    "ah"
+   ],
+   "r": 2,
+   "e": "On peut dire « il avait fallu partir » : c'est le verbe avoir, « a ».",
+   "t": "« A » = verbe avoir (remplaçable par « avait »). « À » = préposition."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien vaut (-12) : 4 ?",
+   "c": [
+    "3",
+    "-3",
+    "-48",
+    "48"
+   ],
+   "r": 1,
+   "e": "12 : 4 = 3. Un négatif divisé par un positif donne un négatif : -3.",
+   "t": "La règle des signes de la division est la même que celle de la multiplication."
+  },
+  {
+   "m": "Français",
+   "q": "Dans un récit écrit à la première personne (« je »), le narrateur est :",
+   "c": [
+    "un personnage de l'histoire",
+    "absent de l'histoire",
+    "toujours l'auteur réel",
+    "le lecteur"
+   ],
+   "r": 0,
+   "e": "Le « je » raconte une histoire qu'il vit : le narrateur est un personnage.",
+   "t": "Le narrateur raconte l'histoire. Il ne faut pas le confondre avec l'auteur, la personne réelle qui a écrit le livre."
+  },
+  {
+   "m": "Sciences",
+   "q": "Sur Terre, quel est environ le poids d'un objet de 2 kg ? (g ≈ 10 N/kg)",
+   "c": [
+    "2 N",
+    "10 N",
+    "200 N",
+    "20 N"
+   ],
+   "r": 3,
+   "e": "Poids = masse × g = 2 × 10 = 20 N.",
+   "t": "La masse (kg) est la quantité de matière. Le poids (N) est la force d'attraction de la Terre sur l'objet : P = m × g."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Réduis l'expression 5a + 3a - 2a.",
+   "c": [
+    "6",
+    "10a",
+    "6a",
+    "8a - 2"
+   ],
+   "r": 2,
+   "e": "On additionne les coefficients : 5 + 3 - 2 = 6. Résultat : 6a.",
+   "t": "On ne peut additionner que des termes semblables (même lettre, même exposant). On garde la lettre."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Anglais : que signifie « What time is it? » ?",
+   "c": [
+    "Quel temps fait-il ?",
+    "Quelle heure est-il ?",
+    "Combien ça coûte ?",
+    "Où es-tu ?"
+   ],
+   "r": 1,
+   "e": "« What time is it? » demande l'heure. Pour la météo, on dit « What's the weather like? ».",
+   "t": "Mots interrogatifs anglais : what (quoi), who (qui), where (où), when (quand), how (comment), how much (combien)."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le but principal d'un texte argumentatif ?",
+   "c": [
+    "Convaincre le lecteur",
+    "Raconter une histoire",
+    "Donner des consignes",
+    "Décrire un lieu"
+   ],
+   "r": 0,
+   "e": "Un texte argumentatif défend une opinion avec des arguments pour convaincre.",
+   "t": "Texte narratif : raconter. Descriptif : décrire. Injonctif : faire faire. Argumentatif : convaincre."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "5 kg de pommes coûtent 12 €. Combien coûtent 8 kg au même prix ?",
+   "c": [
+    "15 €",
+    "96 €",
+    "20 €",
+    "19,20 €"
+   ],
+   "r": 3,
+   "e": "Prix d'un kilo : 12 : 5 = 2,40 €. Pour 8 kg : 8 × 2,40 = 19,20 €.",
+   "t": "Dans une situation de proportionnalité, on peut passer par l'unité ou utiliser un coefficient de proportionnalité."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le pluriel de « un travail » ?",
+   "c": [
+    "des travails",
+    "des travailles",
+    "des travaux",
+    "des travaus"
+   ],
+   "r": 2,
+   "e": "« Travail » fait partie des mots en -ail qui font leur pluriel en -aux.",
+   "t": "Les noms en -ail prennent un s au pluriel (des détails), sauf : bail, corail, émail, soupirail, travail, vantail, vitrail → -aux."
+  },
+  {
+   "m": "Sciences",
+   "q": "Une voiture parcourt 120 km en 2 heures. Quelle est sa vitesse moyenne ?",
+   "c": [
+    "240 km/h",
+    "60 km/h",
+    "122 km/h",
+    "30 km/h"
+   ],
+   "r": 1,
+   "e": "Vitesse = distance : durée = 120 : 2 = 60 km/h.",
+   "t": "Vitesse moyenne = distance parcourue : durée du trajet. En km/h, la distance est en km et la durée en heures."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Combien vaut 10⁴ ?",
+   "c": [
+    "10 000",
+    "1 000",
+    "40",
+    "100 000"
+   ],
+   "r": 0,
+   "e": "10⁴ = 10 × 10 × 10 × 10 = 10 000 : un 1 suivi de 4 zéros.",
+   "t": "10ⁿ s'écrit avec un 1 suivi de n zéros. 10⁻ⁿ = 0,00…1 avec le 1 au n-ième rang après la virgule."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Néerlandais : de quelle couleur est le chat dans « De kat is zwart » ?",
+   "c": [
+    "Blanc",
+    "Gris",
+    "Rouge",
+    "Noir"
+   ],
+   "r": 3,
+   "e": "« Zwart » signifie noir.",
+   "t": "Couleurs en néerlandais : wit (blanc), zwart (noir), rood (rouge), blauw (bleu), groen (vert), geel (jaune), grijs (gris)."
+  },
+  {
+   "m": "Français",
+   "q": "Lequel de ces mots est invariable ?",
+   "c": [
+    "heureux",
+    "grand",
+    "souvent",
+    "beau"
+   ],
+   "r": 2,
+   "e": "« Souvent » est un adverbe : il ne change jamais de forme.",
+   "t": "Les mots invariables : adverbes, prépositions, conjonctions. Les noms, adjectifs, déterminants et verbes varient."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quelle est la médiane de la série 3, 7, 9, 12, 20 ?",
+   "c": [
+    "10,2",
+    "9",
+    "12",
+    "7"
+   ],
+   "r": 1,
+   "e": "La série est rangée et compte 5 valeurs. La valeur du milieu est la 3e : 9. 10,2 serait la moyenne.",
+   "t": "Médiane : valeur du milieu d'une série rangée dans l'ordre. Moyenne : somme des valeurs divisée par leur nombre."
+  },
+  {
+   "m": "Français",
+   "q": "Quel est le passé simple du verbe « être » avec « ils » ?",
+   "c": [
+    "ils furent",
+    "ils étaient",
+    "ils seront",
+    "ils fussent"
+   ],
+   "r": 0,
+   "e": "Passé simple de être : je fus, tu fus, il fut, nous fûmes, vous fûtes, ils furent.",
+   "t": "Le passé simple sert aux actions de premier plan dans un récit. L'imparfait sert au décor et aux descriptions."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quels vaisseaux ramènent le sang vers le cœur ?",
+   "c": [
+    "Les artères",
+    "Les tendons",
+    "Les nerfs",
+    "Les veines"
+   ],
+   "r": 3,
+   "e": "Les veines ramènent le sang vers le cœur. Les artères l'en éloignent.",
+   "t": "Artères : du cœur vers les organes. Veines : des organes vers le cœur. Capillaires : très fins, dans les organes."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quel est l'angle supplémentaire d'un angle de 65° ?",
+   "c": [
+    "25°",
+    "295°",
+    "115°",
+    "65°"
+   ],
+   "r": 2,
+   "e": "Deux angles supplémentaires font 180° : 180 - 65 = 115°.",
+   "t": "Complémentaires : somme de 90°. Supplémentaires : somme de 180°."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Anglais : complète « She is ___ than her sister. » (tall)",
+   "c": [
+    "more tall",
+    "taller",
+    "tallest",
+    "the taller"
+   ],
+   "r": 1,
+   "e": "Avec un adjectif court, le comparatif se forme en ajoutant -er : taller than.",
+   "t": "Comparatif : adjectif court + -er + than (taller than) ; adjectif long : more + adjectif + than (more beautiful than)."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quelle est la factorisation de 6x + 9 ?",
+   "c": [
+    "3(2x + 3)",
+    "6(x + 9)",
+    "3(2x + 9)",
+    "9(x + 6)"
+   ],
+   "r": 0,
+   "e": "3 divise 6 et 9 : 6x + 9 = 3 × 2x + 3 × 3 = 3(2x + 3).",
+   "t": "Factoriser, c'est mettre en évidence un facteur commun. On vérifie en développant."
+  },
+  {
+   "m": "Sciences",
+   "q": "Dans l'eau salée, quel est le solvant ?",
+   "c": [
+    "Le sel",
+    "L'air",
+    "Le sucre",
+    "L'eau"
+   ],
+   "r": 3,
+   "e": "L'eau dissout le sel : l'eau est le solvant, le sel est le soluté.",
+   "t": "Solution = solvant (qui dissout) + soluté (qui est dissous)."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quel est le périmètre d'un cercle de 10 cm de rayon ? (π ≈ 3,14)",
+   "c": [
+    "31,4 cm",
+    "314 cm",
+    "62,8 cm",
+    "628 cm"
+   ],
+   "r": 2,
+   "e": "Périmètre = 2 × π × r = 2 × 3,14 × 10 = 62,8 cm. 314 cm² serait l'aire du disque.",
+   "t": "Cercle : P = 2 × π × r (ou π × d). Disque : A = π × r²."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Néerlandais : que signifie « Ik heb honger » ?",
+   "c": [
+    "J'ai soif",
+    "J'ai faim",
+    "J'ai froid",
+    "J'ai peur"
+   ],
+   "r": 1,
+   "e": "« Honger » veut dire faim. J'ai soif se dit « Ik heb dorst ».",
+   "t": "Avec « hebben » (avoir) : ik heb honger (faim), ik heb dorst (soif), ik heb het koud (j'ai froid)."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Comment s'écrit 0,004 en notation scientifique ?",
+   "c": [
+    "4 × 10⁻³",
+    "4 × 10³",
+    "0,4 × 10⁻²",
+    "4 × 10⁻⁴"
+   ],
+   "r": 0,
+   "e": "On déplace la virgule de 3 rangs vers la droite pour obtenir 4 : 0,004 = 4 × 10⁻³.",
+   "t": "Notation scientifique : a × 10ⁿ avec a compris entre 1 et 10 (1 inclus, 10 exclu)."
+  },
+  {
+   "m": "Sciences",
+   "q": "Comment s'appelle le passage direct de l'état solide à l'état gazeux ?",
+   "c": [
+    "La vaporisation",
+    "La fusion",
+    "La condensation",
+    "La sublimation"
+   ],
+   "r": 3,
+   "e": "Solide → gaz sans passer par l'état liquide : c'est la sublimation.",
+   "t": "Les changements d'état ne changent pas la masse de la matière, seulement son état."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quelle est la solution de l'équation x/4 = 3 ?",
+   "c": [
+    "x = 7",
+    "x = 3/4",
+    "x = 12",
+    "x = 0,75"
+   ],
+   "r": 2,
+   "e": "On multiplie les deux membres par 4 : x = 3 × 4 = 12.",
+   "t": "Pour défaire une division, on multiplie. Pour défaire une multiplication, on divise. On fait la même chose des deux côtés."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Anglais : complète « They ___ playing football now. »",
+   "c": [
+    "is",
+    "are",
+    "am",
+    "be"
+   ],
+   "r": 1,
+   "e": "Avec « they », le verbe be se conjugue « are » : they are playing.",
+   "t": "Présent continu (action en cours) : be (am, is, are) + verbe en -ing. I am playing, she is playing, they are playing."
+  },
+  {
+   "m": "Mathématiques",
+   "q": "Quel est l'opposé de -7 ?",
+   "c": [
+    "7",
+    "-7",
+    "1/7",
+    "-1/7"
+   ],
+   "r": 0,
+   "e": "L'opposé de -7 est 7, car -7 + 7 = 0. 1/7 et -1/7 ne sont pas des opposés.",
+   "t": "Opposé de a : -a (leur somme vaut 0). Inverse de a : 1/a (leur produit vaut 1)."
+  },
+  {
+   "m": "Sciences",
+   "q": "Lequel de ces êtres vivants est formé d'une seule cellule ?",
+   "c": [
+    "Un champignon de Paris",
+    "Un chêne",
+    "Un chat",
+    "Une bactérie"
+   ],
+   "r": 3,
+   "e": "Une bactérie est formée d'une seule cellule : c'est un être unicellulaire.",
+   "t": "Unicellulaire : une seule cellule (bactéries, levures). Pluricellulaire : beaucoup de cellules (plantes, animaux)."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Néerlandais : que signifie « gisteren » ?",
+   "c": [
+    "Demain",
+    "Aujourd'hui",
+    "Hier",
+    "Toujours"
+   ],
+   "r": 2,
+   "e": "« Gisteren » veut dire hier.",
+   "t": "Repères de temps : gisteren (hier), vandaag (aujourd'hui), morgen (demain)."
+  },
+  {
+   "m": "Sciences",
+   "q": "Dans une fleur, que représente le pistil ?",
+   "c": [
+    "L'organe mâle",
+    "L'organe femelle",
+    "Une feuille",
+    "Une racine"
+   ],
+   "r": 1,
+   "e": "Le pistil est l'organe femelle : il contient les ovules.",
+   "t": "Étamines : organes mâles (pollen). Pistil : organe femelle (ovules). Après la fécondation, l'ovaire devient le fruit."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Anglais : que signifie « Can you help me, please? » ?",
+   "c": [
+    "Peux-tu m'aider, s'il te plaît ?",
+    "Veux-tu venir avec moi ?",
+    "Dois-tu partir ?",
+    "Sais-tu nager ?"
+   ],
+   "r": 0,
+   "e": "« Can » exprime la possibilité, « help » veut dire aider, « please » s'il te plaît.",
+   "t": "Can + verbe sans to : can you…? (peux-tu ?), I can (je peux), I can't (je ne peux pas)."
+  },
+  {
+   "m": "Sciences",
+   "q": "Lequel de ces liquides est un corps pur ?",
+   "c": [
+    "Le lait",
+    "L'eau de mer",
+    "Le jus d'orange",
+    "L'eau distillée"
+   ],
+   "r": 3,
+   "e": "L'eau distillée ne contient que de l'eau : c'est un corps pur.",
+   "t": "Corps pur : une seule substance. Mélange : plusieurs substances. Un corps pur a une température de fusion et d'ébullition fixe."
+  },
+  {
+   "m": "Langues modernes",
+   "q": "Néerlandais : que signifie « Hoeveel kost het? » ?",
+   "c": [
+    "Où est-ce ?",
+    "Comment vas-tu ?",
+    "Combien ça coûte ?",
+    "Quand est-ce ?"
+   ],
+   "r": 2,
+   "e": "« Hoeveel » veut dire combien et « kosten » coûter.",
+   "t": "Au magasin : Hoeveel kost het? (combien ça coûte ?), Het kost vijf euro (ça coûte cinq euros)."
+  },
+  {
+   "m": "Sciences",
+   "q": "Quel est le rôle des globules rouges ?",
+   "c": [
+    "Combattre les microbes",
+    "Transporter le dioxygène",
+    "Aider le sang à coaguler",
+    "Digérer les aliments"
+   ],
+   "r": 1,
+   "e": "Les globules rouges transportent le dioxygène des poumons vers les cellules.",
+   "t": "Globules rouges : transport du dioxygène. Globules blancs : défense contre les microbes. Plaquettes : coagulation."
+  }
  ]
 }

@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V60**
+Version : **celinelaruelle V61**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -467,3 +467,11 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - `assets/affichage-sans-saut.js` (dans <head>) sur Blog, Article, Livres et défi CE1D : les zones marquées `data-sans-saut` sont masquées en gardant leur place, la dernière version vue dans ce navigateur est remise aussitôt, la zone est montrée dès que Firebase l'a remplie, et tout au plus tard après 1,5 s. Contenus publics uniquement.
 - Test (image par image, Firebase ralenti à 1 s, 375 px) : 1re visite, liste masquée puis articles directement ; 2e visite, articles visibles en 0,07 s.
 
+
+## V61 — Défi du jour complet et page CEB/CE1D pour le référencement
+
+- 93 défis CEB et 93 défis CE1D (au lieu de 30) : un nouveau chaque jour du 21 mars au jour de l'épreuve. Le jour est calculé à l'heure de Bruxelles, donc le même défi pour tout le monde.
+- Chaque défi a une explication (e) et un rappel de théorie (t). Après la réponse : « Juste ! » ou « Faux. », la bonne réponse, l'explication, le rappel, un lien vers Céline et un lien vers le blog.
+- La bonne réponse est répartie sur les 4 positions (ordre fixe, identique pour tous).
+- Page ceb-ce1d.html : section « Exercices corrigés » (6 exemples lisibles par Google), section « À lire sur le blog » (3 derniers articles parus, thèmes CEB, examens et méthode en priorité, fichier assets/blog-ceb.js), question FAQ en plus, description revue.
+- Les exercices sont originaux : à faire relire par Céline.

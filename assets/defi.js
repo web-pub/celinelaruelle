@@ -1,18 +1,29 @@
-/* Site de Céline Laruelle — V58
+/* Site de Céline Laruelle — V61
    © 2026 Hélène Laruelle. Tous droits réservés.
 
    PAGE CEB ET CE1D 2027
    1. Comptes à rebours jusqu'aux épreuves (dates officielles enseignement.be).
    2. Défi du jour : un exercice CEB et un exercice CE1D par jour, à partir du
       21 mars 2027 (12 semaines avant les épreuves). Avant cette date, un
-      exercice d'essai. Les 30 exercices de chaque niveau tournent ensuite.
+      exercice d'essai. V61 : 93 défis par niveau, un nouveau chaque jour
+      jusqu'au jour de l'épreuve. Le jour est calculé à l'heure de Bruxelles :
+      tout le monde voit le même défi le même jour, même en revenant 10 fois.
+      Après la réponse : « Juste » ou « Faux », l'explication, un rappel de
+      théorie, un lien vers Céline et un lien vers le blog.
       L'élève peut refaire les défis déjà ouverts (boutons précédent / suivant).
    RGPD : rien n'est envoyé. Les réponses sont gardées dans le navigateur
    (localStorage), sans nom ni identifiant. Tout le texte passe par textContent. */
 (function () {
   var JOUR = 86400000;
-  function minuit(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
-  var aujourdhui = minuit(new Date());
+  /* Date du jour à Bruxelles (même défi pour tous, quel que soit le fuseau de l'appareil). */
+  function dateBruxelles() {
+    try {
+      var p = new Intl.DateTimeFormat('fr-BE', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var v = {}; p.forEach(function (x) { v[x.type] = x.value; });
+      return new Date(+v.year, +v.month - 1, +v.day);
+    } catch (e) { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  }
+  var aujourdhui = dateBruxelles();
 
   /* ---------- 1. Comptes à rebours ---------- */
   function compte(id, dateTexte) {
@@ -50,7 +61,7 @@
     var liste = donnees[niveau];
     var p = donnees.debut.split('-');
     var debut = new Date(+p[0], +p[1] - 1, +p[2]);
-    var jours = Math.floor((aujourdhui - debut) / JOUR);
+    var jours = Math.round((aujourdhui - debut) / JOUR);
     essai = jours < 0;
     maxOuvert = essai ? 0 : Math.min(jours, 1000);
     position = maxOuvert;
@@ -104,14 +115,25 @@
     r[niveau][idx] = bon ? 1 : 0;
     ecrire(r);
     var expl = el('div', 'defi-explication ' + (bon ? 'ok' : 'ko'));
-    expl.appendChild(el('strong', null, bon ? 'Bonne réponse.' : 'Pas tout à fait.'));
+    expl.appendChild(el('strong', 'defi-verdict', bon ? 'Juste !' : 'Faux.'));
+    if (!bon) expl.appendChild(el('p', 'defi-bonne', 'La bonne réponse : ' + ex.c[ex.r]));
     expl.appendChild(el('p', null, ex.e));
     carte.appendChild(expl);
+    if (ex.t) {
+      var rappel = el('div', 'defi-rappel');
+      rappel.appendChild(el('strong', null, 'Rappel'));
+      rappel.appendChild(el('p', null, ex.t));
+      carte.appendChild(rappel);
+    }
     var aide = el('p', 'defi-aide');
     aide.appendChild(document.createTextNode('Une matière coince ? '));
     var lien = el('a', null, 'Besoin d\'aide ? Contactez Céline');
     lien.href = 'contact.html';
     aide.appendChild(lien);
+    aide.appendChild(document.createTextNode(' Envie d\'aller plus loin ? '));
+    var blog = el('a', null, 'Lisez les articles du blog');
+    blog.href = '#blog-ceb';
+    aide.appendChild(blog);
     carte.appendChild(aide);
     score();
   }
@@ -127,7 +149,7 @@
   btnPrec.addEventListener('click', function () { if (position > 0) { position--; afficher(); } });
   btnSuiv.addEventListener('click', function () { if (position < maxOuvert) { position++; afficher(); } });
 
-  fetch('assets/defis-ceb-ce1d.json?v=V60').then(function (r) { return r.json(); }).then(function (d) {
+  fetch('assets/defis-ceb-ce1d.json?v=V61').then(function (r) { return r.json(); }).then(function (d) {
     donnees = d; calculer(); afficher();
   }).catch(function () {
     carte.textContent = 'Le défi n\'a pas pu être chargé. Rechargez la page dans un instant.';
