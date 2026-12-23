@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import { doc, getDoc, setDoc, updateDoc, addDoc, collection, deleteDoc } from 'firebase/firestore';
 
+process.on('unhandledRejection', (e) => { console.log('::error::Erreur ' + String(e && e.message || e).slice(0, 300)); process.exit(1); });
 const env = await initializeTestEnvironment({ projectId: 'demo-celine', firestore: { rules: readFileSync('../../firestore.rules', 'utf8'), host: '127.0.0.1', port: 8080 } });
 const ADR = 'super.test@example.com';
 await env.withSecurityRulesDisabled(async (c) => {
@@ -19,7 +20,7 @@ const pwd = (uid) => env.authenticatedContext(uid, { firebase: { sign_in_provide
 const goo = (uid, email) => env.authenticatedContext(uid, { email, email_verified: true, firebase: { sign_in_provider: 'google.com' } }).firestore();
 const anon = env.unauthenticatedContext().firestore();
 let ok = 0, ko = 0;
-async function t(nom, p) { try { await p; ok++; console.log('OK  ', nom); } catch (e) { ko++; console.log('ÉCHEC', nom, '-', e.message); } }
+async function t(nom, p) { try { await p; ok++; console.log('OK  ', nom); } catch (e) { ko++; console.log('::error::ÉCHEC ' + nom + ' - ' + String(e.message).slice(0, 200)); } }
 
 await t('visiteur : coffre refusé', assertFails(getDoc(doc(anon, 'passwords_vault/membre'))));
 await t('admin : coffre refusé', assertFails(getDoc(doc(pwd('admin'), 'passwords_vault/membre'))));
