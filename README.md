@@ -21,6 +21,11 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V75 — Carte qui tourne toute seule et Céline en bonnet de Noël
+
+- La carte « Joyeux Noël / et bonne année 2027 » tourne toute seule en 3D, un peu plus vite que le livre, et ralentit quand une face est lisible. Immobile si l'appareil demande moins d'animations.
+- Photo de l'accueil : Céline avec un bonnet de Noël (`celine-photo-noel.webp`) ; la photo habituelle et le ruban reviennent d'eux-mêmes le 03/01/2027 à 23 h.
+
 ## V74 — Carte de vœux qui se retourne en 3D
 
 - Deux images d'Hélène : « Joyeux Noël » devant, « et bonne année 2027 » derrière. La carte se retourne en 3D au survol de la souris (ordinateur), au toucher (téléphone) et avec Entrée ou Espace (clavier). Sans animation si l'appareil demande moins d'animations.

@@ -9,15 +9,21 @@ html.fin-fetes .banniere-fetes{display:none}
 /* Site de Céline : bannière un peu plus étroite sur ordinateur. */
 .banniere-fetes:not(.banniere-fetes--carte){max-width:940px}
 
-/* V74 — Carte qui se retourne en 3D : « Joyeux Noël » devant, « et bonne année 2027 » derrière.
-   Survol de la souris sur ordinateur ; toucher (ou Entrée / Espace) sur téléphone et au clavier. */
-.banniere-flip{perspective:1400px;cursor:pointer;outline:none}
-.banniere-flip .flip-inner{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.75,.25,1.15)}
+/* V75 — Carte qui tourne toute seule en 3D, comme le livre mais un peu plus vite : elle ralentit
+   quand une face est bien lisible (« Joyeux Noël » puis « et bonne année 2027 »). Rotation posée par fetes-2027.js. */
+.banniere-flip{perspective:3200px}
+.banniere-fetes--carte.banniere-flip{perspective:1600px}
+@media (max-width:699px){.banniere-flip{perspective:1600px}}
+.banniere-flip .flip-inner{position:relative;transform-style:preserve-3d;transform:rotateX(-4deg) rotateY(0deg)}
 .banniere-flip .flip-face{display:block;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .banniere-flip .flip-face img,.banniere-flip img.flip-face{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 30px rgba(110,80,40,.20)}
 .banniere-fetes--carte.banniere-flip .flip-face img,.banniere-fetes--carte.banniere-flip img.flip-face{border-radius:10px;box-shadow:0 6px 16px rgba(110,80,40,.16)}
 .banniere-flip .flip-arriere{position:absolute;inset:0;transform:rotateY(180deg)}
-.banniere-flip.retourne .flip-inner{transform:rotateY(180deg)}
-@media (hover:hover) and (pointer:fine){.banniere-flip:hover .flip-inner{transform:rotateY(180deg) translateZ(18px)}}
-.banniere-flip:focus-visible .flip-inner{outline:3px solid var(--accent,#B4482A);outline-offset:4px;border-radius:12px}
-@media (prefers-reduced-motion:reduce){.banniere-flip .flip-inner{transition:none}}
+
+/* Photo de Céline avec son bonnet de Noël jusqu'au 03/01/2027 à 23 h, puis la photo habituelle revient. */
+.hero-photo-fetes{display:none}
+html:not(.fin-fetes) .hero-photo-wrap picture{display:none}
+html:not(.fin-fetes) .hero-photo-wrap .ruban{display:none}
+html:not(.fin-fetes) .hero-photo-fetes{display:block;width:100%;max-width:390px;height:auto;filter:drop-shadow(0 18px 26px rgba(43,38,34,.20))}
+@media(max-width:820px){html:not(.fin-fetes) .hero-photo-fetes{max-width:253px}}
+@media(max-width:760px){html:not(.fin-fetes) .hero-photo-fetes{max-width:218px}}
