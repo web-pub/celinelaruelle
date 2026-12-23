@@ -21,6 +21,11 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V68 — Noël renforcé (Céline, grande fan de Noël)
+
+- Noël renforcé : guirlande lumineuse qui clignote, sapin illuminé avec étoile, boules qui se balancent, plus de neige. Sapin et boules sur grand écran seulement (dans les marges, rien ne cache le texte ni les boutons) ; sur téléphone : guirlande, neige et couleurs. Arrêt automatique le 03/01/2027 à 23 h.
+- Version « fan » sur ce site (`--noel-fan:1`) : plus d'ampoules, 6 boules, sapin plus grand, plus de flocons.
+
 ## V67 — Habillage de Noël jusqu'au 03/01/2027 à 23 h
 
 - `assets/noel.js` et `assets/noel.css` sur toutes les pages : couleurs de Noël (rouge, vert sapin, or), guirlande fine en haut de l'écran, neige légère dessinée en CSS.
