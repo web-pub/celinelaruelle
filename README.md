@@ -21,6 +21,10 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V69 — Signature Hexelya (logo HL)
+
+- Logo HL en bas à droite des pages publiques, avec un lien vers Hexelya, comme sur le site des Cabots. Sur téléphone, il passe au-dessus de la barre de contact.
+
 ## V68 — Noël renforcé (Céline, grande fan de Noël)
 
 - Noël renforcé : guirlande lumineuse qui clignote, sapin illuminé avec étoile, boules qui se balancent, plus de neige. Sapin et boules sur grand écran seulement (dans les marges, rien ne cache le texte ni les boutons) ; sur téléphone : guirlande, neige et couleurs. Arrêt automatique le 03/01/2027 à 23 h.
