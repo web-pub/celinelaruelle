@@ -1,4 +1,4 @@
-# Site de Céline Laruelle — V58
+# Site de Céline Laruelle — V76 (logo papillon dans l'en-tête et le pied de page)
 # © 2026 Hélène Laruelle. Tous droits réservés.
 # Génère les PDF de la page CEB et CE1D : 2 plannings (élève + parents) et 4 fiches méthode.
 # Usage : python3 outils/pdf_ceb.py <dossier des polices TTF>
@@ -20,17 +20,33 @@ ACCENT = HexColor('#B4482A'); MIEL = HexColor('#E3A72F'); CREME = HexColor('#F6E
 BRUN = HexColor('#2B2622'); TAUPE = HexColor('#6E645B'); TRAIT = HexColor('#EAE0CF')
 W, H = A4; M = 42
 
+def logo(c, cx, cy, d):
+    """Logo de Céline (papillon crème sur rond terracotta), dessiné en vectoriel comme assets/favicon.svg."""
+    k = d / 64
+    c.saveState(); c.translate(cx - d / 2, cy + d / 2); c.scale(k, -k)
+    c.setFillColor(ACCENT); c.circle(32, 32, 31, stroke=0, fill=1)
+    c.translate(9, 14); c.scale(.21, .21)
+    c.setStrokeColor(HexColor('#F7F0E4')); c.setLineWidth(13); c.setLineCap(1); c.setLineJoin(1)
+    for pts in ([(110, 60), (90, 20, 40, 15, 30, 45), (22, 68, 55, 78, 80, 68), (60, 85, 30, 110, 45, 130), (58, 148, 90, 130, 100, 100)],
+                [(110, 60), (130, 20, 180, 15, 190, 45), (198, 68, 165, 78, 140, 68), (160, 85, 190, 110, 175, 130), (162, 148, 130, 130, 120, 100)]):
+        p = c.beginPath(); p.moveTo(*pts[0])
+        for q in pts[1:]: p.curveTo(*q)
+        c.drawPath(p, stroke=1, fill=0)
+    p = c.beginPath(); p.moveTo(110, 60); p.lineTo(100, 100); c.drawPath(p, stroke=1, fill=0)
+    c.restoreState()
+
 def entete(c, titre, sous):
     c.setFillColor(CREME); c.rect(0, H - 118, W, 118, stroke=0, fill=1)
-    c.setFillColor(MIEL); c.circle(W - 70, H - 58, 34, stroke=0, fill=1)
+    logo(c, W - 70, H - 58, 68)  # V76 : le logo papillon remplace le rond jaune
     c.setFillColor(ACCENT); c.setFont('JostM', 9); c.drawString(M, H - 40, 'CÉLINE LARUELLE · COACH SCOLAIRE À HUY')
     c.setFillColor(BRUN); c.setFont('FrauncesB', 22); c.drawString(M, H - 70, titre)
     c.setFont('Jost', 11); c.setFillColor(TAUPE); c.drawString(M, H - 92, sous)
 
 def pied(c):
     c.setFillColor(ACCENT); c.rect(0, 0, W, 46, stroke=0, fill=1)
+    c.setFillColor(white); c.circle(M + 11, 23, 12.5, stroke=0, fill=1); logo(c, M + 11, 23, 23)
     c.setFillColor(white); c.setFont('JostM', 10.5)
-    c.drawString(M, 18, "Besoin d'aide ? Contactez Céline : web-pub.github.io/celinelaruelle/contact.html")
+    c.drawString(M + 32, 18, "Besoin d'aide ? Contactez Céline : web-pub.github.io/celinelaruelle/contact.html")
     c.setFont('Jost', 8); c.drawRightString(W - M, 18, '© 2026 Céline Laruelle')
 
 def para(c, txt, x, y, larg, police='Jost', taille=10.5, couleur=BRUN, inter=1.38):

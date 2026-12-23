@@ -1139,3 +1139,9 @@ a.tab-btn { text-decoration: none; }
 .badge-hl{width:64px;height:auto;opacity:.9;transition:opacity .2s ease,transform .2s ease;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2));display:block}
 @media (hover:hover) and (pointer:fine){.badge-hl-link:hover .badge-hl{opacity:1;transform:scale(1.06)}}
 @media (max-width:760px){.badge-hl{width:44px}body.avec-barre-contact .badge-hl-link{bottom:84px;right:10px}}
+
+/* V76 — Logo papillon aussi dans le pied de page et dans l'en-tête des espaces connectés. */
+.footer-marque{display:inline-flex;align-items:center}
+.footer-logo{width:28px;height:28px;flex:0 0 28px;margin-right:8px}
+.app-header .brand{display:inline-flex;align-items:center;gap:8px}
+.brand-logo-app{width:26px;height:26px;flex:0 0 26px;background:var(--cream-light);border-radius:50%}

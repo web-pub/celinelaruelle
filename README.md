@@ -21,6 +21,11 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V76 — Logo papillon un peu partout
+
+- Fiches et plannings PDF (page CEB et CE1D) : le logo papillon remplace le rond jaune de l'en-tête et apparaît aussi dans le pied de page (`outils/pdf_ceb.py`, 7 PDF régénérés).
+- Pied de page de toutes les pages publiques et en-tête des espaces connectés (admin, super admin, membre) : logo papillon devant « Céline Laruelle ».
+
 ## V75 — Carte qui tourne toute seule et Céline en bonnet de Noël
 
 - La carte « Joyeux Noël / et bonne année 2027 » tourne toute seule en 3D, un peu plus vite que le livre, et ralentit quand une face est lisible. Immobile si l'appareil demande moins d'animations.
