@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V51**
+Version : **celinelaruelle V52**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -408,3 +408,8 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 ## V51 — Bouton téléphone lisible au survol
 
 - Bandes terracotta (accueil et pages intérieures) : au survol, le bouton du numéro de téléphone passe en fond blanc avec le texte terracotta (il restait blanc sur blanc).
+
+## V52 — Liste du blog plus large
+
+- Page Blog : liste élargie (1 120 px), titre sur une seule ligne (coupé par « … » s il est trop long, titre complet au survol), vignette au format des images (168 x 88), résumé sur une ligne. On voit environ 5 articles par écran sur ordinateur.
+- Téléphone : vignette 96 x 64, titre sur 2 lignes maximum, sans résumé.
