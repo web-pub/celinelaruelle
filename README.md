@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V50**
+Version : **celinelaruelle V51**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -404,3 +404,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Le point s'éteint dès que le membre ouvre le blog, un article, ou clique sur la tuile.
 - Aucune règle Firebase à changer (lecture publique des articles publiés, déjà permise).
 
+
+## V51 — Bouton téléphone lisible au survol
+
+- Bandes terracotta (accueil et pages intérieures) : au survol, le bouton du numéro de téléphone passe en fond blanc avec le texte terracotta (il restait blanc sur blanc).

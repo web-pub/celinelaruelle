@@ -840,6 +840,8 @@ footer{background:var(--brun);}
 section > .cta-bande{max-width:1000px;}
 .cta-bande h2{margin:0;}
 .cta-bande .cta-group .btn-outline{color:#fff; border-color:#fff;}
+/* V51 : au survol, fond blanc et texte terracotta (le numéro restait blanc sur blanc). */
+.cta-bande .cta-group .btn-outline:hover, .cta-bande .cta-group .btn-outline:focus-visible{background:#fff; color:var(--accent); border-color:#fff;}
 
 /* ===================================================================
    V45 — Papillon qui s'envole vers le haut dans les bandeaux (assets/papillon.js)
