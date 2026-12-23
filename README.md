@@ -21,6 +21,12 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V70 — Vœux de Noël et chapeau de Père Noël
+
+- Carte de vœux sous le menu de l'accueil (visible jusqu'au 03/01/2027 23 h) avec guirlande lumineuse, boules et cadeaux dessinés ; chapeau de Père Noël sur le logo ; sapin flottant retiré.
+- Message : Céline souhaite de belles fêtes et une belle année 2027, avec un mot sur le coaching et un bouton « Prendre rendez-vous ».
+- Chapeau de Père Noël aussi sur la photo de Céline (le ruban adhésif revient après les fêtes).
+
 ## V69 — Signature Hexelya (logo HL)
 
 - Logo HL en bas à droite des pages publiques, avec un lien vers Hexelya, comme sur le site des Cabots. Sur téléphone, il passe au-dessus de la barre de contact.
