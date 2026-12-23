@@ -45,7 +45,14 @@
     taille();
     if (window.ResizeObserver) { var roLivre = new ResizeObserver(taille); roLivre.observe(boite); }
     var ry = -26, tire = false, bouge = false, x0 = 0, ry0 = 0, pause = 0;
-    function poser() { l3.style.transform = 'rotateX(-5deg) rotateY(' + ry + 'deg)'; }
+    function poser() {
+      l3.style.transform = 'rotateX(-5deg) rotateY(' + ry + 'deg)';
+      /* L'ombre au sol suit le livre : largeur et décalage selon l'angle. */
+      var a = ry * Math.PI / 180, c = Math.abs(Math.cos(a)), sn = Math.sin(a);
+      var larg = 0.84 * c + 0.16 * Math.abs(sn);
+      boite.style.setProperty('--ombre-l', (larg * 100).toFixed(1) + '%');
+      boite.style.setProperty('--ombre-x', (sn * -6).toFixed(1) + '%');
+    }
     poser();
     if (!calme) {
       (function tourne() {

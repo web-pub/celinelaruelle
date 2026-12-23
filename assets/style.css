@@ -1011,3 +1011,5 @@ a.tab-btn { text-decoration: none; }
 .livre3d::after{z-index:-1; pointer-events:none; bottom:0; height:14px;}
 .l3{z-index:1;}
 .l3-couv{box-shadow:none;}
+/* V56 : l'ombre suit la rotation du livre */
+.livre3d::after{left:50%; right:auto; width:var(--ombre-l, 84%); transform:translateX(calc(-50% + var(--ombre-x, 0%))); transition:none;}

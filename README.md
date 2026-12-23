@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V55**
+Version : **celinelaruelle V56**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -431,3 +431,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 ## V55 — Ombre du livre 3D
 
 - L'ombre au sol passe derrière le livre (elle se dessinait par-dessus le bas du livre quand il tourne). L'ombre intérieure de la couverture est retirée.
+
+## V56 — L'ombre suit le livre
+
+- L'ombre au sol change de largeur et se décale selon l'angle du livre (fine quand on voit la tranche, large quand on voit la couverture).
