@@ -482,3 +482,8 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Nouvelle colonne « Thème ». Compteur : articles affichés et total par statut.
 - Le filtre reste en place quand la liste se recharge après une modification.
 - Thème « CEB et CE1D » relié à la page ceb-ce1d.html.
+
+## V63 — Le livre est disponible (20 € TVAC)
+
+- Page Livre : « Disponible », prix affiché « 20 € TVAC », bouton « Commander le livre » vers le formulaire de contact (la Boutique de l'espace membre ne contient pas encore le livre), données structurées Book avec l'offre à 20 €.
+- Accueil : chiffre clé et bloc du livre mis à jour.
