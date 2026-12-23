@@ -36,7 +36,7 @@ async function chargerMembres(){
     zoneDemandes.innerHTML = '<p class="small-muted">Aucune demande en attente.</p>';
   }else{
     let rows = '';
-    /* V66 : efface le mot de passe des anciennes demandes (avant V66, le formulaire le demandait). */
+    /* V67 : efface le mot de passe des anciennes demandes (avant V67, le formulaire le demandait). */
     demandesSnap.forEach(doc => { if(doc.data().motdepasse !== undefined) doc.ref.update({ motdepasse: firebase.firestore.FieldValue.delete() }).catch(() => {}); });
     demandesSnap.forEach(doc => {
       const d = doc.data();
@@ -88,7 +88,7 @@ async function validerDemande(demandeId){
     const d = snap.data();
 
     let username = d.username;
-    /* V66 : le mot de passe n'est jamais repris de la demande (lisible par l'admin).
+    /* V67 : le mot de passe n'est jamais repris de la demande (lisible par l'admin).
        L'admin donne un mot de passe par défaut, à changer à la première connexion. */
     let motdepasse = '';
 
@@ -826,7 +826,7 @@ async function exporterRecettes(){
 }
 
 /* ---------------------- ONGLET BOUTIQUE ---------------------- */
-/* V66 : boutique (admin et super admin).
+/* V67 : boutique (admin et super admin).
    - Stock modifiable : -1 / +1 (vente en direct) ou nombre exact.
      Stock à 0 : le produit passe « En recommande » (les membres peuvent
      toujours commander). Si le produit est relié à un livre (livreId),

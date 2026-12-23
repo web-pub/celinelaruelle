@@ -21,6 +21,12 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V67 — Habillage de Noël jusqu'au 03/01/2027 à 23 h
+
+- `assets/noel.js` et `assets/noel.css` sur toutes les pages : couleurs de Noël (rouge, vert sapin, or), guirlande fine en haut de l'écran, neige légère dessinée en CSS.
+- Arrêt automatique le dimanche 3 janvier 2027 à 23 h, heure belge : la classe `noel` n'est plus posée, le site reprend ses couleurs sans nouvelle publication.
+- Pas de neige si l'appareil demande moins d'animations, ni à l'impression. Les fichiers peuvent être retirés après le 3 janvier.
+
 ## V66 — Mots de passe visibles par le Super Admin seul, par aucun autre moyen
 
 - Règle d'Hélène : les mots de passe restent visibles dans le coffre `passwords_vault`, pour le Super Admin seul. Personne d'autre ne doit pouvoir les voir, par aucun moyen.
