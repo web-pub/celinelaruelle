@@ -1122,3 +1122,11 @@ a.tab-btn { text-decoration: none; }
   .table-filtres .ligne-filtres th{display:block; padding:0; background:none;}
   .table-filtres .ligne-filtres th:first-child{grid-column:1 / -1;}
 }
+/* V64 : commande boutique */
+.cmd-remise{border:1px solid var(--cream-shade); border-radius:10px; padding:10px 12px; margin:12px 0;}
+.cmd-remise legend{font-weight:600; padding:0 6px;}
+.cmd-choix{display:flex; align-items:center; gap:10px; min-height:44px; font-weight:400; cursor:pointer;}
+.cmd-choix input{width:20px; height:20px; margin:0; flex:none;}
+.cmd-total{font-size:1.05rem; margin-top:12px;}
+.livre-remise{margin-top:16px;}
+.livre-boutons{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}

@@ -111,33 +111,98 @@ async function reserverCreneau(disponibiliteId){
   chargerPlanningMembre();
 }
 
+/* V64 : boutique. Commande dans une fenêtre (plus de prompt/alert) :
+   quantité, remise en main propre à Huy (gratuite) ou envoi bpost (frais
+   d'un colis officiel bpost, une fois par commande), total affiché.
+   RGPD : l'adresse n'est demandée que pour un envoi et n'est gardée que
+   dans la commande (utile pour l'expédition). */
+const FRAIS_BPOST = 12.50;
+const euros = n => Number(n).toLocaleString('fr-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+let PRODUITS_MEMBRE = {};
+
 async function chargerBoutiqueMembre(){
   const zone = document.getElementById('listeBoutiqueMembre');
   const snap = await db.collection('boutique_produits').get();
   if(snap.empty){ zone.innerHTML = '<p class="small-muted">Aucun produit disponible pour le moment.</p>'; return; }
+  PRODUITS_MEMBRE = {};
   let html = '<div class="grid-3">';
   snap.forEach(doc => {
     const p = doc.data();
+    PRODUITS_MEMBRE[doc.id] = p;
     html += `<div class="card">
       <h3>${esc(p.nom)}</h3>
       <p>${esc(p.description)}</p>
-      <p><strong>${esc(p.prix)} €</strong> — ${p.type === 'precommande' ? 'Précommande' : 'En stock'}</p>
-      <button class="btn btn-sm" onclick="commanderProduit(${jsArg(doc.id)},${jsArg(p.nom)})">Commander</button>
+      <p><strong>${esc(euros(p.prix))} TVAC</strong> — ${p.type === 'precommande' ? 'Précommande' : 'Disponible'}</p>
+      <p class="small-muted">Remise en main propre à Huy, ou envoi par bpost (${esc(euros(FRAIS_BPOST))} de frais d'envoi).</p>
+      <button class="btn btn-sm" onclick="commanderProduit(${jsArg(doc.id)})">Commander</button>
     </div>`;
   });
   html += '</div>';
   zone.innerHTML = html;
 }
 
-async function commanderProduit(produitId, produitNom){
-  const quantite = parseInt(prompt("Quantité souhaitée ?", "1") || '0', 10);
-  if(!quantite || quantite < 1) return;
-  const membreSnap = await db.collection('membres').doc(membreUid).get();
-  const m = membreSnap.data();
-  await db.collection('commandes').add({
-    membreId: membreUid, membreNom: m.prenom + ' ' + m.nom,
-    produitId, produitNom, quantite, statut: 'en_attente',
-    date: new Date().toLocaleDateString('fr-BE')
+function commanderProduit(produitId){
+  const p = PRODUITS_MEMBRE[produitId];
+  if(!p) return;
+  ouvrirModal(`
+    <h2>Commander : ${esc(p.nom)}</h2>
+    <div id="alerteCommande" class="alert alert-error hidden"></div>
+    <label for="cmd_qte">Quantité</label><input id="cmd_qte" type="number" min="1" max="20" value="1">
+    <fieldset class="cmd-remise"><legend>Comment recevoir votre commande ?</legend>
+      <label class="cmd-choix"><input type="radio" name="cmd_remise" value="main" checked> Remise en main propre à Huy (gratuit)</label>
+      <label class="cmd-choix"><input type="radio" name="cmd_remise" value="bpost"> Envoi par bpost (+ ${esc(euros(FRAIS_BPOST))} de frais d'envoi)</label>
+    </fieldset>
+    <div id="cmd_adresse" class="hidden">
+      <label for="cmd_rue">Rue et numéro</label><input id="cmd_rue" maxlength="120" autocomplete="street-address">
+      <label for="cmd_cp">Code postal</label><input id="cmd_cp" maxlength="10" inputmode="numeric" autocomplete="postal-code">
+      <label for="cmd_ville">Localité</label><input id="cmd_ville" maxlength="80" autocomplete="address-level2">
+      <p class="field-hint">L'adresse sert uniquement à l'envoi de cette commande.</p>
+    </div>
+    <p class="cmd-total">Total : <strong id="cmd_total"></strong></p>
+    <div class="text-center mt-24">
+      <button class="btn" id="cmd_envoyer">Envoyer la commande</button>
+      <button class="btn btn-outline" onclick="fermerModal()">Annuler</button>
+    </div>`);
+  const calc = () => {
+    const q = Math.max(1, Math.min(20, parseInt(document.getElementById('cmd_qte').value || '1', 10) || 1));
+    const envoi = document.querySelector('input[name=cmd_remise]:checked').value === 'bpost';
+    document.getElementById('cmd_adresse').classList.toggle('hidden', !envoi);
+    const total = q * Number(p.prix) + (envoi ? FRAIS_BPOST : 0);
+    document.getElementById('cmd_total').textContent = euros(total) + (envoi ? ` (dont ${euros(FRAIS_BPOST)} d'envoi)` : '');
+    return { q, envoi, total };
+  };
+  document.getElementById('cmd_qte').addEventListener('input', calc);
+  document.querySelectorAll('input[name=cmd_remise]').forEach(r => r.addEventListener('change', calc));
+  calc();
+  document.getElementById('cmd_envoyer').addEventListener('click', async () => {
+    const { q, envoi, total } = calc();
+    const adresse = envoi ? {
+      rue: document.getElementById('cmd_rue').value.trim(),
+      codePostal: document.getElementById('cmd_cp').value.trim(),
+      localite: document.getElementById('cmd_ville').value.trim()
+    } : null;
+    if(envoi && (!adresse.rue || !/^\d{4}$/.test(adresse.codePostal) || !adresse.localite)){
+      afficherAlerte('alerteCommande', "Pour un envoi, merci de compléter l'adresse (code postal belge à 4 chiffres).");
+      return;
+    }
+    const bouton = document.getElementById('cmd_envoyer'); bouton.disabled = true;
+    try{
+      const m = (await db.collection('membres').doc(membreUid).get()).data() || {};
+      const commande = {
+        membreId: membreUid, membreNom: ((m.prenom || '') + ' ' + (m.nom || '')).trim(),
+        produitId, produitNom: p.nom, quantite: q, prixUnitaire: Number(p.prix),
+        modeRemise: envoi ? 'bpost' : 'main', fraisEnvoi: envoi ? FRAIS_BPOST : 0,
+        total: Math.round(total * 100) / 100, statut: 'en_attente',
+        date: new Date().toLocaleDateString('fr-BE')
+      };
+      if(envoi) commande.adresseLivraison = adresse;
+      await db.collection('commandes').add(commande);
+      document.querySelector('#modalOverlay .modal').innerHTML = `<h2>Commande envoyée</h2>
+        <p>Merci ! Céline reviendra vers vous pour confirmer la commande et le paiement (${esc(euros(commande.total))}).</p>
+        <div class="text-center mt-24"><button class="btn" onclick="fermerModal()">Fermer</button></div>`;
+    }catch(err){
+      bouton.disabled = false;
+      afficherAlerte('alerteCommande', "La commande n'a pas pu être envoyée. Réessayez dans un instant.");
+    }
   });
-  alert("Commande envoyée ! Céline reviendra vers vous pour la confirmation.");
 }

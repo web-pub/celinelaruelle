@@ -487,3 +487,12 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 
 - Page Livre : « Disponible », prix affiché « 20 € TVAC », bouton « Commander le livre » vers le formulaire de contact (la Boutique de l'espace membre ne contient pas encore le livre), données structurées Book avec l'offre à 20 €.
 - Accueil : chiffre clé et bloc du livre mis à jour.
+
+## V64 — Le livre dans la Boutique, remise en main propre ou envoi bpost
+
+- Boutique de l'espace membre : fenêtre de commande (quantité 1 à 20, remise en main propre à Huy gratuite ou envoi bpost à 12,50 € par commande, total affiché). Plus de fenêtres prompt/alert.
+- Commande : nouveaux champs prixUnitaire, modeRemise (main / bpost), fraisEnvoi, total et, pour un envoi seulement, adresseLivraison (rue, code postal, localité).
+- Admin et super admin : colonnes Remise (avec l'adresse si envoi) et Total dans la liste des commandes.
+- Règles : la commande d'un membre est contrôlée (champs permis, statut « en_attente », quantité 1 à 20, mode de remise).
+- RGPD : l'adresse n'est demandée que pour un envoi ; elle reste dans la commande. Durée de conservation à fixer (proposition : supprimer l'adresse 3 mois après l'envoi).
+- Page Livre : les deux modes de remise et deux boutons (espace membre ou formulaire).

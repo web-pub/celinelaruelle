@@ -842,10 +842,14 @@ async function chargerBoutique(){
     let rowsC = '';
     for(const doc of commandesSnap.docs){
       const c = doc.data();
-      rowsC += `<tr><td>${esc(c.date)}</td><td>${esc(c.membreNom || c.membreId)}</td><td>${esc(c.produitNom)}</td><td>${esc(c.quantite)}</td><td>${esc(c.statut)}</td></tr>`;
+      const remise = c.modeRemise === 'bpost'
+        ? 'Envoi bpost' + (c.adresseLivraison ? ' : ' + [c.adresseLivraison.rue, (c.adresseLivraison.codePostal || '') + ' ' + (c.adresseLivraison.localite || '')].join(', ') : '')
+        : (c.modeRemise === 'main' ? 'En main propre (Huy)' : '—');
+      const total = typeof c.total === 'number' ? c.total.toLocaleString('fr-BE', { minimumFractionDigits: 2 }) + ' €' : '—';
+      rowsC += `<tr><td>${esc(c.date)}</td><td>${esc(c.membreNom || c.membreId)}</td><td>${esc(c.produitNom)}</td><td>${esc(c.quantite)}</td><td>${esc(remise)}</td><td>${esc(total)}</td><td>${esc(c.statut)}</td></tr>`;
     }
     zoneCommandes.innerHTML = commandesSnap.empty ? '<p class="small-muted">Aucune commande.</p>' :
-      `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Membre</th><th>Produit</th><th>Qté</th><th>Statut</th></tr></thead><tbody>${rowsC}</tbody></table></div>`;
+      `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Membre</th><th>Produit</th><th>Qté</th><th>Remise</th><th>Total</th><th>Statut</th></tr></thead><tbody>${rowsC}</tbody></table></div>`;
   }
 }
 

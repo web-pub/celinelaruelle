@@ -1,7 +1,7 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V63
+// Version du site : celinelaruelle V64
 // ===================================================================
 rules_version = '2';
 
@@ -80,7 +80,13 @@ service cloud.firestore {
     // ---- enfants ----
     match /enfants/{enfantId} {
       allow read: if estAdminOuSuper() || (estConnecte() && resource.data.membreId == request.auth.uid);
-      allow create: if estAdminOuSuper() || (estConnecte() && request.resource.data.membreId == request.auth.uid);
+      // V64 : la commande d'un membre est contrôlée (quantité, mode de remise, champs permis)
+      allow create: if estAdminOuSuper() || (estConnecte()
+        && request.resource.data.membreId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['membreId','membreNom','produitId','produitNom','quantite','prixUnitaire','modeRemise','fraisEnvoi','total','statut','date','adresseLivraison'])
+        && request.resource.data.statut == 'en_attente'
+        && request.resource.data.quantite is int && request.resource.data.quantite >= 1 && request.resource.data.quantite <= 20
+        && request.resource.data.modeRemise in ['main', 'bpost']);
       allow update, delete: if estAdminOuSuper();
     }
 
@@ -93,7 +99,13 @@ service cloud.firestore {
     // ---- reservations ----
     match /reservations/{id} {
       allow read: if estAdminOuSuper() || (estConnecte() && resource.data.membreId == request.auth.uid);
-      allow create: if estAdminOuSuper() || (estConnecte() && request.resource.data.membreId == request.auth.uid);
+      // V64 : la commande d'un membre est contrôlée (quantité, mode de remise, champs permis)
+      allow create: if estAdminOuSuper() || (estConnecte()
+        && request.resource.data.membreId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['membreId','membreNom','produitId','produitNom','quantite','prixUnitaire','modeRemise','fraisEnvoi','total','statut','date','adresseLivraison'])
+        && request.resource.data.statut == 'en_attente'
+        && request.resource.data.quantite is int && request.resource.data.quantite >= 1 && request.resource.data.quantite <= 20
+        && request.resource.data.modeRemise in ['main', 'bpost']);
       allow update, delete: if estAdminOuSuper() || (estConnecte() && resource.data.membreId == request.auth.uid);
     }
 
@@ -127,7 +139,13 @@ service cloud.firestore {
     // ---- commandes ----
     match /commandes/{id} {
       allow read: if estAdminOuSuper() || (estConnecte() && resource.data.membreId == request.auth.uid);
-      allow create: if estAdminOuSuper() || (estConnecte() && request.resource.data.membreId == request.auth.uid);
+      // V64 : la commande d'un membre est contrôlée (quantité, mode de remise, champs permis)
+      allow create: if estAdminOuSuper() || (estConnecte()
+        && request.resource.data.membreId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['membreId','membreNom','produitId','produitNom','quantite','prixUnitaire','modeRemise','fraisEnvoi','total','statut','date','adresseLivraison'])
+        && request.resource.data.statut == 'en_attente'
+        && request.resource.data.quantite is int && request.resource.data.quantite >= 1 && request.resource.data.quantite <= 20
+        && request.resource.data.modeRemise in ['main', 'bpost']);
       allow update, delete: if estAdminOuSuper();
     }
 
