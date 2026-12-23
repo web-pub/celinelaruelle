@@ -75,7 +75,7 @@ function connecter(identifiant, motDePasse, alerteId, onSuccess){
     .catch(err => afficherAlerte(alerteId, traduireErreur(err)));
 }
 
-/* V77 : connexion Google réservée au Super Admin (adresse autorisée dans acces_google, côté Firestore).
+/* V78 : connexion Google réservée au Super Admin (adresse autorisée dans acces_google, côté Firestore).
    À la première connexion, la fiche Super Admin de ce compte Google est créée ; les règles refusent tout autre compte. */
 function connecterGoogle(alerteId, onSuccess){
   masquerAlerte(alerteId);

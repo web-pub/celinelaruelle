@@ -1,15 +1,19 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V77
+// Version du site : celinelaruelle V78
 // ===================================================================
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // V78 : une connexion Google ne compte que pour une adresse autorisée (acces_google) ;
+    // tout autre compte Google est traité comme non connecté, partout.
     function estConnecte() {
-      return request.auth != null;
+      return request.auth != null && (request.auth.token.firebase.sign_in_provider != 'google.com'
+        || (request.auth.token.email_verified == true
+            && exists(/databases/$(database)/documents/acces_google/$(request.auth.token.email))));
     }
     function monRole() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
@@ -17,15 +21,14 @@ service cloud.firestore {
     function estAdminOuSuper() {
       return estConnecte() && (monRole() == 'admin' || monRole() == 'superadmin');
     }
-    // V77 : connexion Google du Super Admin. L'adresse autorisée n'est pas écrite dans ce fichier public :
+    // V78 : connexion Google du Super Admin. L'adresse autorisée n'est pas écrite dans ce fichier public :
     // elle est rangée dans acces_google/{adresse} (lisible et modifiable par le Super Admin seul).
     // Retirer ce document coupe immédiatement l'accès Google.
     function estGoogle() {
       return request.auth.token.firebase.sign_in_provider == 'google.com';
     }
     function googleAutorise() {
-      return estConnecte() && estGoogle() && request.auth.token.email_verified == true
-        && exists(/databases/$(database)/documents/acces_google/$(request.auth.token.email));
+      return estConnecte() && estGoogle();   // estConnecte() vérifie déjà l'adresse autorisée
     }
     function estSuperAdmin() {
       return estConnecte() && monRole() == 'superadmin' && (!estGoogle() || googleAutorise());
@@ -61,7 +64,7 @@ service cloud.firestore {
       // Un Admin ne gère que des membres, et ne peut jamais changer un rôle.
       allow create: if estSuperAdmin() ||
                      (estAdminOuSuper() && request.resource.data.role == 'membre') ||
-                     // V77 : première connexion Google d'Hélène : sa propre fiche Super Admin, rien d'autre
+                     // V78 : première connexion Google d'Hélène : sa propre fiche Super Admin, rien d'autre
                      (estSoiMeme(uid) && googleAutorise() && request.resource.data.role == 'superadmin'
                        && request.resource.data.keys().hasOnly(['username', 'role', 'email', 'connexionGoogle', 'derniereConnexion', 'dateCreation']));
       // V34-V36 : chacun note son changement de mot de passe et sa réponse à la demande d'avis
@@ -201,7 +204,7 @@ service cloud.firestore {
       allow write: if estAdminOuSuper();
     }
 
-    // ---- V77 : adresses Google autorisées pour le Super Admin ----
+    // ---- V78 : adresses Google autorisées pour le Super Admin ----
     match /acces_google/{adresse} {
       allow read, write: if estSuperAdmin();
     }

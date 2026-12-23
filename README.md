@@ -21,6 +21,11 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V78 — Accès Hexelya
+
+- Le lien s'appelle « Accès Hexelya ».
+- Règles : un compte Google non autorisé est traité comme non connecté partout (rien de lisible ni d'écrivable au-delà d'un visiteur). Trois tests ajoutés.
+
 ## V77 — Connexion Google du Super Admin et tests des règles
 
 - Lien discret « Accès Hexelya (compte Google) » sur la page de connexion : connexion Google réservée à Hélène.

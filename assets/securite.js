@@ -88,7 +88,7 @@ async function executerChangementMotDePasse(oblige){
 
 async function verifierMotDePasseTrimestriel(user, data){
   if(data.username === IDENTIFIANT_DEMO) return;           // compte démo : mot de passe fixe
-  // V77 : connexion Google (Hélène) : pas de mot de passe sur le site, la sécurité est celle du compte Google.
+  // V78 : connexion Google (Hélène) : pas de mot de passe sur le site, la sécurité est celle du compte Google.
   if(data.connexionGoogle === true || (user.providerData || []).some(p => p.providerId === 'google.com')) return;
   const ref = db.collection('users').doc(user.uid);
   // V35 : mot de passe de départ (par défaut) à changer obligatoirement à la première connexion
@@ -164,7 +164,7 @@ function valeurExport(v){
 async function lireToutesLesDonnees(collections){
   const res = {};
   for(const c of collections){
-    /* V77 : jamais de mot de passe dans une sauvegarde ou un export. */
+    /* V78 : jamais de mot de passe dans une sauvegarde ou un export. */
     try{ const s = await db.collection(c).get(); res[c] = s.docs.map(d => { const o = { _id: d.id, ...d.data() }; delete o.motdepasse; return o; }); }
     catch(e){ res[c] = { erreur: e.code || e.message }; }
   }

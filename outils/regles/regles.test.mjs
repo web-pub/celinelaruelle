@@ -31,6 +31,9 @@ await t('admin : ne crée pas de super admin', assertFails(setDoc(doc(pwd('admin
 await t('inscription avec mot de passe refusée', assertFails(addDoc(collection(anon, 'demandes_inscription'), { nom: 'A', prenom: 'B', email: 'a@b.be', telephone: '1', raison: '', username: 'ab', motdepasse: 'x', statut: 'en_attente', dateCreation: new Date() })));
 await t('admin : adresses Google illisibles', assertFails(getDoc(doc(pwd('admin'), 'acces_google/' + ADR))));
 await t('Google non autorisé : pas de fiche super admin', assertFails(setDoc(doc(goo('intrus', 'intrus@example.com'), 'users/intrus'), { username: 'x', role: 'superadmin', email: 'intrus@example.com', connexionGoogle: true, derniereConnexion: null, dateCreation: new Date() })));
+await t('Google non autorisé : config illisible', assertFails(getDoc(doc(goo('intrus', 'intrus@example.com'), 'config/version'))));
+await t('Google non autorisé : pas de journal de connexion', assertFails(addDoc(collection(goo('intrus', 'intrus@example.com'), 'connexions_log'), { uid: 'intrus' })));
+await t('mot de passe : config lisible', assertSucceeds(getDoc(doc(pwd('membre'), 'config/version'))));
 await t('Google autorisé : crée sa fiche super admin', assertSucceeds(setDoc(doc(goo('hg', ADR), 'users/hg'), { username: 'Hélène (Google)', role: 'superadmin', email: ADR, connexionGoogle: true, derniereConnexion: null, dateCreation: new Date() })));
 await t('Google autorisé : coffre lisible', assertSucceeds(getDoc(doc(goo('hg', ADR), 'passwords_vault/membre'))));
 await env.withSecurityRulesDisabled(async (c) => { await deleteDoc(doc(c.firestore(), 'acces_google/' + ADR)); });
