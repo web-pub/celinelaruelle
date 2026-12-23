@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V57**
+Version : **celinelaruelle V58**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -439,3 +439,11 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 ## V57 — Liens dans les articles
 
 - Dans le texte d'un article, `[texte](https://adresse)` s'affiche comme un lien sur « texte ». Seules les adresses https sont acceptées ; le texte passe par esc().
+
+## V58 — Page CEB et CE1D 2027
+
+- Nouvelle page `ceb-ce1d.html` (menu « CEB et CE1D », pied de page, sitemap) : dates officielles 2027, règles de réussite (sources enseignement.be et prof.cfwb.be), liens vers les anciennes épreuves, défi du jour, plannings, fiches méthode, ateliers de Céline, FAQ, « Besoin d'aide ? Contactez Céline ».
+- Défi du jour (`assets/defi.js`, `assets/defis-ceb-ce1d.json`) : 30 exercices CEB et 30 CE1D, originaux, **à faire relire par Céline**. Démarre le 21 mars 2027 ; avant, un exercice d'essai. Réponses gardées dans le navigateur (localStorage), rien n'est envoyé.
+- PDF générés par `outils/pdf_ceb.py` (polices du site converties en TTF) : `planning-ceb-2027.pdf`, `planning-ce1d-2027.pdf` (page élève + page parents), 4 fiches méthode (`fiche-consignes`, `fiche-conversions`, `fiche-graphiques`, `fiche-carte-mentale`).
+- Accueil : bandeau CEB/CE1D visible automatiquement du 1er mai au 25 juin 2027.
+- Articles de thème « ceb » : le lien de service pointe vers la nouvelle page.
