@@ -475,3 +475,10 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - La bonne réponse est répartie sur les 4 positions (ordre fixe, identique pour tous).
 - Page ceb-ce1d.html : section « Exercices corrigés » (6 exemples lisibles par Google), section « À lire sur le blog » (3 derniers articles parus, thèmes CEB, examens et méthode en priorité, fichier assets/blog-ceb.js), question FAQ en plus, description revue.
 - Les exercices sont originaux : à faire relire par Céline.
+
+## V62 — Filtres dans la liste des articles (admin et super admin)
+
+- Au-dessus des colonnes : recherche dans le titre (sans tenir compte des accents), thème, statut (non planifiés = brouillons, programmés, en ligne), mois de mise en ligne, bouton « Effacer les filtres ».
+- Nouvelle colonne « Thème ». Compteur : articles affichés et total par statut.
+- Le filtre reste en place quand la liste se recharge après une modification.
+- Thème « CEB et CE1D » relié à la page ceb-ce1d.html.

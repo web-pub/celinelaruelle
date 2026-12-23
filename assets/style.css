@@ -1112,3 +1112,13 @@ a.tab-btn { text-decoration: none; }
 .blog-ceb-lire{color:var(--accent); font-weight:600; font-size:.9rem;}
 @media(max-width:820px){.blog-ceb-liste{grid-template-columns:1fr;} .blog-ceb-carte{flex-direction:row;} .blog-ceb-carte img{width:120px; flex:none;}}
 .lien-fort{color:var(--accent); font-weight:600;}
+/* V62 : filtres au-dessus des colonnes (liste des articles du blog) */
+.table-filtres .ligne-filtres th{padding:6px 8px; background:var(--cream-light); vertical-align:top;}
+.table-filtres .ligne-filtres input, .table-filtres .ligne-filtres select{width:100%; min-width:0; max-width:100%; font-size:16px; min-height:40px; margin:0;}
+@media(max-width:700px){
+  .table-filtres thead{display:block;}
+  .table-filtres thead tr:first-child{display:none;}
+  .table-filtres .ligne-filtres{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:10px;}
+  .table-filtres .ligne-filtres th{display:block; padding:0; background:none;}
+  .table-filtres .ligne-filtres th:first-child{grid-column:1 / -1;}
+}

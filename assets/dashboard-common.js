@@ -918,7 +918,7 @@ const THEMES_BLOG = {
   stress:    { libelle: 'Stress', page: 'stress-examens.html', lien: 'Le stress des examens' },
   confiance: { libelle: 'Confiance et motivation', page: 'confiance-en-soi.html', lien: 'La confiance en soi' },
   devoirs:   { libelle: 'Devoirs et parents', page: 'devoirs-parents.html', lien: 'Les devoirs sans conflit' },
-  ceb:       { libelle: 'CEB et CE1D', page: 'accompagnement.html', lien: "L'accompagnement" }
+  ceb:       { libelle: 'CEB et CE1D', page: 'ceb-ce1d.html', lien: 'Préparer le CEB et le CE1D' }
 };
 async function prochaineDateLibre(){
   const snap = await db.collection('blog_articles').get();
@@ -935,32 +935,69 @@ function statutArticle(a){
   return { cle:'publie', html:'<span class="pill pill-valide">En ligne</span>' };
 }
 
+/* V62 : filtres au-dessus des colonnes de la liste des articles (titre,
+   statut, thème, mois de mise en ligne). Le filtre est gardé quand la liste
+   se recharge (après une modification). Tout le texte passe par esc(). */
+let BLOG_ADMIN = [];
+const FILTRE_BLOG = { texte: '', statut: '', theme: '', mois: '' };
+const MOIS_FR = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function cleMois(d){ return d ? d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') : 'sans'; }
+function libelleMois(cle){ if(cle === 'sans') return 'Sans date'; const [y, m] = cle.split('-'); return MOIS_FR[+m - 1] + ' ' + y; }
+function sansAccent(t){ return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+
 async function chargerBlog(){
   const zone = document.getElementById('listeArticles');
   if(!zone) return;
-  zone.innerHTML = '<p class="small-muted">Chargement...</p>';
   const snap = await db.collection('blog_articles').get();
   if(snap.empty){ zone.innerHTML = '<p class="small-muted">Aucun article pour le moment.</p>'; return; }
-  const articles = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-    .sort((a, b) => (tsVersDate(b.datePublication) || tsVersDate(b.dateCreation) || 0) - (tsVersDate(a.datePublication) || tsVersDate(a.dateCreation) || 0));
-  let rows = '';
-  articles.forEach(a => {
-    const st = statutArticle(a);
-    rows += `<tr>
-      <td>${esc(a.titre)}</td>
-      <td>${st.html}</td>
-      <td>${esc(a.datePublication ? formatDateHeure(tsVersDate(a.datePublication)) : (a.dateAffichage || '—'))}</td>
-      <td class="actions-cell">
+  BLOG_ADMIN = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+    .map(a => ({ ...a, _date: tsVersDate(a.datePublication), _statut: statutArticle(a) }))
+    .sort((a, b) => (b._date || tsVersDate(b.dateCreation) || 0) - (a._date || tsVersDate(a.dateCreation) || 0));
+  const mois = [...new Set(BLOG_ADMIN.map(a => cleMois(a._date)))].sort();
+  const sel = (id, options, valeur, titre) => `<select id="${id}" aria-label="${esc(titre)}">${options.map(([v, l]) => `<option value="${esc(v)}"${v === valeur ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  zone.innerHTML = `<p class="small-muted mb-24">Un article programmé se met en ligne tout seul à la date indiquée. Rythme : le dimanche à 20h30 pour les parents, le mercredi à 20h30 pour les jeunes.</p>
+    <div class="table-wrap table-filtres"><table><thead>
+      <tr><th>Titre</th><th>Thème</th><th>Statut</th><th>Mise en ligne</th><th></th></tr>
+      <tr class="ligne-filtres">
+        <th><input id="fbTexte" type="search" placeholder="Chercher un titre" aria-label="Chercher un titre" value="${esc(FILTRE_BLOG.texte)}"></th>
+        <th>${sel('fbTheme', [['', 'Tous les thèmes'], ...Object.entries(THEMES_BLOG).filter(([k]) => k).map(([k, t]) => [k, t.libelle]), ['aucun', '(aucun thème)']], FILTRE_BLOG.theme, 'Filtrer par thème')}</th>
+        <th>${sel('fbStatut', [['', 'Tous les statuts'], ['brouillon', 'Non planifiés (brouillons)'], ['programme', 'Programmés'], ['publie', 'En ligne']], FILTRE_BLOG.statut, 'Filtrer par statut')}</th>
+        <th>${sel('fbMois', [['', 'Tous les mois'], ...mois.map(m => [m, libelleMois(m)])], FILTRE_BLOG.mois, 'Filtrer par mois')}</th>
+        <th><button type="button" class="btn btn-sm btn-outline" id="fbEffacer">Effacer les filtres</button></th>
+      </tr>
+    </thead><tbody id="corpsBlogAdmin"></tbody></table></div>
+    <p class="small-muted mt-24" id="compteBlogAdmin"></p>`;
+  const lier = (id, cle, evt) => document.getElementById(id).addEventListener(evt, e => { FILTRE_BLOG[cle] = e.target.value; afficherBlogAdmin(); });
+  lier('fbTexte', 'texte', 'input'); lier('fbTheme', 'theme', 'change'); lier('fbStatut', 'statut', 'change'); lier('fbMois', 'mois', 'change');
+  document.getElementById('fbEffacer').addEventListener('click', () => { Object.keys(FILTRE_BLOG).forEach(k => FILTRE_BLOG[k] = ''); chargerBlog(); });
+  afficherBlogAdmin();
+}
+
+function afficherBlogAdmin(){
+  const corps = document.getElementById('corpsBlogAdmin');
+  if(!corps) return;
+  const t = sansAccent(FILTRE_BLOG.texte.trim());
+  const liste = BLOG_ADMIN.filter(a =>
+    (!t || sansAccent(a.titre).includes(t)) &&
+    (!FILTRE_BLOG.statut || a._statut.cle === FILTRE_BLOG.statut) &&
+    (!FILTRE_BLOG.theme || (FILTRE_BLOG.theme === 'aucun' ? !a.theme : a.theme === FILTRE_BLOG.theme)) &&
+    (!FILTRE_BLOG.mois || cleMois(a._date) === FILTRE_BLOG.mois));
+  corps.innerHTML = liste.length ? liste.map(a => `<tr>
+      <td data-label="Titre">${esc(a.titre)}</td>
+      <td data-label="Thème">${esc((THEMES_BLOG[a.theme] || {}).libelle || '—')}</td>
+      <td data-label="Statut">${a._statut.html}</td>
+      <td data-label="Mise en ligne">${esc(a._date ? formatDateHeure(a._date) : (a.dateAffichage || '—'))}</td>
+      <td class="actions-cell" data-label="">
         <button class="btn btn-sm btn-outline" onclick="ouvrirModalArticle(${jsArg(a.id)})">Modifier</button>
         ${a.publie
           ? `<button class="btn btn-sm btn-outline" onclick="depublierArticle(${jsArg(a.id)})">Repasser en brouillon</button>`
           : `<button class="btn btn-sm" onclick="ouvrirModalArticle(${jsArg(a.id)})">Programmer</button>`}
         <button class="btn btn-sm btn-danger" onclick="supprimerArticle(${jsArg(a.id)})">Supprimer</button>
       </td>
-    </tr>`;
-  });
-  zone.innerHTML = `<p class="small-muted mb-24">Un article programmé se met en ligne tout seul à la date indiquée. Rythme : le dimanche à 20h30 pour les parents, le mercredi à 20h30 pour les jeunes.</p>
-    <div class="table-wrap"><table><thead><tr><th>Titre</th><th>Statut</th><th>Mise en ligne</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    </tr>`).join('') : '<tr><td colspan="5" class="small-muted">Aucun article ne correspond à ces filtres.</td></tr>';
+  const n = { brouillon: 0, programme: 0, publie: 0 };
+  BLOG_ADMIN.forEach(a => n[a._statut.cle]++);
+  document.getElementById('compteBlogAdmin').textContent = `${liste.length} article${liste.length > 1 ? 's' : ''} affiché${liste.length > 1 ? 's' : ''} sur ${BLOG_ADMIN.length} : ${n.publie} en ligne, ${n.programme} programmé${n.programme > 1 ? 's' : ''}, ${n.brouillon} brouillon${n.brouillon > 1 ? 's' : ''}.`;
 }
 
 async function ouvrirModalArticle(articleId){
