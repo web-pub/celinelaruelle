@@ -1,0 +1,7 @@
+{
+  "name": "tests-regles-celine",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "firebase emulators:exec --only firestore --project demo-celine \"node regles.test.mjs\"" },
+  "devDependencies": { "@firebase/rules-unit-testing": "^3.0.4", "firebase": "^10.12.2", "firebase-tools": "^13.0.0" }
+}

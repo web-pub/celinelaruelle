@@ -1145,3 +1145,8 @@ a.tab-btn { text-decoration: none; }
 .footer-logo{width:28px;height:28px;flex:0 0 28px;margin-right:8px}
 .app-header .brand{display:inline-flex;align-items:center;gap:8px}
 .brand-logo-app{width:26px;height:26px;flex:0 0 26px;background:var(--cream-light);border-radius:50%}
+
+/* V77 — lien discret « Accès Hexelya » (connexion Google du Super Admin) */
+.lien-discret{background:none;border:0;padding:8px;min-height:44px;color:var(--taupe);font-size:.85rem;text-decoration:underline;cursor:pointer}
+.lien-discret:hover{color:var(--brown-dark)}
+.login-google{margin:12px 0 0}

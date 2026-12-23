@@ -21,6 +21,13 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V77 — Connexion Google du Super Admin et tests des règles
+
+- Lien discret « Accès Hexelya (compte Google) » sur la page de connexion : connexion Google réservée à Hélène.
+- L'adresse Google autorisée n'est pas dans le code public : document `acces_google/{adresse}` (lisible et modifiable par le Super Admin seul). Le supprimer coupe l'accès Google tout de suite.
+- À la première connexion Google, la fiche Super Admin de ce compte est créée (règle limitée à ce cas). Pas de changement trimestriel pour ce compte : sa sécurité est celle du compte Google (validation en deux étapes). L'identifiant habituel reste en secours.
+- Tests automatiques des règles Firestore (`outils/regles/`, émulateur, aucune vraie donnée) à chaque modification des règles : coffre, compte démo Hexelya, rôles, inscription sans mot de passe, accès Google.
+
 ## V76 — Logo papillon un peu partout
 
 - Fiches et plannings PDF (page CEB et CE1D) : le logo papillon remplace le rond jaune de l'en-tête et apparaît aussi dans le pied de page (`outils/pdf_ceb.py`, 7 PDF régénérés).

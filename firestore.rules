@@ -1,7 +1,7 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V76
+// Version du site : celinelaruelle V77
 // ===================================================================
 rules_version = '2';
 
@@ -17,8 +17,18 @@ service cloud.firestore {
     function estAdminOuSuper() {
       return estConnecte() && (monRole() == 'admin' || monRole() == 'superadmin');
     }
+    // V77 : connexion Google du Super Admin. L'adresse autorisée n'est pas écrite dans ce fichier public :
+    // elle est rangée dans acces_google/{adresse} (lisible et modifiable par le Super Admin seul).
+    // Retirer ce document coupe immédiatement l'accès Google.
+    function estGoogle() {
+      return request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function googleAutorise() {
+      return estConnecte() && estGoogle() && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/acces_google/$(request.auth.token.email));
+    }
     function estSuperAdmin() {
-      return estConnecte() && monRole() == 'superadmin';
+      return estConnecte() && monRole() == 'superadmin' && (!estGoogle() || googleAutorise());
     }
     // V34 : compte de démonstration « Hexelya » — modifiable par le Super Admin seul
     function pasLeCompteDemo() {
@@ -50,7 +60,10 @@ service cloud.firestore {
       // V22 : seul le Super Admin peut créer ou modifier un Admin / Super Admin.
       // Un Admin ne gère que des membres, et ne peut jamais changer un rôle.
       allow create: if estSuperAdmin() ||
-                     (estAdminOuSuper() && request.resource.data.role == 'membre');
+                     (estAdminOuSuper() && request.resource.data.role == 'membre') ||
+                     // V77 : première connexion Google d'Hélène : sa propre fiche Super Admin, rien d'autre
+                     (estSoiMeme(uid) && googleAutorise() && request.resource.data.role == 'superadmin'
+                       && request.resource.data.keys().hasOnly(['username', 'role', 'email', 'connexionGoogle', 'derniereConnexion', 'dateCreation']));
       // V34-V36 : chacun note son changement de mot de passe et sa réponse à la demande d'avis
       allow update: if (estSoiMeme(uid) &&
                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['derniereConnexion', 'dateDernierChangementMdp', 'mdpParDefaut', 'avisDemande']))
@@ -186,6 +199,11 @@ service cloud.firestore {
     match /config/{id} {
       allow read: if estConnecte();
       allow write: if estAdminOuSuper();
+    }
+
+    // ---- V77 : adresses Google autorisées pour le Super Admin ----
+    match /acces_google/{adresse} {
+      allow read, write: if estSuperAdmin();
     }
 
     // ---- connexions_log : historique des connexions ----

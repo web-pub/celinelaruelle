@@ -75,6 +75,39 @@ function connecter(identifiant, motDePasse, alerteId, onSuccess){
     .catch(err => afficherAlerte(alerteId, traduireErreur(err)));
 }
 
+/* V77 : connexion Google réservée au Super Admin (adresse autorisée dans acces_google, côté Firestore).
+   À la première connexion, la fiche Super Admin de ce compte Google est créée ; les règles refusent tout autre compte. */
+function connecterGoogle(alerteId, onSuccess){
+  masquerAlerte(alerteId);
+  const fournisseur = new firebase.auth.GoogleAuthProvider();
+  fournisseur.setCustomParameters({ prompt: 'select_account' });
+  auth.signInWithPopup(fournisseur)
+    .then(async (cred) => {
+      const u = cred.user, ref = db.collection('users').doc(u.uid);
+      const now = firebase.firestore.FieldValue.serverTimestamp();
+      let snap = await ref.get().catch(() => null);
+      try{
+        if(!snap || !snap.exists){
+          await ref.set({ username: 'Hélène (Google)', role: 'superadmin', email: u.email, connexionGoogle: true, derniereConnexion: null, dateCreation: now });
+          snap = await ref.get();
+        }
+        const data = snap.data();
+        if(data.role !== 'superadmin') throw new Error('refus');
+        await db.collection('acces_google').doc(u.email).get();   // contrôle : lisible seulement si l'accès est valide
+        await ref.update({ derniereConnexion: now });
+        await db.collection('connexions_log').add({ uid: u.uid, username: data.username, role: data.role, date: now, mode: 'google' });
+        if(typeof onSuccess === 'function') onSuccess(data);
+      }catch(e){
+        await auth.signOut();
+        afficherAlerte(alerteId, "Ce compte Google n'a pas accès à cet espace.");
+      }
+    })
+    .catch(err => {
+      if(err && (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request')) return;
+      afficherAlerte(alerteId, traduireErreur(err));
+    });
+}
+
 function deconnecter(){
   auth.signOut().then(() => { window.location.href = 'login.html'; });
 }
