@@ -6,6 +6,18 @@
 @media (max-width:699px){.banniere-fetes{margin:12px auto;padding:0 12px}.banniere-fetes--carte{margin:0 0 14px;padding:0}}
 html.fin-fetes .banniere-fetes{display:none}
 @media print{.banniere-fetes{display:none}}
-/* Site de Céline : image claire choisie par Hélène, bannière un peu plus étroite sur ordinateur. */
+/* Site de Céline : bannière un peu plus étroite sur ordinateur. */
 .banniere-fetes:not(.banniere-fetes--carte){max-width:940px}
-.banniere-fetes img{box-shadow:0 10px 28px rgba(110,80,40,.18)}
+
+/* V74 — Carte qui se retourne en 3D : « Joyeux Noël » devant, « et bonne année 2027 » derrière.
+   Survol de la souris sur ordinateur ; toucher (ou Entrée / Espace) sur téléphone et au clavier. */
+.banniere-flip{perspective:1400px;cursor:pointer;outline:none}
+.banniere-flip .flip-inner{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.75,.25,1.15)}
+.banniere-flip .flip-face{display:block;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.banniere-flip .flip-face img,.banniere-flip img.flip-face{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 30px rgba(110,80,40,.20)}
+.banniere-fetes--carte.banniere-flip .flip-face img,.banniere-fetes--carte.banniere-flip img.flip-face{border-radius:10px;box-shadow:0 6px 16px rgba(110,80,40,.16)}
+.banniere-flip .flip-arriere{position:absolute;inset:0;transform:rotateY(180deg)}
+.banniere-flip.retourne .flip-inner{transform:rotateY(180deg)}
+@media (hover:hover) and (pointer:fine){.banniere-flip:hover .flip-inner{transform:rotateY(180deg) translateZ(18px)}}
+.banniere-flip:focus-visible .flip-inner{outline:3px solid var(--accent,#B4482A);outline-offset:4px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.banniere-flip .flip-inner{transition:none}}

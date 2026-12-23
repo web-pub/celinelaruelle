@@ -21,6 +21,11 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V74 — Carte de vœux qui se retourne en 3D
+
+- Deux images d'Hélène : « Joyeux Noël » devant, « et bonne année 2027 » derrière. La carte se retourne en 3D au survol de la souris (ordinateur), au toucher (téléphone) et avec Entrée ou Espace (clavier). Sans animation si l'appareil demande moins d'animations.
+- Accueil et page de connexion des membres. Toujours retirée d'elle-même le 03/01/2027 à 23 h.
+
 ## V73 — Bannière de fin d'année aux couleurs du site
 
 - Nouvelle image choisie par Hélène (tons crème et cuivre) : `fetes-2027-celine.webp` sur ordinateur (bannière de 940 px maximum), `fetes-2027-celine-mobile.webp` sur téléphone et dans la carte de connexion. Anciennes images retirées. Toujours retirée d'elle-même le 03/01/2027 à 23 h.
