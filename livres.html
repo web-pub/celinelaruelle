@@ -20,8 +20,8 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V64">
-<script src="assets/affichage-sans-saut.js?v=V64"></script>
+<link rel="stylesheet" href="assets/style.css?v=V65">
+<script src="assets/affichage-sans-saut.js?v=V65"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Et si ce n'était pas de la mauvaise volonté ?", "author": {"@type": "Person", "name": "Céline Laruelle"}, "inLanguage": "fr", "image": "https://web-pub.github.io/celinelaruelle/assets/livre-cover.webp", "url": "https://web-pub.github.io/celinelaruelle/livres.html", "description": "Un guide pratique pour comprendre les troubles invisibles et mieux accompagner les élèves, à l'école comme à la maison.", "offers": {"@type": "Offer", "price": "20.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://web-pub.github.io/celinelaruelle/livres.html", "seller": {"@type": "Person", "name": "Céline Laruelle"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://web-pub.github.io/celinelaruelle/"}, {"@type": "ListItem", "position": 2, "name": "Livre", "item": "https://web-pub.github.io/celinelaruelle/livres.html"}]}</script>
 </head>
@@ -82,7 +82,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/firebase-config.js?v=V64"></script>
+<script src="assets/firebase-config.js?v=V65"></script>
 <script>
 document.getElementById('anneeCourante').textContent = new Date().getFullYear();
 
@@ -99,7 +99,7 @@ async function chargerLivresPublics(){
       .sort((a, b) => (b.dateCreation?.toMillis?.() || 0) - (a.dateCreation?.toMillis?.() || 0));
     let html = '';
     livres.forEach(l => {
-      const statutLabel = { bientot:'Bientôt disponible', precommande:'Précommande ouverte', disponible:'Disponible' }[l.statut] || l.statut;
+      const statutLabel = { bientot:'Bientôt disponible', precommande:'Précommande ouverte', disponible:'Disponible', recommande:'En recommande' }[l.statut] || l.statut;
       html += `<div class="card mt-24 livre-card">
         <img src="${esc(imageWebp(l.couverture) || 'assets/livre-cover.webp')}" alt="Couverture — ${esc(l.titre)}" class="livre-cover" width="720" height="960" loading="lazy">
         <div>
@@ -126,8 +126,8 @@ async function chargerLivresPublics(){
 }
 chargerLivresPublics();
 </script>
-<script src="assets/papillon.js?v=V64" defer></script>
-<script src="assets/effets.js?v=V64" defer></script>
-<script src="assets/compteur.js?v=V64" defer></script>
+<script src="assets/papillon.js?v=V65" defer></script>
+<script src="assets/effets.js?v=V65" defer></script>
+<script src="assets/compteur.js?v=V65" defer></script>
 </body>
 </html>

@@ -822,6 +822,79 @@ async function exporterRecettes(){
 }
 
 /* ---------------------- ONGLET BOUTIQUE ---------------------- */
+/* V65 : boutique (admin et super admin).
+   - Stock modifiable : -1 / +1 (vente en direct) ou nombre exact.
+     Stock à 0 : le produit passe « En recommande » (les membres peuvent
+     toujours commander). Si le produit est relié à un livre (livreId),
+     le statut du livre sur la page publique suit (disponible / recommande).
+   - Commandes : statut En attente / Remise en main propre / Envoyée / Annulée.
+     Le stock baisse quand la commande est remise ou envoyée, et remonte si
+     elle est annulée ensuite.
+   - RGPD : l'adresse d'envoi est effacée 3 mois après l'envoi (au premier
+     passage d'un admin dans l'onglet Boutique après cette date). */
+const STATUTS_COMMANDE = { en_attente: 'En attente', remise: 'Remise en main propre', envoyee: 'Envoyée', annulee: 'Annulée' };
+const JOURS_GARDE_ADRESSE = 90;
+const FV = () => firebase.firestore.FieldValue;
+function etatStock(p){ return p.stock == null ? '—' : (p.stock > 0 ? 'Disponible' : 'En recommande'); }
+
+async function synchroLivre(produitId){
+  const p = (await db.collection('boutique_produits').doc(produitId).get()).data();
+  if(!p || !p.livreId || p.stock == null) return;
+  await db.collection('livres').doc(p.livreId).update({ statut: p.stock > 0 ? 'disponible' : 'recommande' });
+}
+async function ajusterStock(produitId, delta){
+  const ref = db.collection('boutique_produits').doc(produitId);
+  const p = (await ref.get()).data();
+  if(!p || p.stock == null) return 0;
+  const avant = Number(p.stock) || 0, apres = Math.max(0, avant + delta); /* jamais sous 0 */
+  await ref.update({ stock: apres });
+  return apres - avant;
+}
+async function changerStock(produitId, delta){
+  await ajusterStock(produitId, delta);
+  await synchroLivre(produitId);
+  chargerBoutique();
+}
+async function fixerStock(produitId){
+  const v = parseInt(document.getElementById('stock_' + produitId).value, 10);
+  if(isNaN(v) || v < 0){ alert('Indiquez un nombre positif ou 0.'); return; }
+  await db.collection('boutique_produits').doc(produitId).update({ stock: v });
+  await synchroLivre(produitId);
+  chargerBoutique();
+}
+
+async function changerStatutCommande(commandeId){
+  const nouveau = document.getElementById('st_' + commandeId).value;
+  if(!STATUTS_COMMANDE[nouveau]) return;
+  const ref = db.collection('commandes').doc(commandeId);
+  const c = (await ref.get()).data();
+  if(!c || c.statut === nouveau) return;
+  const maj = { statut: nouveau, dateStatut: new Date().toISOString() };
+  const sortie = nouveau === 'remise' || nouveau === 'envoyee';
+  if(nouveau === 'envoyee') maj.dateEnvoi = new Date().toISOString();
+  if(sortie && (c.stockDeduit == null || c.stockDeduit === false)){
+    maj.stockDeduit = Math.abs(await ajusterStock(c.produitId, -(c.quantite || 1))); await synchroLivre(c.produitId);
+  }
+  if(nouveau === 'annulee' && c.stockDeduit != null && c.stockDeduit !== false){
+    const rendu = typeof c.stockDeduit === 'number' ? c.stockDeduit : (c.quantite || 1);
+    maj.stockDeduit = false;
+    if(rendu > 0) await ajusterStock(c.produitId, rendu);
+    await synchroLivre(c.produitId);
+  }
+  await ref.update(maj);
+  chargerBoutique();
+}
+
+async function purgerAdresses(docs){
+  const limite = Date.now() - JOURS_GARDE_ADRESSE * 86400000;
+  for(const d of docs){
+    const c = d.data();
+    if(c.adresseLivraison && c.statut === 'envoyee' && c.dateEnvoi && new Date(c.dateEnvoi).getTime() < limite){
+      await d.ref.update({ adresseLivraison: FV().delete(), adresseEffacee: new Date().toISOString() });
+    }
+  }
+}
+
 async function chargerBoutique(){
   const zoneProduits = document.getElementById('listeProduits');
   const zoneCommandes = document.getElementById('listeCommandes');
@@ -830,26 +903,36 @@ async function chargerBoutique(){
   const produitsSnap = await db.collection('boutique_produits').get();
   let rowsP = '';
   produitsSnap.forEach(doc => {
-    const p = doc.data();
-    rowsP += `<tr><td>${esc(p.nom)}</td><td>${esc(p.prix)} €</td><td>${p.type === 'precommande' ? 'Précommande' : 'En stock'}</td><td>${esc(p.stock ?? '—')}</td>
-      <td><button class="btn btn-sm btn-danger" onclick="supprimerProduit(${jsArg(doc.id)})">Supprimer</button></td></tr>`;
+    const p = doc.data(); const id = jsArg(doc.id);
+    rowsP += `<tr><td data-label="Produit">${esc(p.nom)}</td><td data-label="Prix">${esc(p.prix)} €</td><td data-label="État">${esc(etatStock(p))}</td>
+      <td data-label="Stock">${p.stock == null ? '—' : `<span class="stock-outils">
+        <button class="btn btn-sm btn-outline" onclick="changerStock(${id}, -1)" aria-label="Retirer un exemplaire (vente en direct)">−1</button>
+        <input id="stock_${esc(doc.id)}" type="number" min="0" value="${esc(p.stock)}" aria-label="Stock">
+        <button class="btn btn-sm btn-outline" onclick="changerStock(${id}, 1)" aria-label="Ajouter un exemplaire">+1</button>
+        <button class="btn btn-sm" onclick="fixerStock(${id})">Enregistrer</button></span>`}</td>
+      <td class="actions-cell" data-label=""><button class="btn btn-sm btn-danger" onclick="supprimerProduit(${id})">Supprimer</button></td></tr>`;
   });
   zoneProduits.innerHTML = produitsSnap.empty ? '<p class="small-muted">Aucun produit.</p>' :
-    `<div class="table-wrap"><table><thead><tr><th>Produit</th><th>Prix</th><th>Type</th><th>Stock</th><th></th></tr></thead><tbody>${rowsP}</tbody></table></div>`;
+    `<p class="small-muted">Vente en direct : cliquez sur −1. Un nouvel arrivage : +1 ou le nombre exact puis « Enregistrer ». À 0, le produit passe « En recommande ».</p>
+    <div class="table-wrap"><table><thead><tr><th>Produit</th><th>Prix</th><th>État</th><th>Stock</th><th></th></tr></thead><tbody>${rowsP}</tbody></table></div>`;
 
   if(zoneCommandes){
     const commandesSnap = await db.collection('commandes').orderBy('date','desc').get();
+    await purgerAdresses(commandesSnap.docs);
     let rowsC = '';
     for(const doc of commandesSnap.docs){
       const c = doc.data();
       const remise = c.modeRemise === 'bpost'
-        ? 'Envoi bpost' + (c.adresseLivraison ? ' : ' + [c.adresseLivraison.rue, (c.adresseLivraison.codePostal || '') + ' ' + (c.adresseLivraison.localite || '')].join(', ') : '')
+        ? 'Envoi bpost' + (c.adresseLivraison ? ' : ' + [c.adresseLivraison.rue, (c.adresseLivraison.codePostal || '') + ' ' + (c.adresseLivraison.localite || '')].join(', ') : (c.adresseEffacee ? ' (adresse effacée)' : ''))
         : (c.modeRemise === 'main' ? 'En main propre (Huy)' : '—');
       const total = typeof c.total === 'number' ? c.total.toLocaleString('fr-BE', { minimumFractionDigits: 2 }) + ' €' : '—';
-      rowsC += `<tr><td>${esc(c.date)}</td><td>${esc(c.membreNom || c.membreId)}</td><td>${esc(c.produitNom)}</td><td>${esc(c.quantite)}</td><td>${esc(remise)}</td><td>${esc(total)}</td><td>${esc(c.statut)}</td></tr>`;
+      const options = Object.entries(STATUTS_COMMANDE).map(([k, l]) => `<option value="${k}"${c.statut === k ? ' selected' : ''}>${l}</option>`).join('');
+      rowsC += `<tr><td data-label="Date">${esc(c.date)}</td><td data-label="Membre">${esc(c.membreNom || c.membreId)}</td><td data-label="Produit">${esc(c.produitNom)}</td><td data-label="Qté">${esc(c.quantite)}</td><td data-label="Remise">${esc(remise)}</td><td data-label="Total">${esc(total)}</td>
+        <td data-label="Statut"><span class="stock-outils"><select id="st_${esc(doc.id)}" aria-label="Statut de la commande">${options}</select><button class="btn btn-sm" onclick="changerStatutCommande(${jsArg(doc.id)})">OK</button></span></td></tr>`;
     }
     zoneCommandes.innerHTML = commandesSnap.empty ? '<p class="small-muted">Aucune commande.</p>' :
-      `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Membre</th><th>Produit</th><th>Qté</th><th>Remise</th><th>Total</th><th>Statut</th></tr></thead><tbody>${rowsC}</tbody></table></div>`;
+      `<p class="small-muted">Le stock baisse quand une commande passe à « Remise en main propre » ou « Envoyée ». L'adresse d'envoi est effacée 3 mois après l'envoi.</p>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Membre</th><th>Produit</th><th>Qté</th><th>Remise</th><th>Total</th><th>Statut</th></tr></thead><tbody>${rowsC}</tbody></table></div>`;
   }
 }
 
@@ -1089,7 +1172,7 @@ async function chargerLivres(){
   zone.innerHTML = '<p class="small-muted">Chargement...</p>';
   const snap = await db.collection('livres').orderBy('dateCreation','desc').get();
   if(snap.empty){ zone.innerHTML = '<p class="small-muted">Aucun livre pour le moment.</p>'; return; }
-  const statutLabel = { bientot:'Bientôt disponible', precommande:'Précommande ouverte', disponible:'Disponible' };
+  const statutLabel = { bientot:'Bientôt disponible', precommande:'Précommande ouverte', disponible:'Disponible', recommande:'En recommande' };
   let rows = '';
   snap.forEach(doc => {
     const l = doc.data();
@@ -1124,6 +1207,7 @@ async function ouvrirModalLivre(livreId){
       <option value="bientot" ${l.statut==='bientot'?'selected':''}>Bientôt disponible</option>
       <option value="precommande" ${l.statut==='precommande'?'selected':''}>Précommande ouverte</option>
       <option value="disponible" ${l.statut==='disponible'?'selected':''}>Disponible</option>
+      <option value="recommande" ${l.statut==='recommande'?'selected':''}>En recommande</option>
     </select>
     <label>Prix (€, optionnel)</label><input id="lv_prix" type="number" step="0.01" value="${esc(l.prix||'')}">
     <label>Code ISBN (ou référence interne)</label><input id="lv_code" value="${esc(l.code)}">

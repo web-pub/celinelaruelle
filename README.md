@@ -496,3 +496,10 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Règles : la commande d'un membre est contrôlée (champs permis, statut « en_attente », quantité 1 à 20, mode de remise).
 - RGPD : l'adresse n'est demandée que pour un envoi ; elle reste dans la commande. Durée de conservation à fixer (proposition : supprimer l'adresse 3 mois après l'envoi).
 - Page Livre : les deux modes de remise et deux boutons (espace membre ou formulaire).
+
+## V65 — Stock de la boutique et suivi des commandes
+
+- Admin et super admin, onglet Boutique : stock modifiable (−1 pour une vente en direct, +1, ou nombre exact puis « Enregistrer »). Le stock ne descend jamais sous 0.
+- Stock à 0 : le produit passe « En recommande » ; les membres peuvent toujours commander (message « De nouveaux exemplaires sont commandés »). Produit relié au livre (livreId) : le statut du livre sur la page publique suit (Disponible / En recommande).
+- Commandes : statut En attente, Remise en main propre, Envoyée, Annulée. Le stock baisse à la remise ou à l'envoi (quantité réellement retirée gardée dans stockDeduit) et remonte d'autant si la commande est annulée ensuite.
+- RGPD : l'adresse d'envoi est effacée 3 mois après l'envoi (champ adresseEffacee), au premier passage d'un admin dans l'onglet Boutique après cette date.

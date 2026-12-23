@@ -132,7 +132,8 @@ async function chargerBoutiqueMembre(){
     html += `<div class="card">
       <h3>${esc(p.nom)}</h3>
       <p>${esc(p.description)}</p>
-      <p><strong>${esc(euros(p.prix))} TVAC</strong> — ${p.type === 'precommande' ? 'Précommande' : 'Disponible'}</p>
+      <p><strong>${esc(euros(p.prix))} TVAC</strong> — ${p.type === 'precommande' ? 'Précommande' : (p.stock != null && p.stock <= 0 ? 'En recommande' : 'Disponible')}</p>
+      ${p.stock != null && p.stock <= 0 ? '<p class="small-muted">De nouveaux exemplaires sont commandés. Vous pouvez déjà commander : Céline vous prévient dès leur arrivée.</p>' : ''}
       <p class="small-muted">Remise en main propre à Huy, ou envoi par bpost (${esc(euros(FRAIS_BPOST))} de frais d'envoi).</p>
       <button class="btn btn-sm" onclick="commanderProduit(${jsArg(doc.id)})">Commander</button>
     </div>`;

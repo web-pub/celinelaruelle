@@ -1130,3 +1130,6 @@ a.tab-btn { text-decoration: none; }
 .cmd-total{font-size:1.05rem; margin-top:12px;}
 .livre-remise{margin-top:16px;}
 .livre-boutons{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}
+.stock-outils{display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px;}
+.stock-outils input{width:72px; min-height:40px; font-size:16px; margin:0;}
+.stock-outils select{min-height:40px; font-size:16px; margin:0; max-width:100%;}
