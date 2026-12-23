@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V59**
+Version : **celinelaruelle V60**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -325,7 +325,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Facebook : tâche GitHub `facebook-blog.yml` (dimanche 20h40) qui publie le nouvel article sur la page de Céline (photo + En bref + lien) et ajoute les articles au sitemap. Inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` ne sont pas créés. Lancement manuel possible en « essai à blanc ».
 
 ## État au 22/12/2026 (point de reprise)
-- En ligne : V50 (GitHub Pages) ; règles Firestore V49 publiées, identiques à `firestore.rules`.
+- En ligne : V60 (GitHub Pages) ; règles Firestore V49 publiées, identiques à `firestore.rules`.
 - Blog : 46 articles programmés en 2027 (dimanche 20h30, du 03/01 au 12/12) + 9 brouillons « Doublon » réactivables. Contenu dans Firestore `blog_articles`.
 - Tâches GitHub : `photos-blog.yml` (photos Unsplash) ; `facebook-blog.yml` inactive tant que les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` manquent.
 - À faire : supprimer la branche `import-temp` (vide) ; secrets Facebook après le pas-à-pas de Céline ; vérification vidéo Google Business puis description, horaires « sur rendez-vous » et catégorie « Centre de coaching » ; livre des recettes 2026 vide (2 ventes encodées) ; première sauvegarde depuis l'onglet Données.
@@ -460,3 +460,10 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 
 - Un bloc de lignes « | a | b | » devient un tableau (la ligne « |---| » sépare l'en-tête ; nombres alignés à droite). Tout passe par esc().
 - Une ligne qui contient =, ×, ÷ ou | n'est plus prise pour un intertitre (formules comme « P = 2 × 20 »).
+
+## V60 — Affichage sans « saut »
+
+- Règle d'Hélène, en dur sur tous ses sites : jamais de version provisoire (« Chargement… ») qui change sous les yeux du visiteur.
+- `assets/affichage-sans-saut.js` (dans <head>) sur Blog, Article, Livres et défi CE1D : les zones marquées `data-sans-saut` sont masquées en gardant leur place, la dernière version vue dans ce navigateur est remise aussitôt, la zone est montrée dès que Firebase l'a remplie, et tout au plus tard après 1,5 s. Contenus publics uniquement.
+- Test (image par image, Firebase ralenti à 1 s, 375 px) : 1re visite, liste masquée puis articles directement ; 2e visite, articles visibles en 0,07 s.
+

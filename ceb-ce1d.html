@@ -20,7 +20,8 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V59">
+<link rel="stylesheet" href="assets/style.css?v=V60">
+<script src="assets/affichage-sans-saut.js?v=V60"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Préparation au CEB et au CE1D", "serviceType": "Coaching scolaire", "description": "Séances individuelles et ateliers en petit groupe à Huy pour apprendre à étudier, construire son planning et se préparer au CEB et au CE1D.", "provider": {"@type": "ProfessionalService", "@id": "https://web-pub.github.io/celinelaruelle/#coach", "name": "Céline Laruelle, coach scolaire"}, "areaServed": {"@type": "City", "name": "Huy"}, "url": "https://web-pub.github.io/celinelaruelle/ceb-ce1d.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quand ont lieu le CEB et le CE1D 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Le CEB 2027 a lieu les matinées des lundi 21, mardi 22, jeudi 24 et vendredi 25 juin 2027. Le CE1D 2027 commence le vendredi 18 juin par l'épreuve écrite de langues modernes, puis les mathématiques le lundi 21 juin, le français le mardi 22 juin et les sciences le mercredi 23 juin."}}, {"@type": "Question", "name": "Quelles sont les règles de réussite en 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour le CEB, il faut au moins 50 % en français, en mathématiques, en sciences et en formation historique et géographique, et une moyenne d'au moins 60 %. Pour le CE1D, il faut au moins 60 % à chaque épreuve."}}, {"@type": "Question", "name": "Quand faut-il commencer à se préparer ?", "acceptedAnswer": {"@type": "Answer", "text": "Le plus tôt possible, par petites séances régulières. Douze semaines avant les épreuves permettent de repérer les difficultés et de les travailler sans stress. Il n'est jamais trop tard pour construire un planning réaliste."}}, {"@type": "Question", "name": "Les anciennes épreuves sont-elles utiles ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, pour s'entraîner aux types de questions et au format. Depuis 2027, les questions suivent les référentiels du tronc commun : demandez à l'enseignant quelles parties des anciennes épreuves correspondent à ce qui a été vu en classe."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://web-pub.github.io/celinelaruelle/"}, {"@type": "ListItem", "position": 2, "name": "CEB et CE1D 2027", "item": "https://web-pub.github.io/celinelaruelle/ceb-ce1d.html"}]}]}</script>
 </head>
 <body class="avec-barre-contact page-ceb">
@@ -122,7 +123,7 @@
         <button type="button" class="defi-onglet actif" role="tab" aria-selected="true" data-niveau="CEB"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M8 8h6"/></svg><span>CEB (6e primaire)</span></button>
         <button type="button" class="defi-onglet" role="tab" aria-selected="false" data-niveau="CE1D"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg><span>CE1D (2e secondaire)</span></button>
       </div>
-      <div class="defi-carte card" id="defiCarte"><p class="small-muted">Chargement du défi…</p></div>
+      <div class="defi-carte card" id="defiCarte" data-sans-saut><p class="small-muted">Chargement du défi…</p></div>
       <div class="defi-nav">
         <button type="button" class="btn btn-outline btn-petit" id="defiPrec">Défi précédent</button>
         <span class="defi-score" id="defiScore"></span>
@@ -225,8 +226,8 @@
 </footer>
 
 <script>document.getElementById('anneeCourante').textContent = new Date().getFullYear();</script>
-<script src="assets/defi.js?v=V59" defer></script>
-<script src="assets/papillon.js?v=V59" defer></script>
-<script src="assets/compteur.js?v=V59" defer></script>
+<script src="assets/defi.js?v=V60" defer></script>
+<script src="assets/papillon.js?v=V60" defer></script>
+<script src="assets/compteur.js?v=V60" defer></script>
 </body>
 </html>

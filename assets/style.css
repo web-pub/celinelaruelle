@@ -1085,3 +1085,7 @@ a.tab-btn { text-decoration: none; }
 .article-tableau th, .article-tableau td{border:1px solid var(--cream-shade); padding:7px 12px; text-align:left;}
 .article-tableau th{background:var(--cream-light); font-weight:500;}
 .article-tableau td.nb{text-align:right; font-variant-numeric:tabular-nums;}
+
+/* V60 — Affichage sans « saut » : zones Firebase masquées (place gardée)
+   jusqu'à la bonne version, 1,5 s au plus (assets/affichage-sans-saut.js). */
+.contenu-en-attente [data-sans-saut]:not(.contenu-pret) { visibility: hidden; }
