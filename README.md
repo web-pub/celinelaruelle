@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V56**
+Version : **celinelaruelle V57**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -435,3 +435,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 ## V56 — L'ombre suit le livre
 
 - L'ombre au sol change de largeur et se décale selon l'angle du livre (fine quand on voit la tranche, large quand on voit la couverture).
+
+## V57 — Liens dans les articles
+
+- Dans le texte d'un article, `[texte](https://adresse)` s'affiche comme un lien sur « texte ». Seules les adresses https sont acceptées ; le texte passe par esc().

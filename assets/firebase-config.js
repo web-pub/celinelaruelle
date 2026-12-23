@@ -49,7 +49,9 @@ function usernameToEmail(username){
 
 /* V39 : texte d'article échappé, avec les liens https rendus cliquables (ouverture dans un nouvel onglet). */
 function texteAvecLiens(t){
-  return esc(t).replace(/https:\/\/[^\s<>"']+[^\s<>"'.,;:!?)]/g, u => `<a href="${u}" target="_blank" rel="noopener nofollow">${u}</a>`);
+  /* V57 : [texte](https://adresse) devient un lien avec ce texte ; une adresse seule reste un lien. */
+  return esc(t).replace(/\[([^\]<>]{1,150})\]\((https:\/\/[^\s<>"'()]+)\)|https:\/\/[^\s<>"']+[^\s<>"'.,;:!?)]/g,
+    (m, txt, url) => url ? `<a href="${url}" target="_blank" rel="noopener nofollow">${txt}</a>` : `<a href="${m}" target="_blank" rel="noopener nofollow">${m}</a>`);
 }
 /* V48 : mise en forme du texte d'un article.
    Le texte est écrit en clair dans l'admin (paragraphes séparés par une ligne vide).
