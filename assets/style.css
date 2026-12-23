@@ -1006,3 +1006,8 @@ a.tab-btn { text-decoration: none; }
 .l3-dos .l3-dos-img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;}
 .l3-tranche{background:linear-gradient(90deg, #E9C3D1 0%, #F2D6E0 45%, #F5DCE5 60%, #EBC9D5 100%); color:#3A3036;}
 .l3-tranche span{font-style:italic; font-weight:600; letter-spacing:.02em;}
+/* V55 : l'ombre au sol reste derrière le livre quand il tourne */
+.livre3d{isolation:isolate;}
+.livre3d::after{z-index:-1; pointer-events:none; bottom:0; height:14px;}
+.l3{z-index:1;}
+.l3-couv{box-shadow:none;}

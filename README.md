@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V54**
+Version : **celinelaruelle V55**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -427,3 +427,7 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 - Le dos du livre 3D montre la vraie 4e de couverture (photo redressée, papier blanchi) : `assets/livre-dos.webp`.
 - Tranche du livre dans le rose de la 4e de couverture (#F2D6E0), « Céline Laruelle » en italique foncé.
 - Le dos photo s'applique au livre « Et si ce n'était pas de la mauvaise volonté ? » (ou à toute couverture avec `data-dos="assets/xxx.webp"`). Les autres livres gardent le logo.
+
+## V55 — Ombre du livre 3D
+
+- L'ombre au sol passe derrière le livre (elle se dessinait par-dessus le bas du livre quand il tourne). L'ombre intérieure de la couverture est retirée.
