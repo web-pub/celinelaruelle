@@ -72,6 +72,10 @@ function articleEnHtml(t){
   return String(t || '').replace(/\r/g, '').split(/\n\s*\n/).map((bloc, i) => {
     const lignes = bloc.split('\n').map(l => l.trim()).filter(Boolean);
     if (!lignes.length) return '';
+    /* V53 : « ## Intertitre » (format des articles rédigés hors du site), même s'il finit par « ? ». */
+    if (/^#{2,3}\s+\S/.test(lignes[0])) {
+      return '<h2 class="article-intertitre">' + texteAvecLiens(lignes[0].replace(/^#{2,3}\s+/, '')) + '</h2>' + blocEnHtml(lignes.slice(1));
+    }
     if (i > 0 && estIntertitre(lignes[0]) && !(lignes.length > 1 && /^\s*\d+[.)]\s/.test(lignes[0]))) {
       return '<h2 class="article-intertitre">' + texteAvecLiens(lignes[0]) + '</h2>' + blocEnHtml(lignes.slice(1));
     }

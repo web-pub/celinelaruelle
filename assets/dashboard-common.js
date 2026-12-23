@@ -959,7 +959,7 @@ async function chargerBlog(){
       </td>
     </tr>`;
   });
-  zone.innerHTML = `<p class="small-muted mb-24">Un article programmé se met en ligne tout seul à la date indiquée. Rythme conseillé : le dimanche à 20h30, chaque semaine.</p>
+  zone.innerHTML = `<p class="small-muted mb-24">Un article programmé se met en ligne tout seul à la date indiquée. Rythme : le dimanche à 20h30 pour les parents, le mercredi à 20h30 pour les jeunes.</p>
     <div class="table-wrap"><table><thead><tr><th>Titre</th><th>Statut</th><th>Mise en ligne</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
@@ -974,6 +974,10 @@ async function ouvrirModalArticle(articleId){
     <h2>${articleId ? 'Modifier l\'article' : 'Nouvel article'}</h2>
     <div id="alerteModal" class="alert alert-error hidden"></div>
     <label>Titre</label><input id="bl_titre" value="${esc(a.titre)}">
+    <label>Titre pour Google (facultatif, 60 caractères maximum)</label><input id="bl_titreseo" maxlength="60" value="${esc(a.titreSeo || '')}">
+    <p class="field-hint">Vide : le titre de l'article est repris.</p>
+    <label>Description pour Google (155 caractères maximum)</label><textarea id="bl_desc" rows="2" maxlength="155">${esc(a.description || '')}</textarea>
+    <p class="field-hint">Le texte gris sous le titre dans les résultats Google. Vide : le « En bref » est repris (coupé à 155).</p>
     <label>En bref (2 ou 3 phrases)</label><textarea id="bl_enbref" rows="3" maxlength="320">${esc(a.enBref || '')}</textarea>
     <p class="field-hint">Réponse directe à la question du titre. Affichée en haut de l'article et reprise par Google.</p>
     <label>Thème</label><select id="bl_theme">${Object.entries(THEMES_BLOG).map(([k, t]) => `<option value="${esc(k)}"${(a.theme || '') === k ? ' selected' : ''}>${esc(t.libelle)}</option>`).join('')}</select>
@@ -1005,7 +1009,9 @@ async function enregistrerArticle(articleId, programmer){
   const theme = document.getElementById('bl_theme')?.value || '';
   const fichier = (document.getElementById('bl_fichier')?.value || '').trim();
   if(fichier && !/^assets\/[\w.\-]+\.pdf$/.test(fichier)){ afficherAlerte('alerteModal', "Le document doit être un PDF du site : assets/....pdf"); return; }
-  const donnees = { titre, contenu, image, enBref, theme: THEMES_BLOG[theme] ? theme : '', fichier };
+  const titreSeo = (document.getElementById('bl_titreseo')?.value || '').trim().slice(0, 60);
+  const description = (document.getElementById('bl_desc')?.value || '').trim().slice(0, 155);
+  const donnees = { titre, titreSeo, description, contenu, image, enBref, theme: THEMES_BLOG[theme] ? theme : '', fichier };
   if(dateSaisie){
     const d = new Date(dateSaisie);
     donnees.datePublication = firebase.firestore.Timestamp.fromDate(d);

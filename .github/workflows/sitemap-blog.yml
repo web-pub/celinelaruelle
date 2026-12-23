@@ -1,12 +1,12 @@
 # Site de Céline Laruelle — V49
-# Chaque lundi à 6 h (heure de Belgique, hiver), ajoute au sitemap les articles
-# du blog parus la semaine (les articles paraissent le dimanche à 20 h 30).
+# Chaque lundi et chaque jeudi à 6 h (heure de Belgique, hiver), ajoute au sitemap
+# les articles parus (dimanche et mercredi à 20 h 30).
 # Gratuit (GitHub Actions, dépôt public). Lancement manuel possible depuis
 # l'onglet Actions du dépôt.
-name: Sitemap du blog (chaque lundi)
+name: Sitemap du blog (lundi et jeudi)
 on:
   schedule:
-    - cron: "7 5 * * 1"
+    - cron: "7 5 * * 1,4"
   workflow_dispatch:
 permissions:
   contents: write

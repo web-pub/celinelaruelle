@@ -1,6 +1,6 @@
 # Site Céline Laruelle — Coach scolaire
 
-Version : **celinelaruelle V52**
+Version : **celinelaruelle V53**
 Projet Firebase : **celinelaruellecoach** — Dépôt GitHub : **celinelaruelle**
 
 Structure volontairement plate (aucun sous-dossier, à part `assets/` qui contient tout directement) :
@@ -413,3 +413,11 @@ Nouveau fichier `assets/securite.js` (Admin, Super Admin, Membre), appelé par `
 
 - Page Blog : liste élargie (1 120 px), titre sur une seule ligne (coupé par « … » s il est trop long, titre complet au survol), vignette au format des images (168 x 88), résumé sur une ligne. On voit environ 5 articles par écran sur ordinateur.
 - Téléphone : vignette 96 x 64, titre sur 2 lignes maximum, sans résumé.
+
+## V53 — Nouvelle ligne éditoriale du blog
+
+- Intertitres « ## » reconnus (même s ils finissent par « ? »).
+- Admin, article : champs « Titre pour Google » (60 caractères maximum) et « Description pour Google » (155 maximum), utilisés par la page article ; à défaut, titre et « En bref ».
+- Plus de note de rythme sur la page Blog. Rythme : dimanche 20 h 30 pour les parents (vous), mercredi 20 h 30 pour les jeunes (tu).
+- Sitemap du blog mis à jour le lundi et le jeudi.
+- 5 nouvelles photos Unsplash dans scripts/photos-blog.json.
