@@ -21,6 +21,11 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V80 — Mentions légales : propriété du contenu
+
+- Les textes, articles, photos et livres appartiennent à Céline ; le code et la mise en page à Hélène (aligné sur l'article 3 de la convention).
+- Règles Firestore inchangées (en-tête toujours V79).
+
 ## V79 — Convention : 15 jours pour lire et signer
 
 - Après la publication d'une nouvelle version, Céline a 15 jours pour la lire et la signer. Pendant ce délai, elle utilise le site normalement.
