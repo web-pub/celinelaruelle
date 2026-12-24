@@ -1151,7 +1151,7 @@ a.tab-btn { text-decoration: none; }
 .lien-discret:hover{color:var(--brown-dark)}
 .login-google{margin:12px 0 0}
 
-/* V80 : bandeau de la convention (délai de lecture de 15 jours) */
+/* V81 : bandeau de la convention (délai de lecture de 15 jours) */
 .bandeau-convention{background:#F6E7C8; border:1px solid #E5C98E; border-radius:14px; padding:14px 18px; margin:0 0 22px; color:#5C4214; line-height:1.5;}
 .bandeau-convention p{margin:0 0 6px;}
 .bandeau-convention .decompte-convention{white-space:nowrap;}

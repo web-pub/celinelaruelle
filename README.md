@@ -21,6 +21,11 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V81 — Adresse retirée des pages publiques
+
+- L'adresse précise n'apparaît plus nulle part (pieds de page, contact, mentions légales, CGV, données lues par Google) : seulement « Huy », et « près de l'Athénée de Huy » là où un lieu est utile.
+- Règles Firestore inchangées (en-tête toujours V79).
+
 ## V80 — Mentions légales : propriété du contenu
 
 - Les textes, articles, photos et livres appartiennent à Céline ; le code et la mise en page à Hélène (aligné sur l'article 3 de la convention).
@@ -295,7 +300,7 @@ Chaque nouvelle livraison est fournie en ZIP nommé `celinelaruelle_V0X.zip`, av
 
 ## 7. Informations légales du site
 
-Céline Laruelle — Rue Vergiers 66, 4500 Huy — BCE 0797006834 (non assujettie à la TVA).
+Céline Laruelle — Huy — BCE 0797006834 (non assujettie à la TVA).
 Copyright © Céline Laruelle. Copie du site et du code interdite (mentions légales sur le site).
 
 ## 8. SEO (V24)
