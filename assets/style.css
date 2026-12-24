@@ -1150,3 +1150,9 @@ a.tab-btn { text-decoration: none; }
 .lien-discret{background:none;border:0;padding:8px;min-height:44px;color:var(--taupe);font-size:.85rem;text-decoration:underline;cursor:pointer}
 .lien-discret:hover{color:var(--brown-dark)}
 .login-google{margin:12px 0 0}
+
+/* V79 : bandeau de la convention (délai de lecture de 15 jours) */
+.bandeau-convention{background:#F6E7C8; border:1px solid #E5C98E; border-radius:14px; padding:14px 18px; margin:0 0 22px; color:#5C4214; line-height:1.5;}
+.bandeau-convention p{margin:0 0 6px;}
+.bandeau-convention .decompte-convention{white-space:nowrap;}
+.bandeau-convention .conv-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;}

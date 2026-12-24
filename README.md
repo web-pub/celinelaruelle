@@ -21,6 +21,13 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V79 — Convention : 15 jours pour lire et signer
+
+- Après la publication d'une nouvelle version, Céline a 15 jours pour la lire et la signer. Pendant ce délai, elle utilise le site normalement.
+- Un bandeau en haut de l'administration affiche le décompte (jours, puis heures le dernier jour), la date limite, et deux boutons : « Lire la convention » (onglet Convention) et « Signer » (fenêtre que l'on peut fermer).
+- Après 15 jours sans signature, la fenêtre de signature devient bloquante (seule autre issue : se déconnecter).
+- Le décompte part de la date de publication enregistrée par le serveur. Il est contrôlé dans le navigateur : les règles Firestore ne changent pas.
+
 ## V78 — Accès Hexelya
 
 - Le lien s'appelle « Accès Hexelya ».

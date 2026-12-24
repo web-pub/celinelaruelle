@@ -1,5 +1,5 @@
 /* ===================================================================
-   CONVENTION D'UTILISATION DU SITE — V33
+   CONVENTION D'UTILISATION DU SITE — V33 (délai de lecture : V79)
    Repris du site des Cabots (V10-004).
    - Le Super Admin (HeleneL) publie une version : texte + empreinte SHA-256.
      Une version publiée est définitive (ni modification ni suppression).
@@ -10,7 +10,66 @@
    - L'Admin voit seulement « signée ». Le détail (date, nom, historique)
      n'est affiché qu'au Super Admin.
    Le texte est stocké dans Firestore, jamais dans ce dépôt (public).
+   V79 : délai de lecture de 15 jours. Pendant 15 jours après la
+   publication, un bandeau avec décompte invite l'Admin à lire et signer,
+   sans bloquer le site. Après 15 jours, la fenêtre de signature devient
+   bloquante (article 12 de la convention).
    =================================================================== */
+
+const CONVENTION_DELAI_JOURS = 15;
+let conventionMinuteur = null;
+
+/* Date limite de signature = date de publication + 15 jours. */
+function limiteSignatureConvention(c){
+  const d = c && c.datePublication && c.datePublication.toDate ? c.datePublication.toDate() : null;
+  return d ? new Date(d.getTime() + CONVENTION_DELAI_JOURS * 86400000) : null;
+}
+
+/* Texte du décompte : jours restants, ou heures le dernier jour. */
+function texteDecompteConvention(limite){
+  const reste = limite.getTime() - Date.now();
+  if(reste <= 0) return null;
+  const jours = Math.ceil(reste / 86400000);
+  if(reste < 86400000){
+    const h = Math.max(1, Math.ceil(reste / 3600000));
+    return h + (h > 1 ? ' heures' : ' heure');
+  }
+  return jours + (jours > 1 ? ' jours' : ' jour');
+}
+
+function dateCourteConvention(d){
+  return d.toLocaleDateString('fr-BE', { day:'numeric', month:'long', year:'numeric' });
+}
+
+/* Bandeau non bloquant pendant le délai de lecture. */
+function afficherBandeauConvention(limite){
+  let b = document.getElementById('bandeauConvention');
+  if(!b){
+    b = document.createElement('div');
+    b.id = 'bandeauConvention';
+    b.className = 'bandeau-convention';
+    const zone = document.querySelector('main') || document.body;
+    zone.insertBefore(b, zone.firstChild);
+  }
+  const maj = () => {
+    const reste = texteDecompteConvention(limite);
+    if(!reste){
+      clearInterval(conventionMinuteur);
+      b.remove();
+      ouvrirSignatureConvention(true);
+      return;
+    }
+    b.innerHTML = '<p><strong>Nouvelle convention d\'utilisation (version ' + esc(conventionCourante.numero) + ') : il vous reste <span class="decompte-convention">' + esc(reste) + '</span> pour la lire et la signer</strong> (jusqu\'au ' + esc(dateCourteConvention(limite)) + ').</p>'
+      + '<p>Vous continuez à utiliser le site normalement. Lisez-la à votre rythme dans l\'onglet « Convention » ; vous pouvez aussi l\'imprimer ou l\'enregistrer en PDF avec le bouton « Imprimer ».</p>'
+      + '<div class="conv-actions"><button class="btn btn-outline" type="button" id="bandeauConvLire">Lire la convention</button>'
+      + '<button class="btn" type="button" id="bandeauConvSigner">Signer</button></div>';
+    document.getElementById('bandeauConvLire').addEventListener('click', () => { if(typeof activerOnglet === 'function') activerOnglet('convention'); });
+    document.getElementById('bandeauConvSigner').addEventListener('click', () => ouvrirSignatureConvention(false));
+  };
+  maj();
+  clearInterval(conventionMinuteur);
+  conventionMinuteur = setInterval(maj, 60000);
+}
 
 let conventionEstSuper = false;
 let conventionCourante = null;   // dernière version publiée
@@ -83,7 +142,9 @@ async function chargerConvention(){
           : '<span class="badge-conv ok">Convention signée (version ' + esc(conventionCourante.numero) + ')</span>')
         : (conventionEstSuper
           ? '<span class="badge-conv attente">Version ' + esc(conventionCourante.numero) + ' publiée le ' + esc(dateConvention(conventionCourante.datePublication)) + ' — en attente de signature</span>'
-          : '<span class="badge-conv attente">Version ' + esc(conventionCourante.numero) + ' — à signer</span>');
+          : '<span class="badge-conv attente">Version ' + esc(conventionCourante.numero) + ' — à signer'
+            + (function(){ const l = limiteSignatureConvention(conventionCourante); const r = l && texteDecompteConvention(l); return r ? ' (il reste ' + esc(r) + ', jusqu\'au ' + esc(dateCourteConvention(l)) + ')' : ''; })()
+            + '</span>');
     }
     const btnSigner = document.getElementById('btnSignerConvention');
     if(btnSigner) btnSigner.classList.toggle('hidden', conventionEstSuper || !conventionCourante || !!acceptationCourante);
@@ -165,7 +226,9 @@ function ouvrirSignatureConvention(bloquante){
   overlay.id = 'overlayConvention';
   overlay.innerHTML = '<div class="modal modal-convention">'
     + '<h2>Convention d\'utilisation du site — version ' + esc(conventionCourante.numero) + '</h2>'
-    + '<p class="small-muted">Merci de lire la convention ci-dessous et de la valider pour continuer à utiliser l\'administration du site.</p>'
+    + (bloquante
+      ? '<p class="small-muted">Le délai de lecture de ' + CONVENTION_DELAI_JOURS + ' jours est écoulé. Merci de lire la convention ci-dessous et de la signer pour continuer à utiliser l\'administration du site. Une copie de vos données reste disponible sur simple demande.</p>'
+      : '<p class="small-muted">Prenez le temps de lire la convention. Vous pouvez fermer cette fenêtre et la signer plus tard, avant la fin du délai.</p>')
     + '<div class="convention-texte">' + conventionEnHtml(conventionCourante.texte) + '</div>'
     + '<label>Nom et prénom</label><input id="cv-nom" maxlength="120" autocomplete="name">'
     + '<label>Qualité</label><input id="cv-qualite" maxlength="120" value="Coach scolaire, titulaire du site">'
@@ -204,6 +267,9 @@ function ouvrirSignatureConvention(bloquante){
         dateAcceptation: firebase.firestore.FieldValue.serverTimestamp()
       });
       statut.textContent = 'Merci, la convention est signée.';
+      clearInterval(conventionMinuteur);
+      const bandeau = document.getElementById('bandeauConvention');
+      if(bandeau) bandeau.remove();
       setTimeout(() => { overlay.remove(); chargerConvention(); }, 1200);
     }catch(err){
       btn.disabled = false;
@@ -225,7 +291,11 @@ async function initConvention(role){
   if(btnPublier) btnPublier.addEventListener('click', publierConvention);
   try{
     await chargerConvention();
-    if(!conventionEstSuper && conventionCourante && !acceptationCourante) ouvrirSignatureConvention(true);
+    if(!conventionEstSuper && conventionCourante && !acceptationCourante){
+      const limite = limiteSignatureConvention(conventionCourante);
+      if(limite && texteDecompteConvention(limite)) afficherBandeauConvention(limite);
+      else ouvrirSignatureConvention(true);
+    }
   }catch(err){
     console.error('Vérification de la convention impossible :', err);
   }
