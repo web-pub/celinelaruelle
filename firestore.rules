@@ -1,7 +1,7 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V83
+// Version du site : celinelaruelle V84
 // ===================================================================
 rules_version = '2';
 
@@ -93,6 +93,18 @@ service cloud.firestore {
       allow update: if (estSoiMeme(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['archive', 'archiveAuto', 'dateArchivage', 'motifArchivage', 'dateReactivation']))
                      || estSuperAdmin() || (estAdminOuSuper() && pasLeCompteDemo());
       allow delete: if estSuperAdmin() || (estAdminOuSuper() && pasLeCompteDemo());
+    }
+
+    // V84 — RÈGLE FIXE D'HÉLÈNE : date de la dernière connexion de Céline ou du super admin,
+    // lisible par tous (une date, rien d'autre) pour la veille GitHub : sans connexion admin
+    // pendant 6 mois, le site est mis hors ligne (rien n'est supprimé).
+    match /public/{id} {
+      allow get: if id == 'activite_admin';
+      allow list: if false;
+      allow create, update: if estAdminOuSuper() && id == 'activite_admin'
+        && request.resource.data.keys().hasOnly(['derniere'])
+        && request.resource.data.derniere == request.time;
+      allow delete: if false;
     }
 
     // ---- enfants ----

@@ -253,6 +253,8 @@ async function purger(type){
 async function apresConnexionSecurite(user, data){
   roleConnecte = data.role;
   ajouterBoutonMotDePasse();
+  // V84 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
+  if(data.role === 'admin' || data.role === 'superadmin') db.collection('public').doc('activite_admin').set({ derniere: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
   await verifierMotDePasseTrimestriel(user, data);
   // V36 : demande d'avis aux parents (Google + témoignage), si aucune autre fenêtre n'est ouverte
   if(typeof demanderAvisSiBesoin === 'function') await demanderAvisSiBesoin(user, data);

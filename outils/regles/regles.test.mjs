@@ -2,7 +2,7 @@
 // Lancés par GitHub Actions à chaque publication : un test raté = croix rouge.
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, addDoc, collection, deleteDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, addDoc, collection, deleteDoc, serverTimestamp } from 'firebase/firestore';
 
 process.on('unhandledRejection', (e) => { console.log('::error::Erreur ' + String(e && e.message || e).slice(0, 300)); process.exit(1); });
 const env = await initializeTestEnvironment({ projectId: 'demo-celine', firestore: { rules: readFileSync('../../firestore.rules', 'utf8'), host: '127.0.0.1', port: 8080 } });
@@ -46,6 +46,14 @@ await t('membre : met à jour sa fiche', assertSucceeds(updateDoc(doc(pwd('membr
 await t('membre : ne se désarchive pas lui-même (fiche)', assertFails(updateDoc(doc(pwd('membre'), 'membres/membre'), { archive: false })));
 await t('membre : ne se désarchive pas lui-même (compte)', assertFails(updateDoc(doc(pwd('membre'), 'users/membre'), { archive: false })));
 await t('admin : archive et réactive un membre', assertSucceeds(updateDoc(doc(pwd('admin'), 'membres/membre'), { archive: false, dateReactivation: 'x' })));
+
+// V84 : veille des 6 mois sans connexion admin
+await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'public/activite_admin'), { derniere: new Date() }); });
+await t('veille admin : date lisible par tous', assertSucceeds(getDoc(doc(anon, 'public/activite_admin'))));
+await t('veille admin : l’admin note sa connexion', assertSucceeds(setDoc(doc(pwd('admin'), 'public/activite_admin'), { derniere: serverTimestamp() })));
+await t('veille admin : un membre ne peut pas la changer', assertFails(setDoc(doc(pwd('membre'), 'public/activite_admin'), { derniere: serverTimestamp() })));
+await t('veille admin : date choisie à la main refusée', assertFails(setDoc(doc(pwd('admin'), 'public/activite_admin'), { derniere: new Date('2030-01-01') })));
+await t('veille admin : autre document public refusé', assertFails(getDoc(doc(anon, 'public/autre'))));
 
 await env.cleanup();
 console.log(`\n${ok} tests réussis, ${ko} échec(s)`);

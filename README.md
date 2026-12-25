@@ -21,6 +21,12 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V84 — Veille : site hors ligne après 6 mois sans connexion admin
+
+- Règle fixe d'Hélène : si ni Céline ni le super admin ne se sont connectés depuis 6 mois, le site est mis hors ligne sur GitHub (GitHub Pages désactivé, rien n'est supprimé). Alerte (ticket GitHub) à 5 mois.
+- Date écrite dans public/activite_admin à chaque connexion admin (une date, rien d'autre). Automate mensuel veille-admin.yml + outils/veille_admin.py. Secret PAGES_TOKEN (jeton du compte web-pub) nécessaire pour la désactivation.
+- Règles : bloc public/activite_admin (5 tests).
+
 ## V83 — Archivage automatique après 3 mois sans connexion
 
 - Règle fixe d'Hélène : un membre (jamais Céline, le super admin ni le compte démo) sans connexion depuis 3 mois est archivé automatiquement à l'ouverture de l'administration. Archivage seulement, aucune suppression.
