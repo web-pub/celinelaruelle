@@ -1062,6 +1062,8 @@ a.tab-btn { text-decoration: none; }
 .defi-aide{margin:12px 0 0; font-size:.9rem;}
 .defi-aide a{color:var(--accent); font-weight:500;}
 .defi-nav{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap;}
+/* V86 : boutons du défi masqués jusqu'au calcul du jour (pas d'affichage provisoire) */
+#defiPrec,#defiSuiv{visibility:hidden; transition-property:background-color,color,border-color,box-shadow,transform;}
 .btn-petit{padding:8px 14px; font-size:.85rem; min-height:44px;}
 .btn-petit:disabled{opacity:.4; cursor:default;}
 .defi-score{font-size:.85rem; color:var(--taupe);}

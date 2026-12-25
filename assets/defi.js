@@ -10,7 +10,8 @@
       tout le monde voit le même défi le même jour, même en revenant 10 fois.
       Après la réponse : « Juste » ou « Faux », l'explication, un rappel de
       théorie, un lien vers Céline et un lien vers le blog.
-      L'élève peut refaire les défis déjà ouverts (boutons précédent / suivant).
+      L'élève peut refaire les défis des jours passés (bouton précédent). V86 : pas de bouton
+     suivant au défi du jour (demain n'est pas ouvert) ; il ne sert qu'à revenir vers aujourd'hui.
    RGPD : rien n'est envoyé. Les réponses sont gardées dans le navigateur
    (localStorage), sans nom ni identifiant. Tout le texte passe par textContent. */
 (function () {
@@ -45,7 +46,7 @@
   var btnPrec = document.getElementById('defiPrec');
   var btnSuiv = document.getElementById('defiSuiv');
   var scoreEl = document.getElementById('defiScore');
-  var donnees = null, niveau = 'CEB', position = 0, maxOuvert = 0, essai = false;
+  var donnees = null, niveau = 'CEB', position = 0, maxOuvert = 0, essai = false, debutDefis = null;
 
   function lire() { try { return JSON.parse(localStorage.getItem('defiCeb') || '{}') || {}; } catch (e) { return {}; } }
   function ecrire(o) { try { localStorage.setItem('defiCeb', JSON.stringify(o)); } catch (e) { /* navigation privée */ } }
@@ -61,11 +62,24 @@
     var liste = donnees[niveau];
     var p = donnees.debut.split('-');
     var debut = new Date(+p[0], +p[1] - 1, +p[2]);
+    debutDefis = debut;
     var jours = Math.round((aujourdhui - debut) / JOUR);
     essai = jours < 0;
     maxOuvert = essai ? 0 : Math.min(jours, 1000);
     position = maxOuvert;
     return liste;
+  }
+
+  function montrer(b, oui) {
+    b.disabled = !oui;
+    b.style.visibility = oui ? 'visible' : 'hidden';
+    b.setAttribute('aria-hidden', oui ? 'false' : 'true');
+  }
+
+  /* Date du défi n° position (jour 0 = date de début), ex. « lundi 22 mars ». */
+  function dateDuDefi(pos) {
+    var d = new Date(debutDefis.getFullYear(), debutDefis.getMonth(), debutDefis.getDate() + pos);
+    return d.toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long' });
   }
 
   function score() {
@@ -81,7 +95,7 @@
     var ex = liste[idx];
     carte.textContent = '';
     var entete = el('p', 'defi-entete');
-    var titre = essai ? 'Exercice d\'essai' : (position === maxOuvert ? 'Défi du jour' : 'Défi n° ' + (position + 1));
+    var titre = essai ? 'Exercice d\'essai' : (position === maxOuvert ? 'Défi du jour' : 'Défi du ' + dateDuDefi(position));
     entete.appendChild(el('span', 'defi-badge', titre));
     entete.appendChild(el('span', 'defi-matiere', niveau + ' · ' + ex.m));
     carte.appendChild(entete);
@@ -97,8 +111,11 @@
     });
     carte.appendChild(choix);
     if (deja != null) carte.appendChild(el('p', 'small-muted', 'Vous avez déjà répondu à ce défi. Vous pouvez le refaire.'));
-    btnPrec.disabled = position <= 0;
-    btnSuiv.disabled = position >= maxOuvert;
+    /* V86 : « précédent » ouvre les défis des jours passés ; « suivant » n'existe pas
+       au défi du jour (demain n'est pas encore ouvert), il sert seulement à revenir
+       vers aujourd'hui après être allé en arrière. Boutons masqués, pas seulement grisés. */
+    montrer(btnPrec, position > 0);
+    montrer(btnSuiv, position < maxOuvert);
     score();
   }
 
@@ -149,7 +166,7 @@
   btnPrec.addEventListener('click', function () { if (position > 0) { position--; afficher(); } });
   btnSuiv.addEventListener('click', function () { if (position < maxOuvert) { position++; afficher(); } });
 
-  fetch('assets/defis-ceb-ce1d.json?v=V85').then(function (r) { return r.json(); }).then(function (d) {
+  fetch('assets/defis-ceb-ce1d.json?v=V86').then(function (r) { return r.json(); }).then(function (d) {
     donnees = d; calculer(); afficher();
   }).catch(function () {
     carte.textContent = 'Le défi n\'a pas pu être chargé. Rechargez la page dans un instant.';

@@ -21,6 +21,13 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V86 — Défi CEB / CE1D : jours passés
+
+- « Défi précédent » ouvre les défis des jours passés, jusqu'au premier jour (21 mars). Le défi d'un jour passé affiche sa date (ex. « Défi du mercredi 24 mars »).
+- Pas de « Défi suivant » sur le défi du jour : demain n'est pas encore ouvert. Le bouton n'apparaît que pour revenir vers aujourd'hui après être allé en arrière.
+- Boutons masqués (et non grisés) quand ils ne servent pas, et cachés au chargement (pas d'affichage provisoire).
+- Aucun changement Firestore.
+
 ## V85 — Publication de la convention : confirmation dans la page
 
 - Plus de fenêtre de confirmation du navigateur : le bouton demande un 2e clic (30 secondes) pour publier.
