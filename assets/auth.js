@@ -63,8 +63,16 @@ function connecter(identifiant, motDePasse, alerteId, onSuccess){
         return;
       }
       const data = snap.data();
+      // V83 : compte archivé (aucune connexion depuis 3 mois) : pas d'accès, données gardées.
+      if(data.archive === true && data.role === 'membre'){
+        afficherAlerte(alerteId, "Votre compte a été archivé car il n'a pas été utilisé depuis 3 mois. Vos données sont conservées : contactez Céline pour le réactiver.");
+        auth.signOut();
+        return;
+      }
       const now = firebase.firestore.FieldValue.serverTimestamp();
       await userRef.update({ derniereConnexion: now });
+      // V83 : la fiche membre garde aussi la date de dernière connexion (liste de l'admin, purge RGPD).
+      if(data.role === 'membre') db.collection('membres').doc(uid).update({ derniereConnexion: now }).catch(() => {});
       // Historique visible dans l'onglet "mots de passe" (super admin) et fiche membre
       await db.collection('passwords_vault').doc(uid).set({ derniereConnexion: now }, { merge:true });
       await db.collection('connexions_log').add({

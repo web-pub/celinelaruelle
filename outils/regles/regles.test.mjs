@@ -40,6 +40,13 @@ await env.withSecurityRulesDisabled(async (c) => { await deleteDoc(doc(c.firesto
 await t('accès Google retiré : coffre refusé', assertFails(getDoc(doc(goo('hg', ADR), 'passwords_vault/membre'))));
 await t('mot de passe Google volé ailleurs : faux fournisseur refusé', assertFails(getDoc(doc(env.authenticatedContext('hg', { email: ADR, email_verified: false, firebase: { sign_in_provider: 'google.com' } }).firestore(), 'passwords_vault/membre'))));
 
+// V83 : archivage automatique (3 mois sans connexion)
+await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'membres/membre'), { prenom: 'P', archive: true, archiveAuto: true }); });
+await t('membre : met à jour sa fiche', assertSucceeds(updateDoc(doc(pwd('membre'), 'membres/membre'), { telephone: '0470' })));
+await t('membre : ne se désarchive pas lui-même (fiche)', assertFails(updateDoc(doc(pwd('membre'), 'membres/membre'), { archive: false })));
+await t('membre : ne se désarchive pas lui-même (compte)', assertFails(updateDoc(doc(pwd('membre'), 'users/membre'), { archive: false })));
+await t('admin : archive et réactive un membre', assertSucceeds(updateDoc(doc(pwd('admin'), 'membres/membre'), { archive: false, dateReactivation: 'x' })));
+
 await env.cleanup();
 console.log(`\n${ok} tests réussis, ${ko} échec(s)`);
 process.exit(ko ? 1 : 0);

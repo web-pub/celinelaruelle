@@ -21,6 +21,13 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V83 — Archivage automatique après 3 mois sans connexion
+
+- Règle fixe d'Hélène : un membre (jamais Céline, le super admin ni le compte démo) sans connexion depuis 3 mois est archivé automatiquement à l'ouverture de l'administration. Archivage seulement, aucune suppression.
+- Un membre archivé ne peut plus se connecter (message : contacter Céline). Liste « Membres archivés » avec bouton « Réactiver ».
+- La fiche membre note maintenant la date de dernière connexion (elle restait vide : liste de l'admin et purge RGPD).
+- Règles : un membre ne peut pas se désarchiver lui-même (tests ajoutés). Plus d'affichage « Chargement... » dans la liste des membres.
+
 ## V82 — Mots de passe : 10 caractères minimum
 
 - Règle commune aux 3 sites d'Hélène : tout mot de passe de compte fait au moins 10 caractères (avant : 6), toujours lettres et chiffres uniquement.

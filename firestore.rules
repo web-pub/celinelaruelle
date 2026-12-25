@@ -1,7 +1,7 @@
 // ===================================================================
 // FIRESTORE RULES — Projet Firebase : celinelaruellecoach
 // Dépôt GitHub (hébergement) : celinelaruelle
-// Version du site : celinelaruelle V79
+// Version du site : celinelaruelle V83
 // ===================================================================
 rules_version = '2';
 
@@ -89,7 +89,9 @@ service cloud.firestore {
     match /membres/{uid} {
       allow read: if estSoiMeme(uid) || estAdminOuSuper();
       allow create: if estAdminOuSuper();
-      allow update: if estSoiMeme(uid) || estSuperAdmin() || (estAdminOuSuper() && pasLeCompteDemo());
+      // V83 : un membre ne peut pas se désarchiver lui-même.
+      allow update: if (estSoiMeme(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['archive', 'archiveAuto', 'dateArchivage', 'motifArchivage', 'dateReactivation']))
+                     || estSuperAdmin() || (estAdminOuSuper() && pasLeCompteDemo());
       allow delete: if estSuperAdmin() || (estAdminOuSuper() && pasLeCompteDemo());
     }
 

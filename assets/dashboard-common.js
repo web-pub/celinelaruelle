@@ -28,8 +28,6 @@ async function chargerMembres(){
   const zoneMembres = document.getElementById('listeMembres');
   if(!zoneDemandes || !zoneMembres) return;
 
-  zoneDemandes.innerHTML = '<p class="small-muted">Chargement...</p>';
-  zoneMembres.innerHTML = '<p class="small-muted">Chargement...</p>';
 
   const demandesSnap = await db.collection('demandes_inscription').where('statut','==','en_attente').get();
   if(demandesSnap.empty){
@@ -51,21 +49,62 @@ async function chargerMembres(){
     zoneDemandes.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Email</th><th>Téléphone</th><th>Motif</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
-  const membresSnap = await db.collection('membres').orderBy('dateCreation','desc').get();
-  if(membresSnap.empty){
-    zoneMembres.innerHTML = '<p class="small-muted">Aucun membre pour le moment.</p>';
+  const [membresSnap, usersSnap] = await Promise.all([
+    db.collection('membres').orderBy('dateCreation','desc').get(),
+    db.collection('users').get()
+  ]);
+  const comptes = {};
+  usersSnap.forEach(d => { comptes[d.id] = d.data(); });
+  // RÈGLE FIXE D'HÉLÈNE (V83) : un membre sans connexion depuis 3 mois est archivé
+  // automatiquement (jamais l'admin, le super admin ni le compte démo). Archivage seulement.
+  const maintenant = new Date();
+  const protege = (m) => m.role !== 'membre' || m.demo === true || m.username === 'Hexelya';
+  const actifs = [], archives = [];
+  membresSnap.forEach(doc => {
+    const c = comptes[doc.id] || {};
+    const m = Object.assign({}, doc.data(), {
+      id: doc.id, role: c.role || 'membre', demo: doc.data().demo || c.demo,
+      archive: doc.data().archive || c.archive,
+      derniereConnexion: c.derniereConnexion || doc.data().derniereConnexion,
+      dateReactivation: c.dateReactivation || doc.data().dateReactivation
+    });
+    if(aArchiverPourInactivite(m, protege, maintenant)){
+      const champs = { archive: true, archiveAuto: true, dateArchivage: maintenant.toISOString(), motifArchivage: MOTIF_ARCHIVAGE_AUTO };
+      Object.assign(m, champs);
+      db.collection('users').doc(doc.id).update(champs).catch(err => console.error('Archivage automatique (compte) impossible :', err));
+      db.collection('membres').doc(doc.id).update(champs).catch(err => console.error('Archivage automatique (fiche) impossible :', err));
+    }
+    (m.archive ? archives : actifs).push(m);
+  });
+  if(!actifs.length){
+    zoneMembres.innerHTML = '<p class="small-muted">Aucun membre actif pour le moment.</p>';
   }else{
-    let rows = '';
-    membresSnap.forEach(doc => {
-      const m = doc.data();
-      rows += `<tr>
+    const rows = actifs.map(m => `<tr>
         <td>${esc(m.prenom)} ${esc(m.nom)}</td><td>${esc(m.username)}</td><td>${esc(m.email)}</td>
         <td>${formatDate(m.derniereConnexion)}</td>
-        <td><button class="btn btn-sm btn-outline" onclick="voirFicheMembre(${jsArg(doc.id)})">Voir la fiche</button></td>
-      </tr>`;
-    });
+        <td><button class="btn btn-sm btn-outline" onclick="voirFicheMembre(${jsArg(m.id)})">Voir la fiche</button></td>
+      </tr>`).join('');
     zoneMembres.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Parent</th><th>Identifiant</th><th>Email</th><th>Dernière connexion</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
+  if(archives.length){
+    const rowsA = archives.map(m => `<tr>
+        <td>${esc(m.prenom)} ${esc(m.nom)}</td><td>${esc(m.username)}</td>
+        <td>${m.archiveAuto ? 'Automatique le ' + esc(new Date(m.dateArchivage).toLocaleDateString('fr-BE')) + ' (aucune connexion depuis 3 mois)' : 'Archivé'}</td>
+        <td><button class="btn btn-sm btn-outline" onclick="reactiverMembre(${jsArg(m.id)})">Réactiver</button></td>
+      </tr>`).join('');
+    zoneMembres.innerHTML += `<h3 class="mt-24" style="font-size:1.05rem;">Membres archivés (${archives.length})</h3>
+      <p class="small-muted">Un membre archivé ne peut plus se connecter. Ses données sont gardées. Réactivez-le s'il revient.</p>
+      <div class="table-wrap"><table><thead><tr><th>Parent</th><th>Identifiant</th><th>Archivage</th><th></th></tr></thead><tbody>${rowsA}</tbody></table></div>`;
+  }
+}
+
+async function reactiverMembre(id){
+  const champs = { archive: false, archiveAuto: false, dateReactivation: new Date().toISOString() };
+  try{
+    await db.collection('users').doc(id).update(champs);
+    await db.collection('membres').doc(id).update(champs);
+    chargerMembres();
+  }catch(err){ alert('Réactivation impossible : ' + traduireErreur(err)); }
 }
 
 /* Crée le compte Firebase Auth SANS déconnecter l'admin en cours,
