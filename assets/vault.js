@@ -44,10 +44,10 @@ function basculerUneLigneMdp(btn){
 }
 
 async function reinitialiserMotDePasse(uid, username){
-  const nouveau = prompt("Nouveau mot de passe pour " + username + " (6 caractères min., sans caractère spécial) :");
+  const nouveau = prompt("Nouveau mot de passe pour " + username + " (10 caractères min., sans caractère spécial) :");
   if(!nouveau) return;
-  if(nouveau.length < 6 || /[^a-zA-Z0-9]/.test(nouveau)){
-    alert("Mot de passe invalide : 6 caractères minimum, sans caractère spécial.");
+  if(nouveau.length < 10 || /[^a-zA-Z0-9]/.test(nouveau)){
+    alert("Mot de passe invalide : 10 caractères minimum, sans caractère spécial.");
     return;
   }
   alert("Attention : Pour des raisons de sécurité Firebase, la réinitialisation du mot de passe d'un autre compte doit être effectuée depuis la console Firebase (Authentication > " + username + " > Réinitialiser le mot de passe), ou en demandant au membre d'utiliser 'Mot de passe oublié' sur la page de connexion. Une fois fait, mets à jour la valeur ici :");

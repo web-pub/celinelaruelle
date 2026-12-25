@@ -46,7 +46,7 @@ function ouvrirChangementMotDePasse(oblige, premiereConnexion){
       : (oblige ? `<p>Pour la sécurité de tous, le mot de passe se change chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre). Merci d'en choisir un nouveau pour continuer.</p>` : '')}
     <div id="alerteMdp" class="alert alert-error hidden"></div>
     ${champ('mdpActuel', 'Mot de passe actuel', 'current-password')}
-    ${champ('mdpNouveau', 'Nouveau mot de passe (6 caractères min., lettres et chiffres)', 'new-password')}
+    ${champ('mdpNouveau', 'Nouveau mot de passe (10 caractères min., lettres et chiffres)', 'new-password')}
     ${champ('mdpConfirmer', 'Confirmer le nouveau mot de passe', 'new-password')}
     <div class="text-center mt-24">
       <button class="btn" id="btnMdpValider">Changer mon mot de passe</button>
@@ -63,7 +63,7 @@ async function executerChangementMotDePasse(oblige){
   const nouveau = document.getElementById('mdpNouveau').value;
   const confirmer = document.getElementById('mdpConfirmer').value;
   if(!actuel || !nouveau){ afficherAlerte('alerteMdp', "Merci de remplir tous les champs."); return; }
-  if(nouveau.length < 6 || /[^a-zA-Z0-9]/.test(nouveau)){ afficherAlerte('alerteMdp', "Le nouveau mot de passe doit contenir au moins 6 caractères, uniquement des lettres et des chiffres."); return; }
+  if(nouveau.length < 10 || /[^a-zA-Z0-9]/.test(nouveau)){ afficherAlerte('alerteMdp', "Le nouveau mot de passe doit contenir au moins 10 caractères, uniquement des lettres et des chiffres."); return; }
   if(nouveau !== confirmer){ afficherAlerte('alerteMdp', "Les deux nouveaux mots de passe ne sont pas identiques."); return; }
   if(nouveau === actuel){ afficherAlerte('alerteMdp', "Le nouveau mot de passe doit être différent de l'actuel."); return; }
   const btn = document.getElementById('btnMdpValider'); btn.disabled = true;

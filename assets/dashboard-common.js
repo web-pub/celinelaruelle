@@ -102,10 +102,10 @@ async function validerDemande(demandeId){
       }
     }
     while(true){
-      motdepasse = prompt("Mot de passe par défaut pour " + username + " (6 caractères min., lettres et chiffres uniquement). Il devra être changé à la première connexion :");
+      motdepasse = prompt("Mot de passe par défaut pour " + username + " (10 caractères min., lettres et chiffres uniquement). Il devra être changé à la première connexion :");
       if(motdepasse === null) return;
-      if(motdepasse.length >= 6 && !/[^a-zA-Z0-9]/.test(motdepasse)) break;
-      alert("Mot de passe invalide : 6 caractères minimum, sans caractère spécial.");
+      if(motdepasse.length >= 10 && !/[^a-zA-Z0-9]/.test(motdepasse)) break;
+      alert("Mot de passe invalide : 10 caractères minimum, sans caractère spécial.");
     }
 
     const uid = await creerCompteMembre(username, motdepasse, 'membre');
@@ -285,7 +285,7 @@ function ouvrirModalAjoutMembre(){
     <label>Téléphone</label><input id="am_telephone">
     <label>Identifiant <span class="req">*</span></label><input id="am_username">
     <p class="field-hint">Uniquement lettres et chiffres, sans caractère spécial.</p>
-    <label>Mot de passe (6 caractères min., sans caractère spécial) <span class="req">*</span></label>
+    <label>Mot de passe (10 caractères min., sans caractère spécial) <span class="req">*</span></label>
     <div class="password-wrap">
       <input id="am_motdepasse" type="password">
       <button type="button" class="toggle-eye" onclick="togglePw('am_motdepasse', this)" aria-label="Afficher le mot de passe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -306,8 +306,8 @@ async function creerMembreManuel(){
   const username = document.getElementById('am_username').value.trim();
   const motdepasse = document.getElementById('am_motdepasse').value;
 
-  if(!nom || !prenom || !email || !username || motdepasse.length < 6 || /[^a-zA-Z0-9]/.test(motdepasse)){
-    afficherAlerte('alerteModal', "Vérifiez les champs : mot de passe 6 caractères min., sans caractère spécial.");
+  if(!nom || !prenom || !email || !username || motdepasse.length < 10 || /[^a-zA-Z0-9]/.test(motdepasse)){
+    afficherAlerte('alerteModal', "Vérifiez les champs : mot de passe 10 caractères min., sans caractère spécial.");
     return;
   }
   if(/[^a-zA-Z0-9]/.test(username)){

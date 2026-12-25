@@ -14,7 +14,7 @@ function traduireErreur(err){
     'auth/too-many-requests': "Trop de tentatives. Réessayez dans quelques minutes.",
     'auth/network-request-failed': "Problème de connexion internet. Réessaie.",
     'auth/email-already-in-use': "Cet identifiant est déjà utilisé.",
-    'auth/weak-password': "Le mot de passe doit contenir au moins 6 caractères.",
+    'auth/weak-password': "Le mot de passe doit contenir au moins 10 caractères.",
     'permission-denied': "Accès refusé : vous n'avez pas les droits pour cette action."
   };
   return map[code] || ("Une erreur est survenue (" + (code || err.message || 'inconnue') + "). Réessayez ou contactez Hélène.");

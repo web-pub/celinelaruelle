@@ -21,6 +21,12 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V82 — Mots de passe : 10 caractères minimum
+
+- Règle commune aux 3 sites d'Hélène : tout mot de passe de compte fait au moins 10 caractères (avant : 6), toujours lettres et chiffres uniquement.
+- Contrôlé à la création d'un membre, dans le coffre (nouveau mot de passe), au changement par le membre et au changement trimestriel ; textes d'aide et message d'erreur mis à jour.
+- Les mots de passe actuels plus courts restent valables pour se connecter ; la règle s'applique au prochain changement.
+
 ## V81 — Adresse retirée des pages publiques
 
 - L'adresse précise n'apparaît plus nulle part (pieds de page, contact, mentions légales, CGV, données lues par Google) : seulement « Huy », et « près de l'Athénée de Huy » là où un lieu est utile.
