@@ -21,6 +21,11 @@ Site en deux parties :
   - Les mots de passe ne sont **jamais** écrits dans ce dépôt (il est public).
   - **Membre** : créé via demande sur `inscription.html`, validée par l'Admin → `membre.html`
 
+## V85 — Publication de la convention : confirmation dans la page
+
+- Plus de fenêtre de confirmation du navigateur : le bouton demande un 2e clic (30 secondes) pour publier.
+- Règles Firestore inchangées (en-tête V84).
+
 ## V84 — Veille : site hors ligne après 6 mois sans connexion admin
 
 - Règle fixe d'Hélène : si ni Céline ni le super admin ne se sont connectés depuis 6 mois, le site est mis hors ligne sur GitHub (GitHub Pages désactivé, rien n'est supprimé). Alerte (ticket GitHub) à 5 mois.

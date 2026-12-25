@@ -181,8 +181,17 @@ async function publierConvention(){
   const versions = await chargerVersionsConvention();
   const numero = (versions[0] && versions[0].numero || 0) + 1;
   if(versions[0] && versions[0].texte === texte){ statut.textContent = 'Le texte est identique à la version en vigueur : rien à publier.'; return; }
-  if(!confirm('Publier la version ' + numero + ' de la convention ? Elle sera définitive et Céline devra la signer à sa prochaine connexion.')) return;
+  // V85 : confirmation dans la page (pas de fenêtre du navigateur) : un 2e clic dans les 30 secondes publie.
   const btn = document.getElementById('btnPublierConvention');
+  if(btn.dataset.confirmation !== String(numero)){
+    btn.dataset.confirmation = String(numero);
+    btn.textContent = 'Confirmer la publication de la version ' + numero;
+    statut.textContent = 'La version ' + numero + ' sera définitive. Céline aura 15 jours pour la signer. Cliquez à nouveau pour confirmer.';
+    setTimeout(() => { if(btn.dataset.confirmation === String(numero)){ delete btn.dataset.confirmation; btn.textContent = 'Publier comme nouvelle version'; statut.textContent = ''; } }, 30000);
+    return;
+  }
+  delete btn.dataset.confirmation;
+  btn.textContent = 'Publier comme nouvelle version';
   btn.disabled = true;
   try{
     const empreinte = await empreinteSha256(texte);
